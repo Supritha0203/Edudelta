@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 import { Typography, Button, Grid } from '@mui/material';
+import React from 'react';
 
 const PageTitle = ({ heading = '', subHeading = '', docs = '', ...rest }) => {
   return (

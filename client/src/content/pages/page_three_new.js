@@ -3,23 +3,14 @@ import CssBaseline from '@mui/material/CssBaseline';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import Toolbar from '@mui/material/Toolbar';
 import Paper from '@mui/material/Paper';
 import Stepper from '@mui/material/Stepper';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Button from '@mui/material/Button';
-import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import Avatar from "@mui/material/Avatar";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Grid from '@mui/material/Grid';
-import TextField from '@mui/material/TextField';
-import { nanoid } from "nanoid";
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import FormControl from '@mui/material/FormControl';
-import NativeSelect from '@mui/material/NativeSelect';
 import Footer from "../../components/Footer";
 import bg_pic from "../../components/images/bg.jpg";
 import profile_pic from "../../components/images/profile.webp";
@@ -27,28 +18,11 @@ import profile_pic from "../../components/images/profile.webp";
 
 
 import DocViewer from "./Components/DocViewer";
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
-import InputLabel from '@mui/material/InputLabel';
-import TextareaAutosize from '@mui/material/TextareaAutosize';
-import RegisterReadExp from './Components/RegisterReadExp';
-import RegisterReadQuali from './Components/RegisterReadQuali'
-import { Fragment  } from "react";
-import TableCell, { tableCellClasses } from "@mui/material/TableCell";
-import { renderButton, renderInputSelect } from './Components/displayComponents';
 // import dayjs from "dayjs";
 // import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 // import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 // import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useNavigate } from 'react-router';
-import {
-    Table,
-    TableBody,
-    TableHead,
-    TableRow,
-    TableContainer,
-  } from "@material-ui/core";
-import { Search } from '@mui/icons-material';
 import { useLocation } from 'react-router-dom';
 import Swal from "sweetalert2";
 import axios from "axios";

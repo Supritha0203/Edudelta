@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import HeaderSearch from './Search';
 import HeaderNotifications from './Notifications';
+import * as React from "react";
 
 function HeaderButtons() {
   return (

@@ -3,6 +3,7 @@ import { backendURL } from "../../../configKeys";
 import { useState } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import * as React from "react";
 
 const DocViewer = (data) => {
   let filename = data.filename;

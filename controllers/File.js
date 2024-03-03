@@ -6,7 +6,7 @@ const mongoose = require("mongoose");
 const mongodb = require("mongodb");
 const { mongoURI } = require("../config/configKeys");
 
-const storage = new GridFsStorage({
+const storage = new GridFsStorage({ 
   url: mongoURI,
   file: (req, file) => {
     return new Promise((resolve, reject) => {

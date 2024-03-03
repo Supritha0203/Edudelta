@@ -8,6 +8,7 @@ import {
     Image,
     pdf
   } from "@react-pdf/renderer";
+  import React from 'react';
 
   const styles = StyleSheet.create({
     body: {

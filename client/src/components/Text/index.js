@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { styled } from '@mui/material/styles';
 import clsx from 'clsx';
+import React from 'react';
 
 const TextWrapper = styled('span')(
   ({ theme }) => `

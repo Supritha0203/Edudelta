@@ -1,6 +1,7 @@
 import { useRoutes } from 'react-router-dom';
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import * as React from "react";
 
 import ThemeProvider from './theme/ThemeProvider';
 
