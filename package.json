@@ -1,5 +1,5 @@
 {
-  "name": "major-project-2024",
+  "name": "hexxcode-sih-2023",
   "version": "1.0.0",
   "description": "A unified portal for developing a model Curriculum for all the AICTE Approved Institutes",
   "main": "server.js",
@@ -9,7 +9,7 @@
     "client": "npm start --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
-  "author": "supritha",
+  "author": "HexxCode Team",
   "license": "ISC",
   "dependencies": {
     "@devexpress/dx-core": "^4.0.6",
@@ -20,20 +20,18 @@
     "cors": "^2.8.5",
     "dayjs": "^1.11.10",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
+    "express": "^4.18.3",
     "gridfs-stream": "^1.1.1",
     "jsonwebtoken": "^9.0.2",
     "moment-timezone": "^0.5.43",
     "mongodb": "^5.6.0",
-    "mongoose": "^5.13.7",
+    "mongoose": "^5.13.22",
     "morgan": "^1.10.0",
     "multer": "^1.4.2",
     "multer-gridfs-storage": "^5.0.2",
     "mysql2": "^3.6.5",
-    "nodemon": "^3.1.0",
     "prop-types": "^15.8.1",
     "react-quill": "^2.0.0",
-    "sweetalert2": "^11.6.13",
-    "yoga-layout": "^2.0.1"
+    "sweetalert2": "^11.10.1"
   }
 }

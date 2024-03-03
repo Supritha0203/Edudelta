@@ -1,7 +1,6 @@
 import ReactDOM from 'react-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter } from 'react-router-dom';
-import * as React from "react";
 
 import 'nprogress/nprogress.css';
 import App from './App';

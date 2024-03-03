@@ -11,8 +11,6 @@ import {
   CardContent,
   Divider
 } from '@mui/material';
-import * as React from "react";
-
 import Footer from '../../../../components/Footer';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';

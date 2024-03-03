@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import { Box } from "@mui/material";
 import Demo from "../Components/Calendar";
-import React from 'react';
 
 function Calendar() {
   return (

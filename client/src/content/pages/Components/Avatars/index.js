@@ -16,7 +16,6 @@ import { deepOrange, deepPurple, green, pink } from '@mui/material/colors';
 import FolderIcon from '@mui/icons-material/Folder';
 import PageviewIcon from '@mui/icons-material/Pageview';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import * as React from "react";
 
 function stringToColor(string) {
   let hash = 0;

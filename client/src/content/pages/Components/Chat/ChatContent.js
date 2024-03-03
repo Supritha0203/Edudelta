@@ -1,5 +1,4 @@
 import { Box, Avatar, Typography, Card, styled, Divider } from "@mui/material";
-import * as React from "react";
 
 import {
   formatDistance,

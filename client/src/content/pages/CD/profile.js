@@ -20,7 +20,6 @@ import UserTokenContext from "../../../contexts/UserTokenContext";
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { backendURL } from "../../../configKeys";
-import * as React from "react";
 
 const Input = styled("input")({
   display: "none",

@@ -1,6 +1,5 @@
 import { Box, Container, Card, styled } from '@mui/material';
 import { Helmet } from 'react-helmet-async';
-import React from 'react';
 
 import Logo from '../../components/LogoSign';
 import Hero from './Hero';

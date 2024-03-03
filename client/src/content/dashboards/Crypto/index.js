@@ -3,7 +3,6 @@ import PageHeader from './PageHeader';
 import PageTitleWrapper from '../../../components/PageTitleWrapper';
 import { Grid, Container } from '@mui/material';
 import Footer from '../../.../../../components/Footer';
-import React from 'react';
 
 import AccountBalance from './AccountBalance';
 import Wallets from './Wallets';

@@ -1,5 +1,4 @@
 import { Helmet } from 'react-helmet-async';
-import * as React from "react";
 
 import PageTitle from '../../../../components/PageTitle';
 import PageTitleWrapper from '../../../../components/PageTitleWrapper';

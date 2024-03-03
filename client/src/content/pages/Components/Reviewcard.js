@@ -13,7 +13,6 @@ import {
 import Label from "../../../components/Label";
 import styled from "@emotion/styled";
 import { useNavigate } from "react-router-dom";
-import * as React from "react";
 
 const StyledSubjectImg = styled("img")({
   top: 0,

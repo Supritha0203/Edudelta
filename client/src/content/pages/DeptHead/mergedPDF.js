@@ -1,4 +1,4 @@
-import React, { useEffect, useContext, useState, useRef } from "react";
+import { useEffect, useContext, useState, useRef } from "react";
 import { backendURL } from "../../../configKeys";
 import UserTokenContext from "../../../contexts/UserTokenContext";
 import axios from "axios"
@@ -19,7 +19,8 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import ReactHtmlParser from 'react-html-parser'; 
+// import ReactHtmlParser from 'react-html-parser'; 
+import parse from 'html-react-parser';
 import html2canvas from "html2canvas"
 import jsPDF from 'jspdf'
 
@@ -108,7 +109,7 @@ export default function MergedPDF(props){
         <DialogContent>
           <Box p={2}>
             <Grid item xs={12} sx={{ mt: 2 }}>
-                <div ref = {pdfRef}>{ ReactHtmlParser (html) }</div>
+                <div ref = {pdfRef}>{ parse (html) }</div>
             
             </Grid>
           </Box>

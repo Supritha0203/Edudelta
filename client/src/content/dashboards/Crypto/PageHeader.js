@@ -1,5 +1,4 @@
 import { Typography, Avatar, Grid, useTheme } from "@mui/material";
-import React from 'react';
 
 function PageHeader() {
   const user = {

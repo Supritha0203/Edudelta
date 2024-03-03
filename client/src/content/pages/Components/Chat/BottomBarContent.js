@@ -14,7 +14,6 @@ import AttachFileTwoToneIcon from "@mui/icons-material/AttachFileTwoTone";
 import SendTwoToneIcon from "@mui/icons-material/SendTwoTone";
 import { useState } from "react";
 import axios from "axios";
-import * as React from "react";
 
 const MessageInputWrapper = styled(InputBase)(
   ({ theme }) => `

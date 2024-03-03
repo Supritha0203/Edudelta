@@ -1,6 +1,5 @@
 import { Box, styled, Tooltip } from "@mui/material";
 import { Link } from "react-router-dom";
-import React from 'react';
 
 const LogoWrapper = styled(Link)(
   ({ theme }) => `

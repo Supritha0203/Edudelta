@@ -13,7 +13,6 @@ import {
 } from '@mui/material';
 import { useRef, useState } from 'react';
 import NotificationsActiveTwoToneIcon from '@mui/icons-material/NotificationsActiveTwoTone';
-import * as React from "react";
 
 import { formatDistance, subDays } from 'date-fns';
 

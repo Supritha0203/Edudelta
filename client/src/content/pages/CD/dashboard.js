@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import UserTokenContext from "../../../contexts/UserTokenContext";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import ProfileCover from "./profile";
 import {backendURL} from "../../../configKeys"
  import axios from "axios"

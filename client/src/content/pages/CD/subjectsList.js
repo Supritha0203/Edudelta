@@ -1,5 +1,5 @@
 import UserTokenContext from "../../../contexts/UserTokenContext";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import CloseIcon from "@mui/icons-material/Close";
 import { backendURL } from "../../../configKeys";

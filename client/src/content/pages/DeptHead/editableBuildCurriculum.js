@@ -11,7 +11,8 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import ReactHtmlParser from 'react-html-parser';
+// import ReactHtmlParser from 'react-html-parser';
+import parse from 'html-react-parser';
 import {
   GridRowModes,
   DataGrid,
@@ -486,7 +487,7 @@ const downloadPDF = () => {
         <DialogContent>
           <Box p={2}>
             <Grid item xs={12} sx={{ mt: 2 }}>
-                <div ref = {pdfRef}>{ ReactHtmlParser (html) }</div>
+                <div ref = {pdfRef}>{ parse (html) }</div>
             
             </Grid>
           </Box>

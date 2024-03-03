@@ -10,7 +10,6 @@ import {
 import { useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
-import * as React from "react";
 
 const ListWrapper = styled(Box)(
   ({ theme }) => `

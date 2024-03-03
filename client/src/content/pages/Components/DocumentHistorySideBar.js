@@ -18,8 +18,6 @@ import {
   Button,
   Box,
 } from "@mui/material";
-import * as React from "react";
-
 import CloseIcon from "@mui/icons-material/Close";
 import Close from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
