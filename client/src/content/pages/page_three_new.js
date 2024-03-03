@@ -203,7 +203,7 @@ function fileUpload(event) {
             gender:Data.gender, 
             college:Data.college, 
             university:Data.university,
-            password: Math.random().toString(36).substring(2, 7),
+            password: '12345678',
 
           
           };
