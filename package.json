@@ -1,5 +1,5 @@
 {
-  "name": "hexxcode-sih-2023",
+  "name": "edudelta-2024",
   "version": "1.0.0",
   "description": "A unified portal for developing a model Curriculum for all the AICTE Approved Institutes",
   "main": "server.js",
@@ -9,7 +9,7 @@
     "client": "npm start --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
-  "author": "HexxCode Team",
+  "author": "Edudelta",
   "license": "ISC",
   "dependencies": {
     "@devexpress/dx-core": "^4.0.6",

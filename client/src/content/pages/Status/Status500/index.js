@@ -130,7 +130,7 @@ function Status500() {
                     my: 2
                   }}
                 >
-                  Shiksha Niyojak
+                  EduDelta
                 </TypographyPrimary>
                 <TypographySecondary
                   variant="h4"

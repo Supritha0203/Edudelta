@@ -18,7 +18,7 @@ function Footer() {
       >
         <Box>
           <Typography variant="subtitle1" sx={{color:"grey"}}>
-            &copy; 2023 - Shiksha Niyojak Admin Dashboard
+            &copy; 2023 - EduDelta Admin Dashboard
           </Typography>
         </Box>
         <Typography

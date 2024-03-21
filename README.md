@@ -1,24 +1,3 @@
-<div align="center">
-  <a href="https://github.com/pt3002/HexxCode-SIH-2023">
-    <img src="client/public/static/images/logo/completeLogo.JPG" alt="Logo" width="400" height="100">
-  </a>
-
-  <h3 align="center">Team HexxCode - Smart India Hackathon Winner</h3>
-
-  <p align="center">
-    Problem Statement - SIH1465
-    <br />
-    Ministry - AICTE
-    <br />
-    College of Engineering Pune, Technological University (COEP Tech)
-    <br />
-    <a href = "#usage"><strong>Demo</strong></a>
-    ·
-    <a href="https://www.canva.com/design/DAF3TheBPcE/mPds3cU6rbFVqEu2z2EPrw/edit?utm_content=DAF3TheBPcE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"><strong>Presentation</strong></a>
-    <br />
-    <br />
-  </p>
-</div>
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -46,7 +25,7 @@
 
 ## About The Project
 
-HexxCode's Shiksha Niyojak is a unified portal for developing a model curriculum for all the AICTE Approved institutes. This portal connects all the educational stakeholders and aids them in designing a standardized model curriculum for all the approved institutes. 
+ EduDelta is a unified portal for developing a model curriculum for all the AICTE Approved institutes. This portal connects all the educational stakeholders and aids them in designing a standardized model curriculum for all the approved institutes. 
 
 Here's a brief description and role divisions of all the stakeholders:
 * <b>AICTE Admin : </b> Approves Curriculum Developers, Releases Educational Guidelines, Appoints Bureau Heads, Approves Curriculums and Redirects them to Educational Experts 
@@ -68,7 +47,7 @@ Here's a brief description and role divisions of all the stakeholders:
 <!-- GETTING STARTED -->
 ## Getting Started
 
-Following are the instructions to set-up Shiksha Niyojak and run it locally.
+Following are the instructions to set-up EduDelta and run it locally.
 
 ### Prerequisites
 
@@ -131,64 +110,32 @@ https://github.com/pt3002/HexxCode-SIH-2023/assets/87142731/7906c22d-8b69-4597-a
 ## Contributors
 
 <p>
-  <strong>Prerna Tulsiani</strong>
+  <strong>Supritha Rao M</strong>
   <br />
-  <a href="https://in.linkedin.com/in/prerna-tulsiani-00b894202" rel="nofollow noreferrer">
+  <a href="https://www.linkedin.com/in/supritharaom/" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
   </a> &nbsp; 
-  <a href="https://github.com/pt3002" rel="nofollow noreferrer">
+  <a href="https://github.com/Supritha0203" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
   </a>
 </p>
 <p>
-  <strong>Tanvi Kale</strong>
+  <strong>Hamees Sajid</strong>
   <br />
-  <a href="https://in.linkedin.com/in/tanvi-mahesh-kale-9669b9205" rel="nofollow noreferrer">
+  <a href="https://www.linkedin.com/in/hamees-sajid/" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
   </a> &nbsp; 
-  <a href="https://github.com/kmnat" rel="nofollow noreferrer">
+  <a href="https://github.com/HameesSajid" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
   </a>
 </p>
 <p>
-  <strong>Jia Johnson</strong>
+  <strong>Sushma Meday</strong>
   <br />
-  <a href="https://in.linkedin.com/in/jia-johnson-533733248" rel="nofollow noreferrer">
+  <a href="https://www.linkedin.com/in/sushma-mede-a18885227/" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
   </a> &nbsp; 
-  <a href="https://github.com/jiaj21" rel="nofollow noreferrer">
+  <a href="https://github.com/SushmaMeday" rel="nofollow noreferrer">
     <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
   </a>
 </p>
-<p>
-  <strong>Harshal Kausadikar</strong>
-  <br />
-  <a href="https://in.linkedin.com/in/harshal-kausadikar-805b55204" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
-  </a> &nbsp; 
-  <a href="https://github.com/HarshalAbhayKausadikar" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
-  </a>
-</p>
-<p>
-  <strong>Pratik Patil</strong>
-  <br />
-  <a href="https://in.linkedin.com/in/pratik-patil-b44a18202?trk=public_profile_browsemap-profile" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
-  </a> &nbsp; 
-  <a href="https://github.com/ppatil002" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
-  </a>
-</p>
-<p>
-  <strong>Abhinav Kurule</strong>
-  <br />
-  <a href="https://in.linkedin.com/in/abhinav-kurule-5339b3252" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/gVE0j.png" alt="linkedin"> LinkedIn
-  </a> &nbsp; 
-  <a href="https://github.com/abhi-1003" rel="nofollow noreferrer">
-    <img src="https://i.stack.imgur.com/tskMh.png" alt="github"> Github
-  </a>
-</p>
-
-

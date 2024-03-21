@@ -126,7 +126,7 @@ const ProfileCover = () => {
                 Welcome {dict.details.name} !
               </Typography>
               <Typography variant="subtitle2">
-                Shiksha Niyojak an Easy to Use Curriculum Development and
+                EduDelta an Easy to Use Curriculum Development and
                 Management Tool
               </Typography>
             </Box>

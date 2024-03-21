@@ -99,7 +99,7 @@ function Logo() {
   const theme = useTheme();
 
   return (
-    <TooltipWrapper title=" Shiksha Niyojak" arrow>
+    <TooltipWrapper title=" EduDelta" arrow>
       <LogoWrapper
         to="/overview"
         style={{ display: "flex", flexDirection: "row" }}
@@ -131,7 +131,7 @@ function Logo() {
             margin: "15%",
           }}
         />
-        {/* <Typography variant="h2" style={{color:"white", margin:"15%"}}> Shiksha Niyojak</Typography> */}
+        {/* <Typography variant="h2" style={{color:"white", margin:"15%"}}> EduDelta</Typography> */}
         <Grid
           align="left"
           sx={{
@@ -142,10 +142,10 @@ function Logo() {
           }}
         >
           <Typography variant="h3" style={{ color: "white", margin: "2%" }}>
-            शिक्षा नियोजक
+            EduDelta
           </Typography>
-          <Typography variant="h4" style={{ color: "white", margin: "2%" }}>
-            Shiksha Niyojak
+          <Typography variant="h6" style={{ color: "white", margin: "2%" }}>
+            Where Curriculum meets Technology
           </Typography>
         </Grid>
 
