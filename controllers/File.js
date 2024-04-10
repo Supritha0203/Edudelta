@@ -1,5 +1,5 @@
 const multer = require("multer");
-const { GridFsStorage } = require("multer-gridfs-storage");
+const  GridFsStorage  = require("multer-gridfs-storage");
 const path = require("path");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
@@ -35,7 +35,7 @@ const uploadFileGrid = multer({
 exports.uploadFile = (req, res) => {
   uploadFileGrid(req, res, (err) => {
     if (err || !req.file) {
-      console.log(err);
+      console.log('this is the file upload error',err,!req.file);
       return res.status(500).json({ error: "couldn't upload file" });
     }
     const { filename, originalname, contentType, id } = req.file;

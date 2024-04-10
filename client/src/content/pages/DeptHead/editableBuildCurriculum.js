@@ -424,7 +424,7 @@ const downloadPDF = () => {
             className="textPrimary"
             onClick={() => {
               navigate("/deptHead/createDocument", {
-                "state" : rows[id-1]["name"]
+                "state" : rows.find(obj => obj.id === id).name,
               });
             }}
             color="inherit"
@@ -487,8 +487,7 @@ const downloadPDF = () => {
         <DialogContent>
           <Box p={2}>
             <Grid item xs={12} sx={{ mt: 2 }}>
-                <div ref = {pdfRef}>{ parse (html) }</div>
-            
+            <div ref={pdfRef}>{ typeof html === 'string' ? parse(html) : null }</div>            
             </Grid>
           </Box>
         </DialogContent>
