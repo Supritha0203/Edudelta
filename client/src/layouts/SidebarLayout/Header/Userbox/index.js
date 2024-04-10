@@ -60,9 +60,9 @@ const UserBoxDescription = styled(Typography)(
 
 function HeaderUserbox() {
   const user = {
-    name: "Kriti",
+    name: "Siri Watson",
     avatar: "/static/images/avatars/1.jpg",
-    jobtitle: "Project Manager",
+    jobtitle: "User",
   };
 
   const ref = useRef(null);

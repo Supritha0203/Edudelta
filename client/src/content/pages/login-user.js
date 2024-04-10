@@ -10,16 +10,14 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
 import emailjs from "@emailjs/browser";
-import { Avatar, ButtonGroup, Box } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Footer from "../../components/Footer";
 import { backendURL } from "../../configKeys";
 import Swal from "sweetalert2";
 import axios from "axios";
-import UserTokenState from "../../contexts/UserTokenState";
 import UserTokenContext from "../../contexts/UserTokenContext";
 import { useContext } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import bg from "../../theme/bg.jpg";
 import GroupsIcon from "@mui/icons-material/Groups";
 import SchoolIcon from "@mui/icons-material/School";
@@ -80,7 +78,7 @@ export default function CurriculumDeveloperLogin() {
     } else if (value === "3") {
       setDropDown(false);
       setUser("AICTE Administrator");
-      setNotHead(true);
+      setNotHead(false);
       setClicked("ad");
     } else {
       setLink("");
@@ -136,7 +134,7 @@ export default function CurriculumDeveloperLogin() {
       return "/deptHead/viewGroups";
     }
   };
-  const sendEmail = (e) => {
+const sendEmail = (e) => {
     e.preventDefault();
 
     if (location.state.body) {
@@ -248,10 +246,13 @@ export default function CurriculumDeveloperLogin() {
                 showConfirmButton: false,
                 timer: 3000,
               });
-              let token_dict = res.data.token;
-              localStorage.setItem("shiksha-niyojak", token_dict.token);
-              localStorage.setItem("shiksha-niyojak-role", res.data.role);
-              console.log("Login ls ", localStorage);
+              console.log("Login res ", res.data);
+              if (res.data !== "admin is working") {
+                let token_dict = res.data.token;
+                localStorage.setItem("shiksha-niyojak", token_dict.token);
+                localStorage.setItem("shiksha-niyojak-role", res.data.role);
+                console.log("Login ls ", localStorage);
+              }
               navigate(navigate_page);
             }
           }
@@ -262,7 +263,13 @@ export default function CurriculumDeveloperLogin() {
         });
     } else {
       console.log(errors);
-      alert("Please fill all data first");
+      if (errors.type === 'user not selected') return (Swal.fire({
+        icon: "error",
+        title: "ERROR",
+        text: errors.type,
+      }))
+      else alert("Please fill all data first");
+
     }
   };
 
@@ -438,13 +445,13 @@ export default function CurriculumDeveloperLogin() {
                   variant="h2"
                   style={{ color: "#02263C", margin: "2%" }}
                 >
-                  शिक्षा नियोजक
+                  EduDelta
                 </Typography>
                 <Typography
-                  variant="h4"
+                  variant="h6"
                   style={{ color: "#02263C", margin: "2%" }}
                 >
-                  Shiksha Niyojak
+                  Where Curriculum meets Technology
                 </Typography>
               </Grid>
               <img
@@ -485,12 +492,12 @@ export default function CurriculumDeveloperLogin() {
                       {option.label}
                     </MenuItem>
                   ))} */}
-                   <MenuItem key="1" value="1" selected >
-                      Curriculum Developer
-                    </MenuItem>
-                   <MenuItem key="4" value="4">
-                      Bureau
-                    </MenuItem>
+                  <MenuItem key="1" value="1" selected >
+                    Curriculum Developer
+                  </MenuItem>
+                  <MenuItem key="4" value="4">
+                    Bureau
+                  </MenuItem>
                 </TextField>
               </Grid>
             )}

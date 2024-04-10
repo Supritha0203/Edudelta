@@ -130,47 +130,47 @@ export default function ViewDraftStatus() {
   const handleAddGuideline = () => {
     if (fileData) {
       let URL = backendURL + "/File/upload";
-      axios.post(URL, fileData).then(function (response) {
-        if (response && response.data && response.data.filename) {
-          // console.log(response.data.filename);
-          let data = newGuideline;
-          data.mongo_file_id = response.data.filename;
-          setNewGuideline(data);
-
-          let body = {
-            id: uuid(),
-            title: newGuideline.title,
-            description: newGuideline.description,
-            mongo_file_id: response.data.filename,
-          };
-
-          axios
-            .post(backendURL + "/deptHead/addCurriculum", body)
-            .then((res) => {
-              if (res.data.message) {
-                Swal.fire({
-                  icon: "success",
-                  title: "SUCCESS",
-                  text: res.data.message,
-                  showConfirmButton: false,
-                  timer: 3000,
-                }).then((confirm) => {
-                  if (confirm) {
-                    window.location.reload();
-                  }
-                });
-              } else if (res.data.error) {
-                Swal.fire({
-                  icon: "error",
-                  title: "ERROR",
-                  text: res.data.error,
-                  showConfirmButton: false,
-                  timer: 3000,
-                });
-              }
-            });
-        }
-      });
+        axios.post(URL, fileData).then(function (response) {
+          if (response && response.data && response.data.filename) {
+            // console.log(response.data.filename);
+            let data = newGuideline;
+            data.mongo_file_id = response.data.filename;
+            setNewGuideline(data);
+  
+            let body = {
+              id: uuid(),
+              title: newGuideline.title,
+              description: newGuideline.description,
+              mongo_file_id: response.data.filename,
+            };
+  
+            axios
+              .post(backendURL + "/deptHead/addCurriculum", body)
+              .then((res) => {
+                if (res.data.message) {
+                  Swal.fire({
+                    icon: "success",
+                    title: "SUCCESS",
+                    text: res.data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                  }).then((confirm) => {
+                    if (confirm) {
+                      window.location.reload();
+                    }
+                  });
+                } else if (res.data.error) {
+                  Swal.fire({
+                    icon: "error",
+                    title: "ERROR",
+                    text: res.data.error,
+                    showConfirmButton: false,
+                    timer: 3000,
+                  });
+                }
+              });
+          }
+        });
     } else {
       Swal.fire({
         icon: "error",

@@ -108,6 +108,7 @@ const DynamicRoutes = () => {
       element: <RegisterEducator />,
       children: [],
     },
+    //AICTE ADMIN
     {
       path: "aicte",
       element: <AICTELayout />,
@@ -159,6 +160,7 @@ const DynamicRoutes = () => {
     //     element : <DiscussionForum />
     //   },]}
   ];
+  //EDUCATOR ROUTES
   if (role == "Educator") {
     all_routes.push({
       path: "ED",
@@ -223,6 +225,7 @@ const DynamicRoutes = () => {
   //     ],
   //   });
   // }
+  //CURRICULUM DEVELOPER ROUTES
   else if (role == "CurriculumDeveloper" ) {
     all_routes.push({
       path: "curriculumDeveloper",
@@ -280,7 +283,7 @@ const DynamicRoutes = () => {
       ],
     });
   }
-
+  //BUREAU ROUTES
   all_routes.push({
     path: "deptHead",
     element: <DeptHeadLayout />,

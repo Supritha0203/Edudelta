@@ -672,16 +672,23 @@ exports.getAllDocuments = async (req, res) => {
             let cd1, cd2, final;
             cd1 = await CDLogin.findCDById(save_resp["createdBy"]);
             await save
-              .findById(last_modified_save_creation_id)
-              .then(async (save_resp2) => {
+            .findById(last_modified_save_creation_id)
+            .then(async (save_resp2) => {
+              try {
                 cd2 = await CDLogin.findCDById(save_resp2["createdBy"]);
+                if (!cd1[0] || !cd2[0]) {
+                  throw new Error('CD not found');
+                }
                 final = {
                   creationCD: cd1[0]["name"],
                   lastModifiedCD: cd2[0]["name"],
                   ...documents[i],
                 };
                 complete.push(final);
-              });
+              } catch (error) {
+                console.error(error);
+              }
+            });
           });
         }
         //console.log(complete)

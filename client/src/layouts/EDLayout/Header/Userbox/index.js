@@ -61,9 +61,9 @@ const UserBoxDescription = styled(Typography)(
 
 function HeaderUserbox() {
   const user = {
-    name: 'Educator',
+    name: 'Edward Smith',
     avatar: '/static/images/avatars/edu.jpg',
-    jobtitle: 'educator'
+    jobtitle: 'Educator'
   };
 
   const ref = useRef(null);

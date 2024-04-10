@@ -312,7 +312,7 @@ export default function BuildCurriculum() {
             className="textPrimary"
             onClick={() => {
               navigate("/curriculumDeveloper/createDocument", {
-                "state" : rows[id-1]["name"]
+                "state" : rows.find((obj)=>obj.id).name
               });
             }}
             color="inherit"
