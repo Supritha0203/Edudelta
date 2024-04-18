@@ -7,112 +7,119 @@ exports.GetAllPost = async (req, res, next) => {
   try {
     const user = req.params && req.params.user;
     if (!user) {
-      return res.status(400).send({ err: " missing User" });
+      return res.status(400).send({ err: "Missing User" });
     }
-    let ans_posts = await Post.find()
+    const ans_posts = await Post.find()
       .populate("tags")
       .sort({ time: -1 })
       .exec();
-    // let all_posts = ans_posts;
-    let all_posts = [];
-    for (let i = 0; i < ans_posts.length; i++) {
-      let liked = false;
-      let upvotes_array = ans_posts[i].upvotes;
-      // console.log(
-      //   i,
-      //   ans_posts[i].title,
-      //   upvotes_array.includes(user),
-      //   upvotes_array,
-      //   user
-      // );
-      if (upvotes_array.includes(user)) {
-        liked = true;
-      }
-      let n = {
-        title: ans_posts[i].title,
-        isLiked: liked,
-        tags: ans_posts[i].tags,
-        upvotes: ans_posts[i].upvotes,
-        views: ans_posts[i].views,
-        replies: ans_posts[i].replies,
-        _id: ans_posts[i]._id,
-        description: ans_posts[i].description,
-        author: ans_posts[i].author,
-        time: ans_posts[i].time,
-      };
-      all_posts.push(n);
-    }
-    res.send({ all_posts: all_posts });
+
+    const all_posts = ans_posts.map(post => ({
+      title: post.title,
+      isLiked: post.upvotes.includes(user),
+      tags: post.tags,
+      upvotes: post.upvotes,
+      views: post.views,
+      replies: post.replies,
+      _id: post._id,
+      description: post.description,
+      author: post.author,
+      time: post.time,
+    }));
+
+    res.send({ all_posts });
   } catch (error) {
     console.log(error);
-    res.send({ error: "Unable To Fetch" });
+    res.status(500).send({ error: "Unable To Fetch" });
   }
 };
+
 
 exports.GetPostById = async (req, res, next) => {
   const id = req.params && req.params.id;
   if (!id) {
-    return res.status(400).send({ err: " missing Id" });
+    return res.status(400).send({ err: "Missing Id" });
   }
   try {
-    const post = await Post.find({ _id: id }).exec();
-    const views = post[0].views;
-    post[0].views = views + 1;
-    const result = await post[0].save();
-    res.send(post[0]);
+    const post = await Post.findById(id).exec();
+    if (!post) {
+      return res.status(404).send({ err: "Post not found" });
+    }
+    post.views += 1; // Increment views count
+    await post.save(); // Save updated post with incremented views count
+    res.send(post);
   } catch (error) {
-    console.log("error: ", error);
-    return res.send(error.message);
+    console.log("Error: ", error);
+    res.status(500).send({ error: "Internal Server Error" });
   }
 };
+
 
 // done
 exports.AddPost = async (req, res, next) => {
   const { title, tags, description, author } = req.body;
-  const tags_array = [];
-  for (let i = 0; i < tags.length; i++) {
-    try {
-      const tag_in_db = await Tag.findOne({ _id: tags[i] }).exec();
-      if (!tag_in_db) return res.status(400).send("Invalid Tag");
-      tags_array.push(tag_in_db);
-    } catch (error) {
-      console.log(error);
-      res.send({ error: "Cannot Find Tag" });
-    }
-  }
-  const post = new Post({
-    title: title,
-    tags: tags_array,
-    description: description,
-    author: author,
-    views: 1,
-  });
   try {
+    // Check if tags exist in the database
+    const tagsInDB = await Tag.find({ _id: { $in: tags } }).exec();
+    if (tagsInDB.length !== tags.length) {
+      return res.status(400).send("Invalid Tag");
+    }
+
+    // Create an array of tag objects
+    const tagsArray = tagsInDB.map((tag) => tag._id);
+
+    // Create a new post
+    const post = new Post({
+      title,
+      tags: tagsArray,
+      description,
+      author,
+      views: 1,
+    });
+
+    // Save the post
     await post.save();
-    res.send({ message: "Post succesfully created" });
+    
+    // Send response
+    res.send({ message: "Post successfully created" });
   } catch (error) {
-    console.log("error: ", error);
+    console.log("Error: ", error);
+    res.status(500).send({ error: "Internal Server Error" });
   }
 };
 
+
 exports.AddLike = async (req, res, next) => {
   const { id, user } = req.body;
-  const post = await Post.findById(id).exec();
-  if (!post) return res.status(400).send("Post doesn't exists");
-  // if (post.author == req.user._id)
-  //   return res.status(400).send("You can't upvote your own post");
-  const upvoteArray = post.upvotes;
-  const index = upvoteArray.indexOf(user);
-  if (index === -1) {
-    upvoteArray.push(user);
-  } else {
-    upvoteArray.splice(index, 1);
+  try {
+    // Find the post by its id
+    const post = await Post.findById(id).exec();
+    if (!post) {
+      return res.status(400).send("Post doesn't exist");
+    }
+
+    // Check if the user has already upvoted the post
+    const upvoteIndex = post.upvotes.indexOf(user);
+    if (upvoteIndex === -1) {
+      // If the user hasn't upvoted, add the user to the upvotes array
+      post.upvotes.push(user);
+    } else {
+      // If the user has upvoted, remove the user from the upvotes array
+      post.upvotes.splice(upvoteIndex, 1);
+    }
+
+    // Save the updated post
+    await post.save();
+
+    // Fetch the updated post
+    const updatedPost = await Post.findById(post._id).exec();
+    res.send(updatedPost);
+  } catch (error) {
+    console.log("Error: ", error);
+    res.status(500).send({ error: "Internal Server Error" });
   }
-  post.upvotes = upvoteArray;
-  const result = await post.save();
-  const post_new = await Post.find({ _id: post._id }).exec();
-  res.send(post_new);
 };
+
 
 // Done
 exports.GetTrending = async (req, res, next) => {
@@ -132,31 +139,45 @@ exports.GetTrending = async (req, res, next) => {
 // done
 exports.GetUnanswered = async (req, res, next) => {
   try {
-    let all_post = await Post.find().populate("tags");
-    let unanswered_post = [];
-    for (let i = 0; i < all_post.length; i++) {
-      let post_id = all_post[i]._id;
-      const reply = await Reply.findOne({ post: post_id }).exec();
-      if (!reply) {
-        unanswered_post.push(all_post[i]);
-      }
-    }
-    res.send(unanswered_post);
+    // Find all posts and populate tags
+    const all_posts = await Post.find().populate("tags");
+
+    // Filter out posts that have no replies
+    const unanswered_posts = await Promise.all(
+      all_posts.map(async (post) => {
+        const hasReplies = await Reply.exists({ post: post._id });
+        return hasReplies ? null : post;
+      })
+    );
+
+    // Remove null values (posts with replies) from the array
+    const filtered_unanswered_posts = unanswered_posts.filter((post) => post !== null);
+
+    // Send the list of unanswered posts in the response
+    res.send(filtered_unanswered_posts);
   } catch (error) {
-    console.log(error);
-    res.send({ error: "Unable To Fetch" });
+    // Handle errors
+    console.error("Error:", error);
+    res.status(500).send({ error: "Unable To Fetch" });
   }
 };
+
 
 // done
 exports.GetTags = async (req, res, next) => {
   try {
+    // Retrieve all tags from the database
     const tags = await Tag.find().exec();
+
+    // Send the tags in the response
     res.send(tags);
   } catch (error) {
-    console.log(error);
+    // Handle errors
+    console.error("Error:", error);
+    res.status(500).send({ error: "Unable to fetch tags" });
   }
 };
+
 
 exports.AddTags = async (req, res, next) => {
   const { name } = req.body;
@@ -200,51 +221,43 @@ exports.AddReply = async (req, res, next) => {
   const { id, comment, author, previousReplies } = req.body;
   try {
     const post = await Post.findById(id).exec();
-  } catch (ex) {
-    return res
-      .status(400)
-      .send({ error: "The Post with given ID doesn't exists!" });
-  }
-  const reply = new Reply({
-    post: id,
-    comment: comment,
-    author: author,
-  });
-  try {
-    await reply.save().then((resp) => {
-      previousReplies.push(resp._id);
-      console.log(previousReplies);
-      Post.updateOne(
-        { _id: id },
-        { $addToSet: { replies: previousReplies } },
-        function (err, result) {
-          if (err) {
-            res.send(err);
-          } else {
-            res.status(200).send({ message: "Reply Added" });
-          }
-        }
-      );
+    if (!post) {
+      return res.status(400).send({ error: "The Post with given ID doesn't exist!" });
+    }
+      const reply = new Reply({
+      post: id,
+      comment: comment,
+      author: author,
     });
-    // const reply_populated = await Reply.find({ _id: reply._id })
-    //   .populate("post")
-    //   .exec();
-    // res.send(reply_populated);
-  } catch (ex) {
-    console.log("error: ", ex);
-    res.send({ error: "Unable To Reply" });
+
+    // Save the reply to the database
+    const savedReply = await reply.save();
+
+    // Update the post with the new reply
+    const updatedPost = await Post.updateOne(
+      { _id: id },
+      { $addToSet: { replies: savedReply._id } }
+    );
+
+    // Return a success message
+    res.status(200).send({ message: "Reply Added" });
+  } catch (error) {
+    // Log any errors and send an error response
+    console.error("Error adding reply:", error);
+    res.status(500).send({ error: "Unable to add reply" });
   }
 };
 
 exports.GetReply = async (req, res, next) => {
   const id = req.params && req.params.id;
   if (!id) {
-    return res.status(400).send({ err: " Missing Id" });
+    return res.status(400).send({ error: "Missing Id" });
   }
   try {
     const replies = await Reply.find({ post: id }).exec();
     res.send(replies);
-  } catch (ex) {
-    return res.status(400).send("The Post with given ID doesn't exists!");
+  } catch (error) {
+    console.error("Error:", error);
+    return res.status(500).send({ error: "Internal Server Error" });
   }
 };

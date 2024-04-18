@@ -4,15 +4,17 @@ const Calendar = require("../models/calendar");
 exports.getAllMeetings = async (req, res) => {
   const groupId = req.params && req.params.groupId;
   if (!groupId) {
-    return res.status(400).send({ err: " missing Group Id" });
+    return res.status(400).send({ error: "Missing Group Id" });
   }
   try {
     const meetings = await Calendar.find({ groupId: groupId }).exec();
     return res.send(meetings);
   } catch (error) {
-    console.log(error);
+    console.error("Error fetching meetings:", error);
+    return res.status(500).send({ error: "An error occurred while fetching meetings" });
   }
 };
+
 
 exports.AddMeeting = async (req, res) => {
   const {
@@ -62,36 +64,26 @@ exports.UpdateMeeting = async (req, res) => {
       meeting.endTime = endTime;
       meeting.createdBy = createdBy;
       meeting.groupId = groupId;
-      await meeting
-        .save()
-        .then(() => {
-          return res.send({ message: "Updated Successfully" });
-        })
-        .catch((error) => {
-          console.log(error);
-          return res.send({ error: "Unable To Update" });
-        });
+      await meeting.save();
+      return res.send({ message: "Updated Successfully" });
     } else {
-      return res.send({ error: "No Meeting Found" });
+      return res.status(404).send({ error: "No Meeting Found" });
     }
   } catch (error) {
     console.log(error);
+    return res.status(500).send({ error: "Unable To Update" });
   }
 };
+
 
 exports.DeleteMeeting = async (req, res) => {
   let { id } = req.body;
   try {
-    await Calendar.deleteOne({ _id: id })
-      .exec()
-      .then(() => {
-        return res.send({ message: "Deleted Successfully" });
-      })
-      .catch((error) => {
-        console.log(error);
-        return res.send({ error: "Unable To Delete" });
-      });
+    await Calendar.deleteOne({ _id: id }).exec();
+    return res.send({ message: "Deleted Successfully" });
   } catch (error) {
     console.log(error);
+    return res.status(500).send({ error: "Unable To Delete" });
   }
 };
+

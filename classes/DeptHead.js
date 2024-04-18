@@ -98,7 +98,7 @@ class DeptHeadNotification {
 }
 class CurriculumStatus{
     static async getAllGuidelines(department) {
-      let sql = `Select * from curriculum_draft where department = "${department}"`;
+      let sql = `Select * from curriculum_draft`;
       const [guidelines, _] = await db.execute(sql);
       return guidelines;
     }
@@ -107,10 +107,10 @@ class CurriculumStatus{
       id,
       title,
       description,
-      mongo_file_id,
       department,
+      mongo_file_id,
     ) {
-      let sql = `INSERT INTO curriculum_draft (id, department,mongo_file_id, status, message, title) VALUES ("${id}","${department}","${mongo_file_id}", "P", "", "${title}");`;
+      let sql = `INSERT INTO curriculum_draft (id, department,mongo_file_id, status, message, title) VALUES ("${id}","${department}","${mongo_file_id}", "P", "${description}", "${title}");`;
       try {
         await db.execute(sql);
       } catch (error) {

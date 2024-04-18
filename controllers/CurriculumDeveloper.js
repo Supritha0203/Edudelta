@@ -89,6 +89,8 @@ exports.CDRegistration = async (req, res, next) => {
       name,
       gender,
       university,
+      department,
+      specializationDomain,
       college,
       mongo_file_id,
       password,
@@ -104,6 +106,8 @@ exports.CDRegistration = async (req, res, next) => {
       name,
       gender,
       university,
+      department,
+      specializationDomain,
       college,
       mongo_file_id,
       password
@@ -490,50 +494,46 @@ exports.getAllCDsofDepartment = async (req, res) => {
 // MONGO DB Requests
 exports.createDocument = async (req, res) => {
   const { title, description, createdBy, subjectName } = req.body;
-  if (!(title, description)) {
+  if (!(title && description)) {
     return res.status(400).send({ error: "Input Fields Missing" });
   }
+
+  try {
     const newDocument = new document({
       title,
       description,
       subjectName
     });
-    newDocument
-      .save()
-      .then((resp) => {
-        let documentId = resp._id;
-        const newSave = new save({
-          documentId,
-          createdBy,
-        });
 
-        newSave.save().then((save_resp) => {
-          let previous_saveIds = resp.saveIds;
-          previous_saveIds.push(save_resp._id);
-          // updating saveId array
-          document.updateOne(
-            { _id: resp._id },
-            { $addToSet: { saveIds: previous_saveIds } },
-            function (err, result) {
-              if (err) {
-                res.send(err);
-              } else {
-                res
-                  .status(200)
-                  .send({ message: "Document Created Successfully" });
-              }
-            }
-          );
-        });
-      })
-      .catch((err) => res.status(400).json({ error: err.message }));
-  
+    const resp = await newDocument.save();
+
+    const documentId = resp._id;
+
+    const newSave = new save({
+      documentId,
+      createdBy,
+    });
+
+    const saveResp = await newSave.save();
+
+    const previous_saveIds = resp.saveIds;
+    previous_saveIds.push(saveResp._id);
+
+    // Update saveId array
+    await document.updateOne(
+      { _id: resp._id },
+      { $addToSet: { saveIds: previous_saveIds } }
+    );
+
+    res.status(200).send({ message: "Document Created Successfully" });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 };
 
 exports.addNewSave = async (req, res) => {
   let cd_id = req.userId;
   let cd = await CDLogin.findCDById(cd_id);
-  // console.log(cd);
   if (cd.length === 0) {
     res.send({
       message: "This User is not Authorised",
@@ -556,27 +556,26 @@ exports.addNewSave = async (req, res) => {
       commitType,
       createdBy,
     });
-    newSave.save().then((save_resp) => {
+    try {
+      const save_resp = await newSave.save();
       previous_saveIds.push(save_resp._id);
-      // updating save id array
-      document.updateOne(
+      // Updating save id array
+      const result = await document.updateOne(
         {
           _id: documentId,
         },
         {
           $addToSet: { saveIds: previous_saveIds },
-        },
-        function (err, result) {
-          if (err) {
-            res.send(err);
-          } else {
-            res.status(200).send({ message: "Document Saved Successfully" });
-          }
         }
       );
-    });
+      //
+      res.status(200).send({ message: "Document Saved Successfully" });
+    } catch (err) {
+      res.status(500).send(err);
+    }
   }
 };
+
 
 exports.DeleteSubject = async (req, res, next) => {
   try {
@@ -589,38 +588,46 @@ exports.DeleteSubject = async (req, res, next) => {
   }
 };
 
-exports.getAllDocumentsBySubjectName = async(req, res, next) => {
-  try{
-    let {subjectName} = req.body
-    await document.find({subjectName : subjectName}).then((resp) => {
+exports.getAllDocumentsBySubjectName = async (req, res, next) => {
+  try {
+    let { subjectName } = req.body
+    await document.find({ subjectName: subjectName }).then((resp) => {
       res.send(resp)
     })
   }
-  catch(error){
+  catch (error) {
     console.log(error)
   }
 }
 
 // get body of last save of a particular document
 exports.GetLastSaveBody = async (req, res, next) => {
-  const documentId = req.params && req.params.documentId;
-  if (!documentId) {
-    return res.status(400).send({ err: "Missing Document ID" });
-  }
-  let cd_id = req.userId;
-  let cd = await CDLogin.findCDById(cd_id);
-  // console.log(cd);
-  if (cd.length === 0) {
-    res.send({
-      message: "This User is not Authorised",
-    });
-  } else {
-    document.findById(documentId).then((resp) => {
-      let last_save_id = resp.saveIds[resp.saveIds.length - 1];
-      save.findById(last_save_id).then((save_resp) => {
-        return res.status(200).send({ body: save_resp.body });
+  try {
+
+
+    const documentId = req.params && req.params.documentId;
+    if (!documentId) {
+      return res.status(400).send({ err: "Missing Document ID" });
+    }
+    let cd_id = req.userId;
+    let cd = await CDLogin.findCDById(cd_id);
+    // console.log(cd);
+    if (cd.length === 0) {
+      res.send({
+        message: "This User is not Authorised",
       });
-    });
+    } else {
+      document.findById(documentId).then((resp) => {
+        let last_save_id = resp.saveIds[resp.saveIds.length - 1];
+        save.findById(last_save_id).then((save_resp) => {
+          console.log("🚀 ~ save.findById ~ save_resp:", save_resp)
+          return res.status(200).send({ body: save_resp.body });
+        });
+      });
+      
+    }
+  } catch (error) {
+    console.log("🚀 ~ exports.GetLastSaveBody= ~ error:", error);
   }
 };
 
@@ -658,22 +665,35 @@ exports.GetCommitsHistory = async (req, res, next) => {
 };
 
 exports.getAllDocuments = async (req, res) => {
-    document
-      .find()
-      .lean()
-      .exec()
-      .then(async (documents) => {
-        let complete = [];
-        for (let i = 0; i < documents.length; i++) {
-          let save_creation_id = documents[i].saveIds[0];
-          let last_modified_save_creation_id =
-            documents[i].saveIds[documents[i].saveIds.length - 1];
-          await save.findById(save_creation_id).then(async (save_resp) => {
-            let cd1, cd2, final;
-            cd1 = await CDLogin.findCDById(save_resp["createdBy"]);
-            await save
+  document
+    .find()
+    .lean()
+    .exec()
+    .then(async (documents) => {
+      console.log("🚀 ~ .then ~ documents:", documents)
+      let complete = [];
+      for (let i = 0; i < documents.length; i++) {
+        let save_creation_id = documents[i].saveIds[0];
+        let last_modified_save_creation_id =
+          documents[i].saveIds[documents[i].saveIds.length - 1];
+        await save.findById(save_creation_id).then(async (save_resp) => {
+          if (!save_resp) {
+            console.error("Save document not found for ID:", save_creation_id);
+            return; // Skip this iteration if save document is not found
+          }
+
+          let cd1, cd2, final;
+          cd1 = await CDLogin.findCDById(save_resp["createdBy"]);
+          console.log("🚀 ~ awaitsave.findById ~ cd1:", cd1)
+
+          await save
             .findById(last_modified_save_creation_id)
             .then(async (save_resp2) => {
+              if (!save_resp2) {
+                console.error("Save document not found for ID:", last_modified_save_creation_id);
+                return; // Skip this iteration if save document is not found
+              }
+
               try {
                 cd2 = await CDLogin.findCDById(save_resp2["createdBy"]);
                 if (!cd1[0] || !cd2[0]) {
@@ -689,12 +709,13 @@ exports.getAllDocuments = async (req, res) => {
                 console.error(error);
               }
             });
-          });
-        }
-        //console.log(complete)
-        res.status(200).send({ complete });
-      });
+        });
+      }
+      console.log(complete)
+      res.status(200).send({ complete });
+    });
 };
+
 
 exports.getAllDocumentsForEditAccess = async (req, res) => {
   let cd_id = req.userId;

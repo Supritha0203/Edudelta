@@ -44,11 +44,13 @@ class curriculumDeveloperFeatures {
     name,
     gender,
     university,
-    college,
+    department,
+    specializationDomain,
+    college, 
     mongo_file_id,
     password
   ) {
-    let sql = `INSERT INTO curriculum_developer(id, email, name, gender, university, college, resume_file_id,password) VALUES ("${id}","${email}","${name}","${gender}","${university}","${college}","${mongo_file_id}","${password}");`;
+    let sql = `INSERT INTO curriculum_developer(id, email, name, gender, university, college, resume_file_id,password,department,specialization,status) VALUES ("${id}","${email}","${name}","${gender}","${university}","${college}","${mongo_file_id}","${password}","${department}","${specializationDomain}","P");`;
     try {
       await db.execute(sql);
       console.log("reflected in table");

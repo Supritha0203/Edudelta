@@ -73,7 +73,7 @@ export default function ApproveCurriculum() {
     },
     {
       field: "mongo_file_id",
-      headerName: "Resume",
+      headerName: "Description",
       width: 110,
       renderCell: (params) => {
         return (

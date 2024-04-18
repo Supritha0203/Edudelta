@@ -15,27 +15,28 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { fDate } from "../../../utils/formatTime";
 import EditIcon from "@mui/icons-material/Edit";
+import MenuItem from "@mui/material/MenuItem";
 import DeleteIcon from "@mui/icons-material/Delete";
 const getStatus = (status) => {
-    const map = {
-      A: {
-        text: "Approved",
-        color: "success",
-      },
-      R: {
-        text: "Rejected",
-        color: "error",
-      },
-      P: {
-        text: "Pending",
-        color: "warning",
-      },
-    };
-  
-    const { text, color } = map[status];
-  
-    return <Label color={color}>{text}</Label>;
+  const map = {
+    A: {
+      text: "Approved",
+      color: "success",
+    },
+    R: {
+      text: "Rejected",
+      color: "error",
+    },
+    P: {
+      text: "Pending",
+      color: "warning",
+    },
   };
+
+  const { text, color } = map[status];
+
+  return <Label color={color}>{text}</Label>;
+};
 const uuid = require("uuid").v4;
 export default function ViewDraftStatus() {
   const [open, setOpen] = React.useState(false);
@@ -46,14 +47,51 @@ export default function ViewDraftStatus() {
   const [newGuideline, setNewGuideline] = useState({
     title: "",
     description: "",
+    department: "",
     mongo_file_id: "",
   });
+  const arr = [
+    { value: "Computer Engineering", label: "Computer Engineering" },
+    { value: "Electrical Engineering", label: "Electrical Engineering" },
+    { value: "Mechanical Engineering", label: "Mechanical Engineering" },
+    { value: "Civil Engineering", label: "Civil Engineering" },
+    { value: "Chemical Engineering", label: "Chemical Engineering" },
+    {
+      value: "Electronics and Communication Engineering",
+      label: "Electronics and Communication Engineering",
+    },
+    { value: "Information Technology", label: "Information Technology" },
+    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
+    { value: "Biotechnology", label: "Biotechnology" },
+    { value: "Automobile Engineering", label: "Automobile Engineering" },
+    { value: "Environmental Engineering", label: "Environmental Engineering" },
+    {
+      value: "Instrumentation Engineering",
+      label: "Instrumentation Engineering",
+    },
+    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
+    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
+    { value: "Mining Engineering", label: "Mining Engineering" },
+  ];
+  console.log("🚀 ~ ViewDraftStatus ~ newGuideline:", newGuideline)
 
   const columns = [
     {
       field: "title",
       headerName: "Title",
       width: 150,
+    },
+    {
+      field:"department",
+      headerName:"Department",
+      width:150,
+      renderCell:(params)=>{
+        return(
+          <div>
+            {params.row.department}
+          </div>
+        )
+      }
     },
     {
       field: "mongo_file_id",
@@ -94,10 +132,10 @@ export default function ViewDraftStatus() {
       ),
     },
     {
-        field: "message",
-        headerName: "Message from AICTE",
-        width: 150,
-      },
+      field: "message",
+      headerName: "Message from AICTE",
+      width: 150,
+    },
   ];
 
   function fileUpload(event) {
@@ -130,47 +168,48 @@ export default function ViewDraftStatus() {
   const handleAddGuideline = () => {
     if (fileData) {
       let URL = backendURL + "/File/upload";
-        axios.post(URL, fileData).then(function (response) {
-          if (response && response.data && response.data.filename) {
-            // console.log(response.data.filename);
-            let data = newGuideline;
-            data.mongo_file_id = response.data.filename;
-            setNewGuideline(data);
-  
-            let body = {
-              id: uuid(),
-              title: newGuideline.title,
-              description: newGuideline.description,
-              mongo_file_id: response.data.filename,
-            };
-  
-            axios
-              .post(backendURL + "/deptHead/addCurriculum", body)
-              .then((res) => {
-                if (res.data.message) {
-                  Swal.fire({
-                    icon: "success",
-                    title: "SUCCESS",
-                    text: res.data.message,
-                    showConfirmButton: false,
-                    timer: 3000,
-                  }).then((confirm) => {
-                    if (confirm) {
-                      window.location.reload();
-                    }
-                  });
-                } else if (res.data.error) {
-                  Swal.fire({
-                    icon: "error",
-                    title: "ERROR",
-                    text: res.data.error,
-                    showConfirmButton: false,
-                    timer: 3000,
-                  });
-                }
-              });
-          }
-        });
+      axios.post(URL, fileData).then(function (response) {
+        if (response && response.data && response.data.filename) {
+          // console.log(response.data.filename);
+          let data = newGuideline;
+          data.mongo_file_id = response.data.filename;
+          setNewGuideline(data);
+
+          let body = {
+            id: uuid(),
+            title: newGuideline.title,
+            department:newGuideline.department,
+            description: newGuideline.description,
+            mongo_file_id: response.data.filename,
+          };
+
+          axios
+            .post(backendURL + "/deptHead/addCurriculum", body)
+            .then((res) => {
+              if (res.data.message) {
+                Swal.fire({
+                  icon: "success",
+                  title: "SUCCESS",
+                  text: res.data.message,
+                  showConfirmButton: false,
+                  timer: 3000,
+                }).then((confirm) => {
+                  if (confirm) {
+                    window.location.reload();
+                  }
+                });
+              } else if (res.data.error) {
+                Swal.fire({
+                  icon: "error",
+                  title: "ERROR",
+                  text: res.data.error,
+                  showConfirmButton: false,
+                  timer: 3000,
+                });
+              }
+            });
+        }
+      });
     } else {
       Swal.fire({
         icon: "error",
@@ -229,7 +268,7 @@ export default function ViewDraftStatus() {
       setRows(res.data.guidelines);
     });
   }, []);
-
+  console.log('~~~~',rows);
   return (
     <>
       <Button
@@ -266,6 +305,29 @@ export default function ViewDraftStatus() {
             }}
           />
 
+          <TextField
+            label="Department"
+            select
+            color="primary"
+            variant="outlined"
+            name="department"
+            fullWidth={true}
+            size="small"
+            value={newGuideline.department}
+            onChange={(e) => {
+              setNewGuideline({
+                ...newGuideline,
+                department: e.target.value,
+              });
+            }}
+          >
+            {arr.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </TextField>
+
           {/* <TextField
             autoFocus
             margin="dense"
@@ -290,7 +352,7 @@ export default function ViewDraftStatus() {
                   type="file"
                   accept={".pdf"}
                   onChange={(event) => fileUpload(event)}
-                  // style={{ color: "transparent" }}
+                // style={{ color: "transparent" }}
                 />
               </Button>
             </Grid>
@@ -299,7 +361,7 @@ export default function ViewDraftStatus() {
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
-            <Button onClick={handleAddGuideline}>Add</Button>
+          <Button onClick={handleAddGuideline}>Add</Button>
         </DialogActions>
       </Dialog>
 

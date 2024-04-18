@@ -201,6 +201,8 @@ function fileUpload(event) {
             contactNumber:Data.contactNumber, 
             mongo_file_id: response.data.filename,
             gender:Data.gender, 
+            department:Data.department,
+            specializationDomain:Data.specializationDomain,
             college:Data.college, 
             university:Data.university,
             password: '12345678',

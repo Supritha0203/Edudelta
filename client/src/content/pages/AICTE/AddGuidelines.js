@@ -40,6 +40,7 @@ export default function AddGuidelines() {
       headerName: "View",
       width: 110,
       renderCell: (params) => {
+        console.log('~~~~',params.row.mongo_file_id);
         return (
           <Button>
             <DocViewer
@@ -140,7 +141,7 @@ export default function AddGuidelines() {
             description: newGuideline.description,
             mongo_file_id: response.data.filename,
           };
-
+//
           axios
             .post(backendURL + "/AICTEAdmin/addGuideline", body)
             .then((res) => {
@@ -200,12 +201,23 @@ export default function AddGuidelines() {
           let data = newGuideline;
           data.mongo_file_id = response.data.filename;
           setNewGuideline(data);
-
+          const inputDatetime = new Date(); // Current date and time
+          const year = inputDatetime.getUTCFullYear();
+          const month = String(inputDatetime.getUTCMonth() + 1).padStart(2, "0");
+          const day = String(inputDatetime.getUTCDate()).padStart(2, "0");
+          const hours = String(inputDatetime.getUTCHours()).padStart(2, "0");
+          const minutes = String(inputDatetime.getUTCMinutes()).padStart(2, "0");
+          const seconds = String(inputDatetime.getUTCSeconds()).padStart(2, "0");
+          
+          const formattedDatetime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+          
+          console.log(formattedDatetime);
+          
           let body = {
             id: guidelineId,
             title: newGuideline.title,
             mongo_file_id: response.data.filename,
-            last_modified_date: new Date(),
+            last_modified_date: formattedDatetime,
           };
 
           axios

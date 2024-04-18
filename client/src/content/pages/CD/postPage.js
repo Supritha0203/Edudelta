@@ -73,14 +73,17 @@ function PostPage() {
   const user = dict.details;
 
   const [posts, setPosts] = useState([]);
+  console.log("🚀 ~ PostPage ~ posts:", posts)
 
   const [open, setOpen] = useState(false);
 
   const [openReplies, setOpenReplies] = useState(false);
+  console.log("🚀 ~ PostPage ~ openReplies:", openReplies)
 
   const [reply, setReply] = useState("");
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  console.log("🚀 ~ PostPage ~ currentIndex:", currentIndex)
 
   useEffect(() => {
     checkToken();
@@ -301,7 +304,7 @@ function PostPage() {
 
               <Dialog open={openReplies} onClose={handleCloseReplies} fullWidth>
                 <DialogTitle>
-                  Replies for {posts[currentIndex].title}
+                  Replies for {posts[currentIndex].title} 
                 </DialogTitle>
                 <DialogContent>
                   <Box p={2}>

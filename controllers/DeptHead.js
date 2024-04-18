@@ -53,6 +53,7 @@ exports.DeptHeadLogin = async (req, res) => {
 
   exports.getAllGuidelines = async (req, res, next) => {
     try {
+      console.log('print')
       let ans = await Guidelines.getAllGuidelines();
       try {
         let guidelines = [];
@@ -67,6 +68,7 @@ exports.DeptHeadLogin = async (req, res) => {
           };
           guidelines.push(n);
         }
+          console.log("🚀 ~ exports.getAllGuidelines= ~ guidelines:", guidelines)
         res.send({ guidelines });
       } catch (error) {
         console.log(error);
@@ -273,6 +275,7 @@ exports.getAllGuidelines = async (req, res, next) => {
         let n = {
           id: ans[i].id,
           mongo_file_id: ans[i].mongo_file_id,
+          department: ans[i].department,
           status: ans[i].status,
           message: ans[i].message,
           title: ans[i].title
@@ -290,28 +293,27 @@ exports.getAllGuidelines = async (req, res, next) => {
 
 exports.addCurriculum = async (req, res, next) => {
   try {
-    let { id, title, description, mongo_file_id } = req.body;
+    let { id, title, description, mongo_file_id,department } = req.body;
     let error_flag = false;
-    let department = "Computer Engineering"
 
     let a = await CurriculumStatus.addGuideline(
       id,
       title,
       description,
+      department,
       mongo_file_id,
-      department
     );
     if (a == "error") {
       error_flag = true;
     }
 
     if (error_flag) {
-      res.send({ error: "Error Occured while adding guideline" });
+      res.send({ error: "Error Occured while adding Curriculum" });
     } else {
-      res.send({ message: "Guideline added successfully" });
+      res.send({ message: "Curriculum added successfully" });
     }
   } catch (error) {
-    res.send({ error: "Error Occured while adding guideline" });
+    res.send({ error: "Error Occured while adding Curriculum" });
   }
 };
 exports.deleteGuideline = async (req, res, next) => {

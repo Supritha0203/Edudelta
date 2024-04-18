@@ -148,7 +148,7 @@ export default function EditableBuildCurriculum() {
       });
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     // check if document by subject name exists else create new
     // if (dict) {
     //   checkToken();
@@ -258,14 +258,14 @@ export default function EditableBuildCurriculum() {
     setRowModesModel(newRowModesModel);
   };
 
-  useEffect(async() => {
+  useEffect(() => {
     let html = ""
       for(let i = 0 ;i < rows.length ; i++){
         let body = {
           "subjectName" : rows[i]["name"]
       }
       html += "<h1>" + "Subject Name : " + rows[i]["name"] + "</h1><p><br></p>"
-        await axios.post(backendURL + "/curriculumDeveloper/getDocsSubjectWise", body).then(async(res) => {
+         axios.post(backendURL + "/curriculumDeveloper/getDocsSubjectWise", body).then(async(res) => {
           let all_docs = res.data
           for(let i = 0 ; i < all_docs.length ; i++){
               html += "<h3>" + all_docs[i]["title"] + "</h3><p><br></p>"
@@ -280,7 +280,7 @@ export default function EditableBuildCurriculum() {
                 })
           }
           
-      })
+      }).catch((err)=> console.log(err))
       }
         html = "<div>" + html + "</div>"
             setHtml(html)

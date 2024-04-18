@@ -38,8 +38,10 @@ function CreateDocument() {
   const [open, setOpen] = useState(false);
 
   const [documents, setDocuments] = useState([])
+  console.log("🚀 ~ CreateDocument ~ documents:", documents)
 
   const location = useLocation();
+  console.log("🚀 ~ CreateDocument ~ location:", location.state)
 
   const [subject, setSubject] = useState("")
 
@@ -67,6 +69,7 @@ function CreateDocument() {
           let d = res.data.complete
           let c = []
           for(let i = 0; i <d.length; i++){
+            console.log('~~~~~~~',d[i]["subjectName"], location.state)
             if(d[i]["subjectName"] == location.state){
               c.push(d[i])
             }
@@ -89,9 +92,6 @@ function CreateDocument() {
       setSubject(res.data.subject_name)
     })
 }, [])
-
-  console.log(location.state)
-
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -127,7 +127,8 @@ function CreateDocument() {
         let body = {
             "title" : stateVar.data.title,
             "description" : stateVar.data.description,
-            "createdBy" : dict.details.id
+            "createdBy" : dict.details.id,
+            "subjectName": location.state
         }
         axios.post(backendURL + "/curriculumDeveloper/createDocument", body, {
           headers: {
@@ -149,7 +150,7 @@ function CreateDocument() {
         })
     }
   }
-  console.log(subject, location.state)
+  console.log('~~~~~~~',subject, location.state,subject === location.state)
 
   return (
     <>
@@ -214,9 +215,13 @@ function CreateDocument() {
       <Grid justifyContent = "center" alignContent="center">
         <Grid item>
           {
-            subject != location.state && (
+            subject !== location.state ? (
               <Button variant = "contained" sx = {{m : 3}}>
           Give Feedback / Suggestions
+        </Button>
+            ):(
+              <Button variant = "contained" onClick={handleClickOpen} sx = {{m : 3}}>
+          Create Document
         </Button>
             )
           }
@@ -225,10 +230,12 @@ function CreateDocument() {
       </Grid>
       <Container maxWidth = "lg">
         <Card>
-          {subject == location.state ? (
+          {subject === location.state ? (
             <DocumentsTable docs = {documents} access = {"yes"} subject = {location.state}/>
+            // <p>sldflsfksdjflksfjsdkfjsdlfjsldfkdsjlf</p>
           ) : (
             <DocumentsTable docs = {documents} access = {"no"} subject = {location.state}/>
+            // <p>jsldfjlsjflsdlfksdjfljsdfklsdjflsdkfjdsls</p>
           )}
           
         </Card>

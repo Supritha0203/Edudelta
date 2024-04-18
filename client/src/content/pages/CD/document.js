@@ -27,6 +27,7 @@ export default function Document() {
 
     const navigate = useNavigate();
     const location = useLocation();
+    console.log("🚀 ~ Document ~ location:", location)
 
     const documentId = location.state.doc._id
 
@@ -60,7 +61,6 @@ export default function Document() {
           }
         })
       }
-      
     }, [])
 
     const handleClickOpen = () => {

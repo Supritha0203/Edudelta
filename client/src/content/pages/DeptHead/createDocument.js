@@ -120,7 +120,8 @@ function HeadCreateDocument() {
         let body = {
             "title" : stateVar.data.title,
             "description" : stateVar.data.description,
-            "createdBy" : dict.details.id
+            "createdBy" : dict.details.id,
+            "subjectName": location.state
         }
         axios.post(backendURL + "/curriculumDeveloper/createDocument", body, {
           headers: {

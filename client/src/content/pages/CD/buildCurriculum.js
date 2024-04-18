@@ -27,7 +27,7 @@ import { useContext } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
-
+import { useEffect } from "react";
 const uuid = require("uuid").v4;
 
 const type = ["Core", "Departmental Elective", "Non Departmental Elective"];
@@ -305,6 +305,7 @@ export default function BuildCurriculum() {
       headerAlign: "left",
       cellClassName: "hyperlink",
       getActions: ({ id }) => {
+        console.log("🚀 ~ BuildCurriculum ~ id:", id,rows.find((obj)=>obj.id===id))
         return [
           <GridActionsCellItem
             icon={<VisibilityIcon />}
@@ -312,7 +313,7 @@ export default function BuildCurriculum() {
             className="textPrimary"
             onClick={() => {
               navigate("/curriculumDeveloper/createDocument", {
-                "state" : rows.find((obj)=>obj.id).name
+                "state" : rows.find((obj)=>obj.id===id).name
               });
             }}
             color="inherit"

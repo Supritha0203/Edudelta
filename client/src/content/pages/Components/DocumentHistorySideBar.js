@@ -68,9 +68,9 @@ export default function DocumentHistorySideBar({
   const handleClose = () => {
     setOpen(false);
   };
-  useEffect(async () => {
+  useEffect( () => {
     if (doc && doc._id) {
-      await axios
+       axios
         .get(backendURL + "/curriculumDeveloper/commitHistory/" + doc._id, {
           headers: {
             "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),

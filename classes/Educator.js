@@ -91,9 +91,9 @@ class Requirements{
 }
 
 class Feedback{
-  static async findFeedback(ed_id,dept_id) {
+  static async findFeedback(ed_id,curriculum_draft_id) {
     let sql = `select * from feedback where educator_id="${ed_id}" and department in 
-    (select department from curriculum where id="${dept_id}");`;
+    (select department from curriculum_draft where id="${curriculum_draft_id}");`;
     const [newPost, _] = await db.execute(sql);
     return newPost;
   }

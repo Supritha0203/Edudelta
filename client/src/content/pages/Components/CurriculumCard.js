@@ -29,7 +29,8 @@ CurriculumCard.propTypes = {
 };
 
 export default function CurriculumCard({ subject }) {
-  const { id,cover, department, mongo_file_id } = subject;
+  const { id, department, mongo_file_id,title,message } = subject;
+  console.log("🚀 ~ CurriculumCard ~ subject:", subject)
 
   const theme = useTheme();
 
@@ -83,24 +84,29 @@ export default function CurriculumCard({ subject }) {
       </Stack> */}
 
       <Stack
-        direction="row"
-        alignItems="center"
+        direction="column"
+        alignItems="flex-start"
         justifyContent="space-between"
         sx={{ px: 1 }}>
         <Typography variant="subtitle1">
           <Typography component="span" variant="body1">
             Department : {department}
           </Typography>
+          
           {/* &nbsp;
             {fCurrency(price)} */}
         </Typography>
+        {/* <br/> */}
+        <Typography component="span" variant="body1">
+            Title : {title}
+          </Typography>
       </Stack>
 
       <Box display="flex" justifyContent="space-between" alignItems="center">
         <Button
           variant="outlined"
           sx={{ margin: 1 }}
-          onClick={() => navigate(`/ED/rate/${id}`)}>
+          onClick={() => navigate(`/ED/rate/${id}/${department}`)}>
           Rate and review
         </Button>
         {/* <Box display="flex">{renderCurriculumDevelopers}</Box> */}

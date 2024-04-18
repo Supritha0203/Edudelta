@@ -197,7 +197,7 @@ const sendEmail = (e) => {
     });
 
     if (validate) {
-      console.log("All Details filled correctly.");
+      console.log("All Details filled correctly.",Data);
       const initial_url = getUrlForUser(Data.type);
       const navigate_page = getPage(Data.type);
       console.log(initial_url);
@@ -205,7 +205,7 @@ const sendEmail = (e) => {
       localStorage.clear();
       axios
         .post(initial_url, body)
-        .then((res) => {
+        .then((res) => { 
           if (
             res.data.message === "Wrong user selected or Invalid Credentials"
           ) {

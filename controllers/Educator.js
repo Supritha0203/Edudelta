@@ -232,9 +232,8 @@ exports.EducatorPostFeedback=async(req,res,next)=>{
       });
     }
     else{
-      const dept = req.params && req.params.id;
-      console.log("dept..",dept);
-      let present_feedback=await Feedback.findFeedback(educator_id,dept);
+      const curriculum_draft_id = req.params && req.params.id;
+      let present_feedback=await Feedback.findFeedback(educator_id,curriculum_draft_id);
       console.log("if present...",present_feedback);
       console.log("length...",present_feedback.length);
       if(present_feedback.length !== 0){
@@ -252,7 +251,7 @@ exports.EducatorPostFeedback=async(req,res,next)=>{
         goals,
         evaluation,
         feedback_message
-      );
+      ); 
       res.send({
         message: "Feedback Saved Successfully",
       });
@@ -309,6 +308,8 @@ exports.getCurriculum=async(req,res,next)=>{
           id: ans[i].id,
           department: ans[i].department,
           mongo_file_id: ans[i].mongo_file_id,
+          title: ans[i].title,
+          message: ans[i].message,
         };
         curriculum.push(n);
       }
