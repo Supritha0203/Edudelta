@@ -45,7 +45,6 @@ exports.uploadFile = (req, res) => {
 
 exports.getFileGrid = (req, res) => {
   const filename = req.params && req.params.filename;
-  console.log("🚀 ~ filename:", filename);
   
   if (!filename) {
     return res.status(400).send({ err: "missing file name" });

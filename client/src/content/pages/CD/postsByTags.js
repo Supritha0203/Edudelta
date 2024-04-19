@@ -168,6 +168,7 @@ function GetPostsByTags() {
   const userContext = useContext(UserTokenContext);
   const { dict, checkToken } = userContext;
   const [tags, setTags] = useState([]);
+  console.log("🚀 ~ GetPostsByTags ~ tags:", tags)
   const [posts, setPosts] = useState([])
   useEffect(() => {
     checkToken();
@@ -186,7 +187,13 @@ function GetPostsByTags() {
       setPosts(res.data.all_posts)
     })
   }
-  console.log(posts)
+  const handleAddTag = () => {
+    console.log("add tag")
+    axios.post(backendURL + "/Forum/addTag", {name : "newTag"}).then((res) => {
+      setTags(res.data)
+    })
+  }
+  console.log('~~~~~~~~~',posts)
   const {
     getRootProps,
     getInputLabelProps,
@@ -218,7 +225,7 @@ function GetPostsByTags() {
                 ref={setAnchorEl}
                 className={focused ? "focused" : ""}
               >
-                {value.map((option, index) => (
+                {tags.map((option, index) => (
                   <StyledTag label={option.name} {...getTagProps({ index })} />
                 ))}
                 <input {...getInputProps()} />

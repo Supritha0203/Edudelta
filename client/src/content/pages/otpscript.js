@@ -60,8 +60,8 @@ export const OtpScript = () => {
                 timer: 3000,
               });
             let token_dict = res.data.token;
-            localStorage.setItem("shiksha-niyojak", token_dict.token);
-            localStorage.setItem("shiksha-niyojak-role", res.data.role);
+            localStorage.setItem("edudelta", token_dict.token);
+            localStorage.setItem("edudelta-role", res.data.role);
             console.log("Login ls ", localStorage);
           navigate("/curriculumDeveloper/dashboard");
         })

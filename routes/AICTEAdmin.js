@@ -53,7 +53,7 @@ router.get(
 );
 
 //Feedback Charts
-router.post(
+router.get(
   "/getFeedbackDataDepartmentWise",
   AICTEAdminControllers.getFeedbackDataDepartmentWise
 );

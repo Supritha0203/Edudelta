@@ -73,7 +73,6 @@ export default function ViewDraftStatus() {
     { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
     { value: "Mining Engineering", label: "Mining Engineering" },
   ];
-  console.log("🚀 ~ ViewDraftStatus ~ newGuideline:", newGuideline)
 
   const columns = [
     {

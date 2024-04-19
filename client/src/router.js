@@ -20,6 +20,7 @@ import DashboardED from "./content/pages/ED/dashboard";
 import AICTELayout from "./layouts/AICTELayout";
 import AddDeptHeads from "./content/pages/AICTE/AddDeptHeads";
 import AddDepartment from "./content/pages/AICTE/AddDepartment";
+import BureauDocument from "./content/pages/DeptHead/document";
 import NotifyCDS from "./content/pages/AICTE/NotifyCDS";
 import NotifyEducators from "./content/pages/AICTE/NotifyEducators";
 import AddGuidelines from "./content/pages/AICTE/AddGuidelines";
@@ -50,12 +51,13 @@ import BuildCurriculum from "./content/pages/CD/buildCurriculum";
 import EditableBuildCurriculum from "./content/pages/DeptHead/editableBuildCurriculum";
 import ViewDraftStatus from "./content/pages/DeptHead/viewDraftStatus";
 import HeadCreateDocument from "./content/pages/DeptHead/createDocument";
+import Organisation from "./content/pages/AICTE/Organisation";
 
 
 // Pages
 const DynamicRoutes = () => {
   
-  const role = localStorage.getItem("shiksha-niyojak-role");
+  const role = localStorage.getItem("edudelta-role");
   let all_routes = [
     {
       path: "",
@@ -149,6 +151,10 @@ const DynamicRoutes = () => {
           path: "feedbackChart",
           element: <FeedbackChart />,
         },
+        {
+          path:"organisation",
+          element: <Organisation/>
+        }
       ],
     },
 
@@ -323,6 +329,9 @@ const DynamicRoutes = () => {
       {
         path : "createDocument",
         element : <HeadCreateDocument />
+      },{
+        path : "document",
+        element : <BureauDocument />
       }
     ],
   });

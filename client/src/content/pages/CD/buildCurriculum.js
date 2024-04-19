@@ -27,7 +27,10 @@ import { useContext } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
-import { useEffect } from "react";
+import { useEffect,useState } from "react";
+import MenuItem from '@mui/material/MenuItem';
+import TextField from "@mui/material/TextField";
+
 const uuid = require("uuid").v4;
 
 const type = ["Core", "Departmental Elective", "Non Departmental Elective"];
@@ -95,6 +98,8 @@ export default function BuildCurriculum() {
   const [documents, setDocuments] = React.useState([]);
   const userContext = useContext(UserTokenContext);
   const { dict, checkToken } = userContext;
+  const [semester, setSemester] = React.useState(1);
+  const semesters = Array.from({ length: 9 }, (_, index) => index + 1);
 
   const handleSaveAll = () => {
     let subjects = rows;
@@ -135,7 +140,7 @@ export default function BuildCurriculum() {
       axios
         .get(backendURL + "/curriculumDeveloper/getDocuments", {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         })
         .then((res) => {
@@ -145,7 +150,7 @@ export default function BuildCurriculum() {
           }
         });
       let body = {
-        semester: 1,
+        semester,
       };
       axios
         .post(backendURL + "/curriculumDeveloper/getSemesterSubjects", body)
@@ -157,7 +162,7 @@ export default function BuildCurriculum() {
           setRows(subjects);
         });
     }
-  }, []);
+  }, [semester]);
 
   // React.useEffect(async() => {
   //   let a = [
@@ -181,7 +186,7 @@ export default function BuildCurriculum() {
   //           body,
   //           {
   //             headers: {
-  //               "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+  //               "edudelta": localStorage.getItem("edudelta"),
   //             },
   //           }
   //         ).then((res) => {
@@ -305,7 +310,6 @@ export default function BuildCurriculum() {
       headerAlign: "left",
       cellClassName: "hyperlink",
       getActions: ({ id }) => {
-        console.log("🚀 ~ BuildCurriculum ~ id:", id,rows.find((obj)=>obj.id===id))
         return [
           <GridActionsCellItem
             icon={<VisibilityIcon />}
@@ -330,6 +334,26 @@ export default function BuildCurriculum() {
           Semester 1 Curriculum
         </Typography>
       </Grid>
+      <Grid >
+                      <TextField
+                        label="Semester"
+                        select
+                        color="primary"
+                        variant="outlined"
+                        name="semester"
+                        sx={{width:'10rem'}}
+                        size="small"
+                        value={semester}
+                        onChange={(e)=> setSemester(e.target.value)}
+                      >
+                        {semesters.map((option) => (
+                          <MenuItem key={option} value={option}>
+                            {option}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+      
       <Box
         sx={{
           m: 4,

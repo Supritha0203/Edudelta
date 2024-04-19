@@ -73,7 +73,7 @@ export default function DocumentHistorySideBar({
        axios
         .get(backendURL + "/curriculumDeveloper/commitHistory/" + doc._id, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         })
         .then((resp) => {

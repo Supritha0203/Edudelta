@@ -16,7 +16,7 @@ export default function ViewRequirements() {
     axios
       .get(backendURL + "/CurriculumDeveloper/getAllEducatorRequirements",{
         headers:{
-          "shiksha-niyojak":localStorage.getItem("shiksha-niyojak")
+          "edudelta":localStorage.getItem("edudelta")
         }
       })
       .then((res) => {
@@ -26,7 +26,7 @@ export default function ViewRequirements() {
 
   // , {
   //   headers: {
-  //     "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+  //     "edudelta": localStorage.getItem("edudelta"),
   //   },
   // }
   return (

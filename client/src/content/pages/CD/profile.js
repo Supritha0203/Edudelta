@@ -98,7 +98,6 @@ const ProfileCover = () => {
   const userContext = useContext(UserTokenContext);
   const { dict, checkToken } = userContext;
   const [userData, setUserData] = useState([]);
-  console.log("🚀 ~ ProfileCover ~ userData:", userData)
 
   useEffect(() => {
     checkToken();

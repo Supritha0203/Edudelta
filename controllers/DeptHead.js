@@ -1,5 +1,6 @@
 const { configDotenv } = require("dotenv");
 const { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guidelines} = require("../classes/DeptHead");
+const { CurriculumContent } = require("../classes/CurriculumDeveloper");
 const { jwtSecretKey } = require("../config/configKeys");
 const jwt = require("jsonwebtoken");
 
@@ -68,7 +69,6 @@ exports.DeptHeadLogin = async (req, res) => {
           };
           guidelines.push(n);
         }
-          console.log("🚀 ~ exports.getAllGuidelines= ~ guidelines:", guidelines)
         res.send({ guidelines });
       } catch (error) {
         console.log(error);
@@ -80,8 +80,8 @@ exports.DeptHeadLogin = async (req, res) => {
   };
 exports.getAllSubjectNamesByDepartment = async (req, res, next) => {
   try {
-    let { department } = req.body;
-    let ans = await Groups.getAllSubjectNamesByDepartment(department);
+    let  deptHead  = await DeptHeadLogin.findDeptHeadById(req.userId);
+    let ans = await Groups.getAllSubjectNamesByDepartment(deptHead[0].department);
     try {
       let subjects = [];
       for (let i = 0; i < ans.length; i++) {
@@ -93,6 +93,7 @@ exports.getAllSubjectNamesByDepartment = async (req, res, next) => {
         };
         subjects.push(n);
       }
+        console.log("🚀 ~ exports.getAllSubjectNamesByDepartment= ~ subjects:", subjects)
       res.send({ subjects });
     } catch (error) {
       console.log(error);
@@ -104,9 +105,10 @@ exports.getAllSubjectNamesByDepartment = async (req, res, next) => {
 
 exports.addGroup = async (req, res, next) => {
   try {
-    let { id, department, subject_name } = req.body;
+    let { id, subject_name } = req.body;
     let error_flag = false;
-    console.log(id, department, subject_name)
+    let departmentHead = await DeptHeadLogin.findDeptHeadById(req.userId);
+    let department = departmentHead[0].department;
     let a = await Groups.addGroup(id, department, subject_name);
     console.log(a)
     if (a == "error") {
@@ -323,5 +325,66 @@ exports.deleteGuideline = async (req, res, next) => {
     res.send({ message: "Guideline deleted successfully" });
   } catch (error) {
     console.log(error);
+  }
+};
+
+exports.updateSubjects = async (req, res, next) => {
+  try {
+    let subjects = req.body.subjects;
+    let deptHead = await DeptHeadLogin.findDeptHeadById(req.userId);
+    try {
+      let c = 0;
+      for (let i = 0; i < subjects.length; i++) {
+        let subject_id = subjects[i].subject_id;
+        let findSubject = await CurriculumContent.getSubjectByID(subject_id);
+        if (findSubject.length === 0) {
+          //creating new subject
+          // let {subject_id,name,department,subject_code,semester,type,learning,tutorial,practical,credits}=req.body;
+          await CurriculumContent.insertNewSubject(
+            subjects[i].subject_id,
+            subjects[i].name,
+            deptHead[0].department,
+            subjects[i].subject_code,
+            subjects[i].semester,
+            subjects[i].type,
+            subjects[i].learning,
+            subjects[i].tutorial,
+            subjects[i].practical,
+            subjects[i].credits
+          );
+          // res.send({
+          //   message: "Subject Added Successfully",
+          // });
+        } else {
+          //update existing row
+          console.log(i, subjects[i]);
+          await CurriculumContent.updateSubject(
+            subjects[i].subject_id,
+            subjects[i].name,
+            subjects[i].department,
+            subjects[i].subject_code,
+            subjects[i].semester,
+            subjects[i].type,
+            subjects[i].learning,
+            subjects[i].tutorial,
+            subjects[i].practical,
+            subjects[i].credits
+          );
+          // res.send({
+          //   message: "Subject Updated Successfully",
+          // });
+        }
+        c += 1;
+      }
+      if (c == subjects.length) {
+        res.send({ message: "Updated" });
+      }
+    } catch (error) {
+      console.log(error);
+      res.send({ error });
+    }
+  } catch (error) {
+    console.log(error);
+    res.send({ error });
   }
 };

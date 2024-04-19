@@ -280,6 +280,7 @@ export default function AddDepartmentHeads() {
     axios.get(backendURL + "/AICTEAdmin/getAllDepartmentHeads").then((res) => {
       setRows(res.data.heads);
     });
+    console.log(rows);
   }, []);
   return (
     <>
@@ -419,10 +420,12 @@ export default function AddDepartmentHeads() {
 					fullWidth={true}
 					size="small"
 					value={newDepartmentHead.deptHead_department}
-					onChange={({target}) => {
-    let Data = { ...newDepartmentHead };
-    Data[target.name] = target.value;
-  }}
+					onChange={(e) => {
+            setNewDepartmentHead({
+              ...newDepartmentHead,
+              deptHead_department: e.target.value,
+            });
+          }}
 				>
 					{arr.map((option) => (
 						<MenuItem key={option.value} value={option.value}>

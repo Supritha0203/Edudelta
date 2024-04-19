@@ -67,7 +67,7 @@ export default function ViewGuidelines() {
   React.useEffect(() => {
     axios.get(backendURL + "/CurriculumDeveloper/getGuidelines", {
       headers: {
-        "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+        "edudelta": localStorage.getItem("edudelta"),
       },
     }).then((res) => {
     setRows(res.data.guidelines);

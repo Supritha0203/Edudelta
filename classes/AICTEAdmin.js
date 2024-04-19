@@ -178,8 +178,8 @@ class AdminChart{
 }
 
 class FeedbackChart{
-  static async getFeedbackDataDepartmentWise(department) {
-    let sql = `SELECT quality_content, utility_content, affectiveness, goals, evaluation FROM feedback WHERE department="${department}";`;
+  static async getFeedbackDataDepartmentWise() {
+    let sql = `SELECT quality_content, utility_content, affectiveness, goals, evaluation FROM feedback;`;
     const [feedbacks, _] = await db.execute(sql);
     return feedbacks;
   }
@@ -188,7 +188,7 @@ class Curriculum{
   static async getAllCurriculum(){
 
     // let sql = `select * from curriculum_developers`;
-    let sql = `select id, department, mongo_file_id, status from curriculum_draft`;
+    let sql = `select id, title,message, department, mongo_file_id, status from curriculum_draft`;
     const [curriculum, _] = await db.execute(sql);
     return curriculum;
   }

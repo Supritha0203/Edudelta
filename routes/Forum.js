@@ -7,6 +7,7 @@ router.get("/getAllPost/:user", ForumControllers.GetAllPost);
 router.get("/getPostById/:id", ForumControllers.GetPostById);
 router.post("/addPost", ForumControllers.AddPost);
 router.post("/addLike", ForumControllers.AddLike);
+router.post("/addLikeForReply", ForumControllers.AddLikeForReply);
 router.get("/getTrending", ForumControllers.GetTrending);
 router.get("/getUnanswered", ForumControllers.GetUnanswered);
 

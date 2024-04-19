@@ -54,7 +54,7 @@ function EDviewcurri() {
     axios
       .get(`${backendURL}/Educator/getCurriculum`, {
         headers: {
-          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+          "edudelta": localStorage.getItem("edudelta"),
         },
       })
       .then((res) => {

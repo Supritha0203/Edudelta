@@ -30,7 +30,6 @@ CurriculumCard.propTypes = {
 
 export default function CurriculumCard({ subject }) {
   const { id, department, mongo_file_id,title,message } = subject;
-  console.log("🚀 ~ CurriculumCard ~ subject:", subject)
 
   const theme = useTheme();
 

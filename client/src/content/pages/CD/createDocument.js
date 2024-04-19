@@ -38,10 +38,8 @@ function CreateDocument() {
   const [open, setOpen] = useState(false);
 
   const [documents, setDocuments] = useState([])
-  console.log("🚀 ~ CreateDocument ~ documents:", documents)
 
   const location = useLocation();
-  console.log("🚀 ~ CreateDocument ~ location:", location.state)
 
   const [subject, setSubject] = useState("")
 
@@ -61,7 +59,7 @@ function CreateDocument() {
       checkToken()
       axios.get(backendURL + "/curriculumDeveloper/getDocuments", {
         headers: {
-          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+          "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((res) => {
         if(res.status == 200){
@@ -86,7 +84,7 @@ function CreateDocument() {
     checkToken()
     axios.get(backendURL + "/curriculumDeveloper/getSubjectName", {
       "headers" : {
-        "shiksha-niyojak" : localStorage.getItem("shiksha-niyojak")
+        "edudelta" : localStorage.getItem("edudelta")
       }
     } ).then((res) => {
       setSubject(res.data.subject_name)
@@ -132,7 +130,7 @@ function CreateDocument() {
         }
         axios.post(backendURL + "/curriculumDeveloper/createDocument", body, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((res) => {
             if(res["status"] == 200){
@@ -220,11 +218,11 @@ function CreateDocument() {
           Give Feedback / Suggestions
         </Button>
             ):(
-              <Button variant = "contained" onClick={handleClickOpen} sx = {{m : 3}}>
+              <Button variant = "contained"  onClick={handleClickOpen} sx = {{m : 3}}>
           Create Document
         </Button>
             )
-          }
+          } 
         
         </Grid>
       </Grid>

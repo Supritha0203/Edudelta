@@ -7,8 +7,8 @@ const {
   Requirements,
   CDLogin,
   CurriculumContent,
-} = require("../classes/curriculumDeveloper");
-
+} = require("../classes/CurriculumDeveloper");
+const { DeptHeadLogin } = require("../classes/DeptHead");
 const document = require("../models/document");
 const save = require("../models/save");
 const Chat = require("../models/chat");
@@ -609,10 +609,10 @@ exports.GetLastSaveBody = async (req, res, next) => {
     if (!documentId) {
       return res.status(400).send({ err: "Missing Document ID" });
     }
-    let cd_id = req.userId;
-    let cd = await CDLogin.findCDById(cd_id);
-    // console.log(cd);
-    if (cd.length === 0) {
+    let user_id = req.userId;
+    let cd = await CDLogin.findCDById(user_id);
+    let deptHead = await DeptHeadLogin.findDeptHeadById(user_id);
+    if (cd.length === 0 && deptHead.length === 0) {
       res.send({
         message: "This User is not Authorised",
       });
@@ -620,14 +620,12 @@ exports.GetLastSaveBody = async (req, res, next) => {
       document.findById(documentId).then((resp) => {
         let last_save_id = resp.saveIds[resp.saveIds.length - 1];
         save.findById(last_save_id).then((save_resp) => {
-          console.log("🚀 ~ save.findById ~ save_resp:", save_resp)
           return res.status(200).send({ body: save_resp.body });
         });
       });
-      
+
     }
   } catch (error) {
-    console.log("🚀 ~ exports.GetLastSaveBody= ~ error:", error);
   }
 };
 
@@ -670,7 +668,6 @@ exports.getAllDocuments = async (req, res) => {
     .lean()
     .exec()
     .then(async (documents) => {
-      console.log("🚀 ~ .then ~ documents:", documents)
       let complete = [];
       for (let i = 0; i < documents.length; i++) {
         let save_creation_id = documents[i].saveIds[0];
@@ -684,7 +681,6 @@ exports.getAllDocuments = async (req, res) => {
 
           let cd1, cd2, final;
           cd1 = await CDLogin.findCDById(save_resp["createdBy"]);
-          console.log("🚀 ~ awaitsave.findById ~ cd1:", cd1)
 
           await save
             .findById(last_modified_save_creation_id)
@@ -949,6 +945,7 @@ exports.getSemesterSubjects = async (req, res, next) => {
 exports.updateSubjects = async (req, res, next) => {
   try {
     let subjects = req.body.subjects;
+    let deptHead = await DeptHeadLogin.findDeptHeadById(req.body.deptHeadId);
     try {
       let c = 0;
       for (let i = 0; i < subjects.length; i++) {
@@ -960,7 +957,7 @@ exports.updateSubjects = async (req, res, next) => {
           await CurriculumContent.insertNewSubject(
             subjects[i].subject_id,
             subjects[i].name,
-            subjects[i].department,
+            deptHead.department,
             subjects[i].subject_code,
             subjects[i].semester,
             subjects[i].type,

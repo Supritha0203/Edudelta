@@ -96,7 +96,7 @@ import {
       // getting all chats for a particular user
       axios.get(backendURL + "/curriculumDeveloper/fetchChats", {
         "headers" : {
-          "shiksha-niyojak" : localStorage.getItem("shiksha-niyojak")
+          "edudelta" : localStorage.getItem("edudelta")
         }
       }).then((resp) => {
         //console.log(resp)

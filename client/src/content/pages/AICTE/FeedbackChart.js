@@ -252,7 +252,7 @@ function FeedbackChart() {
       department: "Computer Engineering",
     };
     axios
-      .post(backendURL + "/AICTEAdmin/getFeedbackDataDepartmentWise", body)
+      .get(backendURL + "/AICTEAdmin/getFeedbackDataDepartmentWise")
       .then((res) => {
         setfeedbackData(res.data.feedbacks);
         setAvgFeedbackData(AvgRatingCalculator());

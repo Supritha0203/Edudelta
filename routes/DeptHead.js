@@ -9,14 +9,15 @@ router.get(
    DeptHeadControllers.getAllGuidelines
   )
 //Groups
-router.post("/getAllSubjectNamesByDepartment", DeptHeadControllers.getAllSubjectNamesByDepartment);
-router.post("/addGroup", DeptHeadControllers.addGroup);
+router.get("/getAllSubjectNamesByDepartment",auth, DeptHeadControllers.getAllSubjectNamesByDepartment);
+router.post("/addGroup",auth, DeptHeadControllers.addGroup);
 router.get("/getMembersNotInAnyGroup", DeptHeadControllers.getMembersNotInAnyGroup);
 router.post("/addMembersToGroup", DeptHeadControllers.addMembersToGroup);
 router.post("/viewGroupMembers", DeptHeadControllers.viewMembersOfGroup);
 router.post("/deleteMembersFromGroup", DeptHeadControllers.deleteMembersFromGroup);
 router.get("/getNotifications", [auth, DeptHeadControllers.getNotificationsByUserId]);
 router.post("/setNotificationSeen", [auth, DeptHeadControllers.setNotificationSeen]);
+router.post("/updateSubjects", auth, DeptHeadControllers.updateSubjects);
 router.get(
   "/getAvailableCurriculums",
   DeptHeadControllers.getAllGuidelines

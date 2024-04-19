@@ -5,5 +5,5 @@ const tagSchema = new Schema({
   used: { type: Number, default: 0 },
 });
 
-const Tag = model("tag", tagSchema);
+const Tag = model("tags", tagSchema);
 module.exports = Tag;

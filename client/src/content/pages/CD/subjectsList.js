@@ -177,7 +177,7 @@ function GetSubjectsList() {
     checkToken();
     console.log(dict)
     axios.get(backendURL + "/curriculumDeveloper/getSubjectName", {
-        "headers" : {"shiksha-niyojak" : localStorage.getItem("shiksha-niyojak")}
+        "headers" : {"edudelta" : localStorage.getItem("edudelta")}
     }).then((res) => {
         setSubjectName(res.data.subject_name)
     })
@@ -195,7 +195,7 @@ const getDocumentsForEditAccess = () => {
     }
     axios.post(backendURL + "/curriculumDeveloper/getAllDocumentsForEditAccess", body, {
         "headers" : {
-            "shiksha-niyojak" : localStorage.getItem("shiksha-niyojak")
+            "edudelta" : localStorage.getItem("edudelta")
         }
     }).then((res) => {
         setDocuments(res.data.complete)

@@ -108,7 +108,7 @@ function CDDashboard(){
         checkToken()
         axios.get(backendURL + "/curriculumDeveloper/getSubjectName", {
           "headers" : {
-            "shiksha-niyojak" : localStorage.getItem("shiksha-niyojak")
+            "edudelta" : localStorage.getItem("edudelta")
           }
         } ).then((res) => {
           setSubject(res.data.subject_name)

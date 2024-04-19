@@ -10,6 +10,8 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
+import MenuItem from '@mui/material/MenuItem';
+import TextField from "@mui/material/TextField";
 import DialogTitle from "@mui/material/DialogTitle";
 // import ReactHtmlParser from 'react-html-parser';
 import parse from 'html-react-parser';
@@ -30,7 +32,7 @@ import { Grid, Typography } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import UserTokenContext from "../../../contexts/UserTokenContext";
 import { backendURL } from "../../../configKeys";
-import { useContext , useEffect, useRef} from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
@@ -50,6 +52,7 @@ const initialRows = [
     subject_code: "ME1201",
     name: "PSE",
     learning: 4,
+    semester: 1,
     tutorial: 5,
     practical: 5,
     credits: 10,
@@ -69,6 +72,7 @@ function EditToolbar(props) {
         subject_code: "",
         name: "",
         learning: 0,
+        semester: 0,
         tutorial: 0,
         practical: 0,
         credits: 0,
@@ -105,6 +109,8 @@ export default function EditableBuildCurriculum() {
   const [documents, setDocuments] = React.useState([]);
   const [html, setHtml] = React.useState([])
   const [open, setOpen] = React.useState(false);
+  const [semester, setSemester] = React.useState(1);
+  const semesters = Array.from({ length: 9 }, (_, index) => index + 1);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -119,8 +125,8 @@ export default function EditableBuildCurriculum() {
   const handleSaveAll = () => {
     let subjects = rows;
     for (let i = 0; i < subjects.length; i++) {
-      subjects[i]["department"] = "Computer Engineering";
-      subjects[i]["semester"] = "1";
+
+
       if (subjects[i]["subject_id"]) {
         continue;
       } else {
@@ -132,7 +138,11 @@ export default function EditableBuildCurriculum() {
     };
     console.log("hjdbubfdsybgf:", body);
     axios
-      .post(backendURL + "/curriculumDeveloper/updateSubjects", body)
+      .post(backendURL + "/deptHead/updateSubjects", body, {
+        headers: {
+          "edudelta": localStorage.getItem("edudelta"),
+        },
+      })
       .then((res) => {
         if (res.data.message == "Updated") {
           Swal.fire({
@@ -155,7 +165,7 @@ export default function EditableBuildCurriculum() {
     // axios
     //   .get(backendURL + "/curriculumDeveloper/getDocuments", {
     //     headers: {
-    //       "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+    //       "edudelta": localStorage.getItem("edudelta"),
     //     },
     //   })
     axios.get(backendURL + "/curriculumDeveloper/getDocuments").then((res) => {
@@ -165,7 +175,7 @@ export default function EditableBuildCurriculum() {
       }
     });
     let body = {
-      semester: 1,
+      semester,
     };
     axios
       .post(backendURL + "/curriculumDeveloper/getSemesterSubjects", body)
@@ -176,7 +186,7 @@ export default function EditableBuildCurriculum() {
         }
         setRows(subjects);
       });
-  }, []);
+  }, [semester]);
   // }, []);
 
   // React.useEffect(async() => {
@@ -201,7 +211,7 @@ export default function EditableBuildCurriculum() {
   //           body,
   //           {
   //             headers: {
-  //               "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+  //               "edudelta": localStorage.getItem("edudelta"),
   //             },
   //           }
   //         ).then((res) => {
@@ -260,50 +270,50 @@ export default function EditableBuildCurriculum() {
 
   useEffect(() => {
     let html = ""
-      for(let i = 0 ;i < rows.length ; i++){
-        let body = {
-          "subjectName" : rows[i]["name"]
+    for (let i = 0; i < rows.length; i++) {
+      let body = {
+        "subjectName": rows[i]["name"]
       }
       html += "<h1>" + "Subject Name : " + rows[i]["name"] + "</h1><p><br></p>"
-         axios.post(backendURL + "/curriculumDeveloper/getDocsSubjectWise", body).then(async(res) => {
-          let all_docs = res.data
-          for(let i = 0 ; i < all_docs.length ; i++){
-              html += "<h3>" + all_docs[i]["title"] + "</h3><p><br></p>"
-              await axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + all_docs[i]["_id"], {
-                  headers: {
-                    "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
-                  },
-                }).then((resp) => {
-                  if(resp.status == 200){
-                      html += resp.data.body
-                  }
-                })
-          }
-          
-      }).catch((err)=> console.log(err))
-      }
-        html = "<div>" + html + "</div>"
-            setHtml(html)
-}, [rows])
+      axios.post(backendURL + "/curriculumDeveloper/getDocsSubjectWise", body).then(async (res) => {
+        let all_docs = res.data
+        for (let i = 0; i < all_docs.length; i++) {
+          html += "<h3>" + all_docs[i]["title"] + "</h3><p><br></p>"
+          await axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + all_docs[i]["_id"], {
+            headers: {
+              "edudelta": localStorage.getItem("edudelta"),
+            },
+          }).then((resp) => {
+            if (resp.status == 200) {
+              html += resp.data.body
+            }
+          })
+        }
 
-const downloadPDF = () => {
-  const input = pdfRef.current; 
-  html2canvas(input).then((canvas) => {
+      }).catch((err) => console.log(err))
+    }
+    html = "<div>" + html + "</div>"
+    setHtml(html)
+  }, [rows])
+
+  const downloadPDF = () => {
+    const input = pdfRef.current;
+    html2canvas(input).then((canvas) => {
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF('p', 'mm', 'a4', true);
       const pdfWidth = pdf.internal.pageSize.getWidth()
       const pdfHeight = pdf.internal.pageSize.getHeight();
       const imgWidth = canvas.width;
       const imgHeight = canvas.height;
-      const ratio = Math.min(pdfWidth/imgWidth, pdfHeight/imgHeight);
-      const imgX  = (pdfWidth - imgWidth*ratio)/2;
+      const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+      const imgX = (pdfWidth - imgWidth * ratio) / 2;
       const imgY = 30;
-      pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth *ratio, imgHeight *ratio);
+      pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
       pdf.save('complete.pdf');
 
-  })
+    })
 
-}
+  }
   const columns = [
     {
       field: "subject_code",
@@ -316,6 +326,18 @@ const downloadPDF = () => {
       headerName: "Course Name",
       width: 220,
       editable: true,
+    },
+    {
+      field: "semester",
+      headerName: "Semester",
+      type: "number",
+      min: 2,
+      max: 10,
+      width: 70,
+      align: "left",
+      headerAlign: "left",
+      editable: true,
+
     },
     {
       field: "learning",
@@ -356,7 +378,7 @@ const downloadPDF = () => {
     {
       field: "type",
       headerName: "Type",
-      width: 220,
+      width: 100,
       editable: true,
       type: "singleSelect",
       valueOptions: type,
@@ -424,7 +446,7 @@ const downloadPDF = () => {
             className="textPrimary"
             onClick={() => {
               navigate("/deptHead/createDocument", {
-                "state" : rows.find(obj => obj.id === id).name,
+                "state": rows.find(obj => obj.id === id).name,
               });
             }}
             color="inherit"
@@ -441,11 +463,32 @@ const downloadPDF = () => {
           Semester 1 Curriculum
         </Typography>
       </Grid>
-      <Grid container justifyContent = "contained" alignItems="center">
-        <Button variant = "contained" sx = {{m:3}} onClick={handleClickOpen}>
-          View Complete Curriculum
-        </Button>
-      </Grid>
+      <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', lineHeight: '1' }}>
+        <Grid container justifyContent="contained" alignItems="center">
+          <Button variant="contained" sx={{ m: 3 }} onClick={handleClickOpen}>
+            View Complete Curriculum
+          </Button>
+        </Grid>
+        <Grid container justifyContent="contained" alignItems="center" >
+          <TextField
+            label="Semester"
+            select
+            color="primary"
+            variant="outlined"
+            name="semester"
+            size="small"
+            sx={{ width: '10rem', m: 3 }}
+            value={semester}
+            onChange={(e) => setSemester(e.target.value)}
+          >
+            {semesters.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </TextField>
+        </Grid>
+      </div>
       <Box
         sx={{
           m: 4,
@@ -487,13 +530,13 @@ const downloadPDF = () => {
         <DialogContent>
           <Box p={2}>
             <Grid item xs={12} sx={{ mt: 2 }}>
-            <div ref={pdfRef}>{ typeof html === 'string' ? parse(html) : null }</div>            
+              <div ref={pdfRef}>{typeof html === 'string' ? parse(html) : null}</div>
             </Grid>
           </Box>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
-          <Button variant="contained" onClick = {downloadPDF}>
+          <Button variant="contained" onClick={downloadPDF}>
             Export As PDF
           </Button>
         </DialogActions>

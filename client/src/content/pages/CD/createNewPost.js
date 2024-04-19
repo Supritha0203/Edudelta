@@ -192,7 +192,7 @@ function CreateNewPost() {
     checkToken();
     axios.get(backendURL + "/Forum/getTags",{
       headers: {
-        "shiksha-niyojak": dict.token
+        "edudelta": dict.token
       }
     }).then((res) => {
       setTags(res.data);
@@ -250,7 +250,7 @@ function CreateNewPost() {
     }
     axios.post(backendURL + "/Forum/addPost", body,{
       headers: {
-        "shiksha-niyojak": dict.token
+        "edudelta": dict.token
       }
     }).then((res) => {
         if(res.status == 200){

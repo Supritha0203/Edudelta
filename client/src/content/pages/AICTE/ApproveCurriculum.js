@@ -44,7 +44,7 @@ export default function ApproveCurriculum() {
     {
       field: "id",
       headerName: "ID",
-      width: 110,
+      width: 190,
     },
     // {
     //   field: "email",
@@ -66,6 +66,16 @@ export default function ApproveCurriculum() {
     //   headerName: "College",
     //   width: 110,
     // },
+    {
+      field: "title",
+      headerName: "Title",
+      width: 110,
+    },
+    {
+      field: "message",
+      headerName: "Description",
+      width: 110,
+    },
     {
       field: "department",
       headerName: "Department",

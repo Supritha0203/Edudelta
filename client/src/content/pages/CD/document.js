@@ -27,7 +27,6 @@ export default function Document() {
 
     const navigate = useNavigate();
     const location = useLocation();
-    console.log("🚀 ~ Document ~ location:", location)
 
     const documentId = location.state.doc._id
 
@@ -52,7 +51,7 @@ export default function Document() {
         checkToken()
         axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + documentId, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((resp) => {
           if(resp.status == 200){
@@ -96,7 +95,7 @@ export default function Document() {
           }
       axios.post(backendURL + "/curriculumDeveloper/newSave", body, {
         headers: {
-          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+          "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((resp) => {
         if(resp.status == 200){

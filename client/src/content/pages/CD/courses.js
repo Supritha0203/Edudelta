@@ -45,7 +45,7 @@ function Courses() {
       axios
         .post(backendURL + "/CurriculumDeveloper/getSubjectsBySEM/", body, {
           headers: {
-            "shiksha-niyojak": dict.token,
+            "edudelta": dict.token,
           },
         })
         .then((res) => {

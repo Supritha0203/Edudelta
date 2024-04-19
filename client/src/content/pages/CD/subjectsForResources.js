@@ -122,7 +122,7 @@ function SubjectsForResources() {
         body,
       {
         headers: {
-          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+          "edudelta": localStorage.getItem("edudelta"),
         },
       })
       .then((res) => {

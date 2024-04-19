@@ -105,7 +105,7 @@ export default function ViewGroups() {
   const [open, setOpen] = React.useState(false);
   const [Edit, setEdit] = useState(0);
   const [groups, setGroups] = useState([]);
-  const [add, setAdd] = useState(1); //add-1 view-0
+  const [add, setAdd] = useState(true); //add-1 view-0
   const [selectedGroup, setSelectedGroup] = useState(
     {
         id: "",
@@ -123,28 +123,28 @@ export default function ViewGroups() {
     checkToken();
   }, []);
   const [newGroup, setNewGroup] = useState({
-    department: "CSE",
+    
     subject_name: "",
   });
 
   const viewGroup = (item) => {
-    setAdd(0);
+    setAdd(false);
     setSelectedGroup(item);
     setOpen(true);
   };
 
   const handleAddGroup = () => {
-    setAdd(1);
+    setAdd(true);
     let body = {
       id: uuid(),
-      department: newGroup.department,
+      deptHeadId: dict.token,
       subject_name: newGroup.subject_name
     };
 
     axios
       .post(backendURL + "/DeptHead/addGroup", body, {
         headers: {
-          "shiksha-niyojak": dict.token
+          "edudelta": dict.token
         }
       })
       .then(async(res) => {
@@ -172,11 +172,10 @@ export default function ViewGroups() {
 
   React.useEffect(() => {
     if(dict.token){
-      let body = { department: newGroup.department };
     axios
-      .post(backendURL + "/DeptHead/getAllSubjectNamesByDepartment", body, {
+      .get(backendURL + "/DeptHead/getAllSubjectNamesByDepartment", {
         headers: {
-          "shiksha-niyojak": dict.token
+          "edudelta": dict.token
         }
       })
       .then((res) => {
@@ -216,7 +215,7 @@ export default function ViewGroups() {
               >
                 <CardContent>
                   <AvatarAddWrapper>
-                    <AddTwoToneIcon onClick={()=> {setAdd(1);setOpen(true)}} fontSize="large" />
+                    <AddTwoToneIcon onClick={()=> {setAdd(true);setOpen(true)}} fontSize="large" />
                   </AvatarAddWrapper>
                 </CardContent>
               </CardActionArea>
@@ -267,7 +266,7 @@ export default function ViewGroups() {
         ))}
       </Grid>
       {
-        add===0?
+        !add?
         (
             <Dialog open={open} onClose={handleClose}>
         <DialogTitle>GROUP for {selectedGroup.subject_name}</DialogTitle>

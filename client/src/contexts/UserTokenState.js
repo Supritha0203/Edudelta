@@ -9,12 +9,12 @@ const UserTokenState = (props) => {
     const [dict, setDict] = useState([])
     const navigate = useNavigate();
     const checkToken = () => {
-        let token = localStorage.getItem("shiksha-niyojak")
+        let token = localStorage.getItem("edudelta")
 
         // send backend req to check role,id,name,email
         axios.get(backendURL + "/auth", {
             "headers" : {
-                "shiksha-niyojak" : token
+                "edudelta" : token
             }
         }).then((res) => {
             const state = {

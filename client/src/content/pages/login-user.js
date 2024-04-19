@@ -249,8 +249,8 @@ const sendEmail = (e) => {
               console.log("Login res ", res.data);
               if (res.data !== "admin is working") {
                 let token_dict = res.data.token;
-                localStorage.setItem("shiksha-niyojak", token_dict.token);
-                localStorage.setItem("shiksha-niyojak-role", res.data.role);
+                localStorage.setItem("edudelta", token_dict.token);
+                localStorage.setItem("edudelta-role", res.data.role);
                 console.log("Login ls ", localStorage);
               }
               navigate(navigate_page);
@@ -426,7 +426,7 @@ const sendEmail = (e) => {
             >
               <img
                 src="./static/images/logo/Shiksha.png"
-                alt="Shiksha-Niyojak"
+                alt="edudelta"
                 height="70"
                 style={{
                   margin: "2%",

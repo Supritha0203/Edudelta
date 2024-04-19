@@ -293,8 +293,7 @@ exports.getCDApplicationCountGenderWise = async (req, res, next) => {
 // quality_content, utility content, affectiveness, goals, evaluation
 exports.getFeedbackDataDepartmentWise = async (req, res, next) => {
   try {
-  let {department} = req.body;
-    let ans = await FeedbackChart.getFeedbackDataDepartmentWise(department);
+    let ans = await FeedbackChart.getFeedbackDataDepartmentWise();
     try {
       let feedbacks = [];
       for (let i = 0; i < ans.length; i++) {
@@ -326,6 +325,8 @@ exports.getAvailableCurriculum = async(req, res, next) => {
         let cd = {
           id: ans[i].id,
           department: ans[i].department,
+          title: ans[i].title,
+          message:ans[i].message,
           status: ans[i].status,
           mongo_file_id: ans[i].mongo_file_id
         };

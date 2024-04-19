@@ -79,7 +79,7 @@ exports.AddPost = async (req, res, next) => {
 
     // Save the post
     await post.save();
-    
+
     // Send response
     res.send({ message: "Post successfully created" });
   } catch (error) {
@@ -120,6 +120,29 @@ exports.AddLike = async (req, res, next) => {
   }
 };
 
+exports.AddLikeForReply = async (req, res, next) => {
+  let { id, user } = req.body;
+  try {
+    const reply = await Reply.findById(id);
+    if (!reply) return res.status(400).send("Reply doesn't exist");
+    const upvoteIndex = reply.upvotes.indexOf(user);
+    if (upvoteIndex === -1) {
+      // If the user hasn't upvoted, add the user to the upvotes array
+      reply.upvotes.push(user);
+    } else {
+      // If the user has upvoted, remove the user from the upvotes array
+      reply.upvotes.splice(upvoteIndex, 1);
+    }
+    // Save the updated reply
+    await reply.save();
+    // Fetch the updated post
+    const updatedReply = await Reply.findById(id).exec();
+    res.send(updatedReply);
+  } catch (error) {
+    console.log("🚀 ~ exports.AddLikeForReply= ~ error:", error)
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+}
 
 // Done
 exports.GetTrending = async (req, res, next) => {
@@ -224,7 +247,7 @@ exports.AddReply = async (req, res, next) => {
     if (!post) {
       return res.status(400).send({ error: "The Post with given ID doesn't exist!" });
     }
-      const reply = new Reply({
+    const reply = new Reply({
       post: id,
       comment: comment,
       author: author,
@@ -254,7 +277,7 @@ exports.GetReply = async (req, res, next) => {
     return res.status(400).send({ error: "Missing Id" });
   }
   try {
-    const replies = await Reply.find({ post: id }).exec();
+    const replies = await Reply.find({ _id: id }).exec();
     res.send(replies);
   } catch (error) {
     console.error("Error:", error);

@@ -78,13 +78,11 @@ function PostPage() {
   const [open, setOpen] = useState(false);
 
   const [openReplies, setOpenReplies] = useState(false);
-  console.log("🚀 ~ PostPage ~ openReplies:", openReplies)
 
   const [reply, setReply] = useState("");
-
+  let replies = [];
   const [currentIndex, setCurrentIndex] = useState(0);
-  console.log("🚀 ~ PostPage ~ currentIndex:", currentIndex)
-
+  const [repliesWithUpvotes, setRepliesWithUpvotes] = useState([]);
   useEffect(() => {
     checkToken();
     // console.log("afdgfsx", user);
@@ -96,11 +94,27 @@ function PostPage() {
         .get(backendURL + "/Forum/getAllPost/" + dict["details"]["name"])
         .then((res) => {
           setPosts(res.data.all_posts);
-          // console.log("RESSS", res);
-          console.log("POsttttts", res.data.all_posts);
+          // console.log("POsttttts", res.data.all_posts);
         });
     }
   }, [dict]);
+
+  useEffect(() => {
+    if (posts.length > 0 && posts[currentIndex]) { // Check if posts is populated and currentIndex is within bounds
+      // console.log("Current Index", currentIndex);
+      // console.log("Posts", posts);
+      let body = posts[currentIndex].replies;
+      const newRepliesWithUpvotes = [];
+      for (let i = 0; i < body.length; i++) {
+        axios.get(backendURL + `/Forum/getReply/${body[i]}`).then((res) => {
+
+          const replyWithUpvotes = { comment: res.data[0].comment, upvotes: res.data[0].upvotes, time: res.data[0].time , id:res.data[0]._id}; // Combine reply content and upvotes in an object
+          newRepliesWithUpvotes.push(replyWithUpvotes);
+          setRepliesWithUpvotes(newRepliesWithUpvotes);
+        });
+      }
+    }
+  }, [currentIndex, posts]);
 
   //console.log(dict);
 
@@ -170,6 +184,37 @@ function PostPage() {
       // })
     });
   };
+  const handleAddUpvoteForReply = (id) => {
+   
+    let body = {
+      id: id,
+      user: dict.details.name,
+    };
+    console.log(body);
+    axios.post(backendURL + "/Forum/addLikeForReply", body).then((res) => {
+      // console.log("res", res);
+      window.location.reload();
+      // Swal.fire({
+      //   icon : "success",
+      //   title : "SUCCESS",
+      //   text : "Reply added Successfully",
+      //   timer : 1500
+      // })
+    });
+  }
+  function formatDateAgo(date) {
+    const today = new Date();
+    const diffTime = Math.abs(today - new Date(date));
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 1) {
+      return '1 day ago';
+    } else if (diffDays === 0) {
+      return 'Today';
+    } else {
+      return `${diffDays} days ago`;
+    }
+  }
   return (
     <>
       {posts.length > 0 &&
@@ -227,8 +272,8 @@ function PostPage() {
                         startIcon={<ThumbUpAltTwoToneIcon />}
                         variant={post.isLiked ? "contained" : "outlined"}
                         onClick={() => handleLike(index)}
-                        // variant="outlined"
-                        // variant="contained"
+                      // variant="outlined"
+                      // variant="contained"
                       >
                         Like
                       </Button>
@@ -304,11 +349,31 @@ function PostPage() {
 
               <Dialog open={openReplies} onClose={handleCloseReplies} fullWidth>
                 <DialogTitle>
-                  Replies for {posts[currentIndex].title} 
+                  Replies for {posts[currentIndex].title}
                 </DialogTitle>
                 <DialogContent>
                   <Box p={2}>
-                    <Grid item xs={12} sx={{ mt: 2 }}></Grid>
+
+                    {repliesWithUpvotes.map((reply, index) => {
+                      return (
+                        <Box key={index} >
+                          <Grid container spacing={2}>
+
+                            <Grid item xs={4} sx={{my:1}} >
+                              <DialogContentText  fontWeight='bold'>{reply.comment}</DialogContentText>
+                            </Grid>
+
+                            <Grid item xs={4}>
+                              <Button onClick={()=>handleAddUpvoteForReply(reply.id)} startIcon={<ThumbUpAltTwoToneIcon />} >{reply.upvotes.length}</Button>
+                            </Grid>
+
+                            <Grid item xs={4} sx={{my:1}}>
+                              <DialogContentText fontSize={14} > {formatDateAgo(reply.time)}</DialogContentText>
+                            </Grid>
+                          </Grid>
+                        </Box>
+                      )
+                    })}
                   </Box>
                 </DialogContent>
                 <DialogActions>

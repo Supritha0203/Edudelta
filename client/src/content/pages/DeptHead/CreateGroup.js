@@ -98,7 +98,7 @@ export const CreateGroup = () => {
     axios
       .post(backendURL + "/DeptHead/addGroup", body, {
         headers: {
-          "shiksha-niyojak": dict.token,
+          "edudelta": dict.token,
         },
       })
       .then(async(res) => {
@@ -126,7 +126,7 @@ export const CreateGroup = () => {
             //   body,
             //   {
             //     headers: {
-            //       "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            //       "edudelta": localStorage.getItem("edudelta"),
             //     },
             //   }
             // );
@@ -163,7 +163,7 @@ export const CreateGroup = () => {
       axios
         .post(backendURL + "/DeptHead/getAllSubjectNamesByDepartment", body, {
           headers: {
-            "shiksha-niyojak": dict.token,
+            "edudelta": dict.token,
           },
         })
         .then((res) => {

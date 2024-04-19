@@ -6,7 +6,7 @@ import {
   Grid,
   TextField,
   Box,
-  TextareaAutosize,
+  TextareaAutosize, 
   InputLabel,
   Container,
   Card
@@ -58,7 +58,7 @@ function HeadCreateDocument() {
       checkToken()
       axios.get(backendURL + "/curriculumDeveloper/getDocuments", {
         headers: {
-          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+          "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((res) => {
         if(res.status == 200){
@@ -125,7 +125,7 @@ function HeadCreateDocument() {
         }
         axios.post(backendURL + "/curriculumDeveloper/createDocument", body, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((res) => {
             if(res["status"] == 200){

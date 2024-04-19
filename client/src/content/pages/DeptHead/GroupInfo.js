@@ -128,7 +128,7 @@ export default function GroupInfo() {
   const handleClickOpen = () => {
     axios.get(backendURL + "/DeptHead/getMembersNotInAnyGroup", {
       headers: {
-        "shiksha-niyojak": dict.token
+        "edudelta": dict.token
       }
     }).then((res) => {
       setRows(res.data.members);
@@ -145,7 +145,7 @@ export default function GroupInfo() {
     setOpen(false);
     axios.post(backendURL + "/DeptHead/addMembersToGroup", body, {
       headers: {
-        "shiksha-niyojak": dict.token
+        "edudelta": dict.token
       }
     }).then((res) => {
       if (res.data.message) {
@@ -181,7 +181,7 @@ export default function GroupInfo() {
     axios
       .post(backendURL + "/DeptHead/deleteMembersFromGroup", body, {
         headers: {
-          "shiksha-niyojak": dict.token
+          "edudelta": dict.token
         }
       })
       .then((res) => {
@@ -214,7 +214,7 @@ export default function GroupInfo() {
       let body = { group_id: location.state.group_id };
       axios.post(backendURL + "/DeptHead/viewGroupMembers", body, {
         headers: {
-          "shiksha-niyojak": dict.token
+          "edudelta": dict.token
         }
       }).then((res) => {
         setMembersData(res.data.members);

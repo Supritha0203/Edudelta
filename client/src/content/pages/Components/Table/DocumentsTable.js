@@ -67,7 +67,7 @@ const DocumentsTable = ({ docs, access, subject}) => {
 
   const handleEdit = (index) => {
     // console.log(docs, index, docs[index])
-    navigate("/curriculumDeveloper/document", {
+    navigate("/deptHead/document", {
       "state" : {
         "doc" : docs[index],
         "access" : access

@@ -64,7 +64,7 @@ export default function MergedPDF(props){
                     html += "<h3>" + all_docs[i]["title"] + "</h3><p><br></p>"
                     await axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + all_docs[i]["_id"], {
                         headers: {
-                          "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+                          "edudelta": localStorage.getItem("edudelta"),
                         },
                       }).then((resp) => {
                         if(resp.status == 200){

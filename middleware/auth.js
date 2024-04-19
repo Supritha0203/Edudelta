@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken")
 const {jwtSecretKey} = require("../config/configKeys")
 
 exports.auth = (req, res, next) => {
-    const token = req.headers["shiksha-niyojak"]
+    const token = req.headers["edudelta"]
     if(!token){
         return res
       .status(401)

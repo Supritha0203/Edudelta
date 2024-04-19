@@ -5,6 +5,11 @@ class DeptHeadLogin {
     const [newPost, _] = await db.execute(sql);
     return newPost;
   }
+  static async findDeptHeadById(id) {
+    let sql = ` SELECT id, email, password ,name,department from department_head where id = "${id}";`;
+    const [newPost, _] = await db.execute(sql);
+    return newPost;
+  }
 }
 class Guidelines{
 

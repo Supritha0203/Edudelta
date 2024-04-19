@@ -112,7 +112,7 @@ const handleSubmit=(event)=>{
     axios
         .post(url, body, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         })
         .then((res) => {

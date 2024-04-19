@@ -5,7 +5,7 @@ const Grid = require("gridfs-stream");
 const connectMongoDB = async() => {
     const db = mongoose.createConnection(mongoURI, {
         useNewUrlParser: true,
-        useUnifiedTopology: true,
+        useUnifiedTopology: true, 
     });
 
     db.on('error', function (error) {

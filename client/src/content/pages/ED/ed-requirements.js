@@ -164,7 +164,7 @@ export default function PostRequirements() {
         axios
           .post(backendURL + "/Educator/deleteRequirement", body, {
             headers: {
-              "shiksha-niyojak": dict.token,
+              "edudelta": dict.token,
             },
           })
           .then((res) => {
@@ -232,7 +232,7 @@ export default function PostRequirements() {
       axios
         .post(initial_url, body, {
           headers: {
-            "shiksha-niyojak": dict.token,
+            "edudelta": dict.token,
           },
         })
         .then((res) => {
@@ -319,7 +319,7 @@ export default function PostRequirements() {
       axios
         .get(`${backendURL}/Educator/getEducatorRequirements`, {
           headers: {
-            "shiksha-niyojak": localStorage.getItem("shiksha-niyojak"),
+            "edudelta": localStorage.getItem("edudelta"),
           },
         })
         .then((res) => {

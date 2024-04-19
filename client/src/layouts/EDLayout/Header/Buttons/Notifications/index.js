@@ -172,7 +172,7 @@ function HeaderNotifications() {
     setOpen(null);
   };
 
-  const user_token = localStorage.getItem("shiksha-niyojak");
+  const user_token = localStorage.getItem("edudelta");
   const ref = useRef(null);
 
   const handleMarkAllAsRead = async () => {
@@ -182,7 +182,7 @@ function HeaderNotifications() {
         { user_id: notifications[0].user_id },
         {
           headers: {
-            "shiksha-niyojak": user_token,
+            "edudelta": user_token,
           },
         }
       );
@@ -203,7 +203,7 @@ function HeaderNotifications() {
         { user_id: notifications[0].id },
         {
           headers: {
-            "shiksha-niyojak": user_token,
+            "edudelta": user_token,
           },
         }
       );
@@ -227,7 +227,7 @@ function HeaderNotifications() {
           guideline_id: notifications[0].guideline_id,
         },
         headers: {
-          "shiksha-niyojak": user_token,
+          "edudelta": user_token,
         },
       });
       setNotifications((prevNotifications) =>
@@ -245,7 +245,7 @@ function HeaderNotifications() {
         console.log(user_token)
         const response = await axios.get(backendURL+'/Educator/getNotifications', {
           headers: {
-            "shiksha-niyojak": user_token,
+            "edudelta": user_token,
           },
         });
         console.log("Response:", response.data);

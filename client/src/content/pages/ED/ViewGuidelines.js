@@ -86,7 +86,7 @@ export default function ViewGuidelines() {
     if(dict.token){
       axios.get(backendURL + "/Educator/getGuidelines", {
         headers: {
-          "shiksha-niyojak": dict.token
+          "edudelta": dict.token
         }
       }
         ,).then((res) => {

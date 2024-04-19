@@ -31,7 +31,7 @@ import ChromeReaderModeTwoToneIcon from '@mui/icons-material/ChromeReaderModeTwo
 import WorkspacePremiumTwoToneIcon from '@mui/icons-material/WorkspacePremiumTwoTone';
 import CameraFrontTwoToneIcon from '@mui/icons-material/CameraFrontTwoTone';
 import DisplaySettingsTwoToneIcon from '@mui/icons-material/DisplaySettingsTwoTone';
-
+import Diversity2Icon from '@mui/icons-material/Diversity2';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import NotificationAddIcon from '@mui/icons-material/NotificationAdd';
@@ -314,6 +314,17 @@ function SidebarMenu() {
                   startIcon={<AssessmentIcon />}
                 >
                   View Feedback Analysis
+                </Button>
+              </ListItem>
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/organisation"
+                  startIcon={<Diversity2Icon />}
+                >
+                  Organisation
                 </Button>
               </ListItem>
               {/* <ListItem component="div">

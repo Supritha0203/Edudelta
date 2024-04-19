@@ -78,7 +78,7 @@ function HeaderUserbox() {
   };
 
   const handleSignOut = () => {
-    localStorage.removeItem("shiksha-niyojak");
+    localStorage.removeItem("edudelta");
     navigate("/login");
   };
 
