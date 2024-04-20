@@ -57,7 +57,7 @@ export default function ViewRequirements() {
                 id={`panel${index + 1}a-header`}
               >
                 <Typography>
-                  Requirement No: {index + 1} - Educator: {req_item.educator_id}
+                  Requirement No: {index + 1} - Educator: {req_item.educator_name}
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>

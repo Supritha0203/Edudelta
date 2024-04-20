@@ -466,7 +466,7 @@ exports.getAllRequirements = async (req, res, next) => {
         let n = {
           RowNum: ans[i].RowNum,
           id: ans[i].id,
-          educator_id: ans[i].educator_id,
+          educator_name: ans[i].educator_name,
           department: ans[i].department,
           subject: ans[i].subject,
           requirement_text: ans[i].requirement_text,

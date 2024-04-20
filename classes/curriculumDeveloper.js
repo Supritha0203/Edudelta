@@ -46,7 +46,7 @@ class curriculumDeveloperFeatures {
     university,
     department,
     specializationDomain,
-    college, 
+    college,
     mongo_file_id,
     password
   ) {
@@ -164,7 +164,20 @@ class Guidelines {
 
 class Requirements {
   static async getAllRequirements(userId) {
-    let sql = `SELECT ROW_NUMBER() OVER (ORDER BY Id) AS RowNum,educator_id,department,subject,requirement_text,id FROM requirement where department in (select department from curriculum_developer where id = "${userId}");`;
+    let sql = `
+    SELECT 
+    ROW_NUMBER() OVER (ORDER BY r.Id) AS RowNum,
+    e.name AS educator_name,
+    r.department,
+    r.subject,
+    r.requirement_text,
+    r.id 
+FROM 
+    requirement r
+JOIN 
+    educator e ON r.educator_id = e.id;
+
+    `
     const [requirement, _] = await db.execute(sql);
     return requirement;
   }
@@ -195,13 +208,13 @@ class CurriculumContent {
   static async getSemesterSubject(sem_num) {
     let sql = `SELECT * FROM subject WHERE semester="${sem_num}";`;
     const [subjects, _] = await db.execute(sql);
-      return subjects;
+    return subjects;
   }
 
   static async getSubjectByID(subject_id) {
     let sql = `SELECT * FROM subject WHERE subject_id="${subject_id}";`;
     const [id, _] = await db.execute(sql);
-      return id;
+    return id;
   }
 
   static async insertNewSubject(
@@ -233,7 +246,7 @@ class CurriculumContent {
       console.log(error);
       return error.code;
     }
-}
+  }
 
   static async updateSubject(
     subject_id,
