@@ -5,9 +5,8 @@ const Grid = require("gridfs-stream");
 const connectMongoDB = async() => {
     const db = mongoose.createConnection(mongoURI, {
         useNewUrlParser: true,
-        useUnifiedTopology: true, 
     });
-
+ 
     db.on('error', function (error) {
         console.log(`MongoDB :: connection ${this.name} ${JSON.stringify(error)}`);
         db.close().catch(() => console.log(`MongoDB :: failed to close connection ${this.name}`));
