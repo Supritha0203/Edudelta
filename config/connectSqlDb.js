@@ -7,6 +7,7 @@ const db = mysql.createPool({
     user: "admin", 
     password: password,
     database: database,
+    multipleStatements: true,
 });
 
 db.getConnection((err, connection) => {
