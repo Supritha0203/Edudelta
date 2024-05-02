@@ -273,46 +273,27 @@ export default function PostRequirements() {
 
   const arr = [
     { value: "Computer Engineering", label: "Computer Engineering" },
-    { value: "ENTC", label: "ENTC" },
     { value: "Electrical Engineering", label: "Electrical Engineering" },
-    { value: "Chemical Engineering", label: "Chemical Engineering" },
-    { value: "Civil Engineering", label: "Civil Engineering" },
     { value: "Mechanical Engineering", label: "Mechanical Engineering" },
+    { value: "Civil Engineering", label: "Civil Engineering" },
+    { value: "Chemical Engineering", label: "Chemical Engineering" },
     {
-      value: "Manufacturing and Production Engineering",
-      label: "Manufacturing and Production Engineering",
+      value: "Electronics and Communication Engineering",
+      label: "Electronics and Communication Engineering",
     },
+    { value: "Information Technology", label: "Information Technology" },
+    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
+    { value: "Biotechnology", label: "Biotechnology" },
+    { value: "Automobile Engineering", label: "Automobile Engineering" },
+    { value: "Environmental Engineering", label: "Environmental Engineering" },
+    {
+      value: "Instrumentation Engineering",
+      label: "Instrumentation Engineering",
+    },
+    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
+    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
+    { value: "Mining Engineering", label: "Mining Engineering" },
   ];
-  const subjects = {
-    "Computer Engineering": [
-      { value: "DSA", label: "DSA" },
-      { value: "CN", label: "CN" },
-    ],
-    ENTC: [
-      { value: "sub1", label: "sub1" },
-      { value: "sub2", label: "sub2" },
-    ],
-    "Electrical Engineering": [
-      { value: "sub4", label: "sub4" },
-      { value: "sub3", label: "sub3" },
-    ],
-    "Chemical Engineering": [
-      { value: "sub5", label: "sub5" },
-      { value: "sub6", label: "sub6" },
-    ],
-    "Civil Engineering": [
-      { value: "sub8", label: "sub8" },
-      { value: "sub7", label: "sub7" },
-    ],
-    "Mechanical Engineering": [
-      { value: "sub9", label: "sub9" },
-      { value: "sub10", label: "sub10" },
-    ],
-    "Manufacturing and Production Engineering": [
-      { value: "sub11", label: "sub11" },
-      { value: "sub12", label: "sub12" },
-    ],
-  };
 
   React.useEffect(() => {
     if(dict.token){
@@ -408,6 +389,7 @@ export default function PostRequirements() {
                 value={Data.department}
                 onChange={handleChange}
                 sx={{ mt: 1 }}
+                required
               >
                 {arr.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
@@ -419,7 +401,7 @@ export default function PostRequirements() {
             <Grid item xs={12}>
               <TextField
                 label="Subject"
-                select
+                required
                 color="primary"
                 variant="outlined"
                 name="subject"
@@ -428,15 +410,7 @@ export default function PostRequirements() {
                 value={Data.subject}
                 onChange={handleChange}
               >
-                {Data.department && subjects[Data.department] ? (
-                  subjects[Data.department].map((option) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))
-                ) : (
-                  <MenuItem value="">Select department first</MenuItem>
-                )}
+                
               </TextField>
             </Grid>
             <Grid item xs={12}>

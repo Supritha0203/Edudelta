@@ -266,7 +266,7 @@ function SidebarMenu() {
                   Discussion Forum
                 </Button>
               </ListItem> */}
-              {/* <ListItem component="div">
+              <ListItem component="div">
                 <Button
                   disableRipple
                   component={RouterLink}
@@ -275,7 +275,7 @@ function SidebarMenu() {
                   startIcon={<ArticleIcon />}>
                   Requirements from Educators
                 </Button>
-              </ListItem> */}
+              </ListItem>
               {/* <ListItem component="div">
                 <Button
                   disableRipple

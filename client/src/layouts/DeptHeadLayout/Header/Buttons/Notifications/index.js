@@ -100,7 +100,7 @@ const NotificationItem = ({ notification, onNotificationClick, onDeleteNotificat
       </Box>
       <Divider />
       <Box display="flex" justifyContent="space-between" alignItems="center" padding={1}>
-        <Typography variant="caption">{fToNow(notification.creation_time)}</Typography>
+        <Typography variant="caption" sx={{fontSize: "0.75rem"}}>{fToNow(notification.creation_time)}</Typography>
         {/* <IconButton color="error" onClick={() => onDeleteNotification(notification.guideline_id)}>
           <DeleteIcon />
         </IconButton> */}

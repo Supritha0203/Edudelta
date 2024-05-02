@@ -8,15 +8,16 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import axios from "axios";
 import { backendURL } from "../../../configKeys";
+import { fDate } from "../../../utils/formatTime";
 
 export default function ViewRequirements() {
   const [rows, setRows] = useState([]);
 
   React.useEffect(() => {
     axios
-      .get(backendURL + "/CurriculumDeveloper/getAllEducatorRequirements",{
-        headers:{
-          "edudelta":localStorage.getItem("edudelta")
+      .get(backendURL + "/CurriculumDeveloper/getAllEducatorRequirements", {
+        headers: {
+          "edudelta": localStorage.getItem("edudelta")
         }
       })
       .then((res) => {
@@ -31,10 +32,10 @@ export default function ViewRequirements() {
   // }
   return (
     <>
-    <Box sx={{ m: 5, maxHeight: "500px", overflowY: "auto" }}>
-      <Typography component="h1" variant="h2" align="center">
-        List of Requirements by Educators
-      </Typography>
+      <Box sx={{ m: 5, maxHeight: "500px", overflowY: "auto" }}>
+        <Typography component="h1" variant="h2" align="center">
+          List of Requirements by Educators
+        </Typography>
       </Box>
       <Box sx={{ m: 5, maxHeight: "500px", overflowY: "auto" }}>
         <Box sx={{ width: "100%" }}>
@@ -56,9 +57,14 @@ export default function ViewRequirements() {
                 aria-controls={`panel${index + 1}a-content`}
                 id={`panel${index + 1}a-header`}
               >
-                <Typography>
-                  Requirement No: {index + 1} - Educator: {req_item.educator_name}
-                </Typography>
+                <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                  <Typography>
+                    Requirement No: {index + 1} - Educator: {req_item.educator_name}
+                  </Typography>
+                  <Typography>
+                    {fDate(req_item.created_date)}
+                  </Typography>
+                </div>
               </AccordionSummary>
               <AccordionDetails>
                 <Typography>

@@ -102,7 +102,7 @@ const NotificationItem = ({ notification, onNotificationClick, onDeleteNotificat
     >
       <Iconify
               icon="tdesign:address-book"
-              sx={{ mr: 10, width: "32px", height: "32px" }}
+              sx={{ mr: 1, width: "1.5rem", height: "1.5rem" }}
         />
       <ListItemText
         primary={
@@ -122,6 +122,7 @@ const NotificationItem = ({ notification, onNotificationClick, onDeleteNotificat
               display: "flex",
               alignItems: "center",
               color: "text.darkGrey",
+              fontSize: "0.75rem",
             }}
           >
             <Iconify
@@ -292,7 +293,7 @@ function HeaderNotifications() {
         onClose={handleClose}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
-        PaperProps={{
+        paper={{
           sx: {
             mt: 1.5,
             ml: 0.1,
@@ -302,7 +303,7 @@ function HeaderNotifications() {
         }}
       >
         <Box>
-          <Typography variant="h6" gutterBottom>
+          <Typography variant="h6" gutterBottom ml={2}>
             New Notifications
           </Typography>
           <NotificationList
@@ -313,7 +314,7 @@ function HeaderNotifications() {
         </Box>
 
         <Box mt={3}>
-          <Typography variant="h6" gutterBottom>
+          <Typography variant="h6" gutterBottom ml={2}>
             Other Notifications
           </Typography>
           <NotificationList

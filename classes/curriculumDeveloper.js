@@ -171,7 +171,8 @@ class Requirements {
     r.department,
     r.subject,
     r.requirement_text,
-    r.id 
+    r.id,
+    r.created_date
 FROM 
     requirement r
 JOIN 

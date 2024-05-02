@@ -18,6 +18,8 @@ router.post("/deleteMembersFromGroup", DeptHeadControllers.deleteMembersFromGrou
 router.get("/getNotifications", [auth, DeptHeadControllers.getNotificationsByUserId]);
 router.post("/setNotificationSeen", [auth, DeptHeadControllers.setNotificationSeen]);
 router.post("/updateSubjects", auth, DeptHeadControllers.updateSubjects);
+router.get("/getAllEducatorRequirements", [auth,DeptHeadControllers.getAllRequirements]);
+
 router.get(
   "/getAvailableCurriculums",
   DeptHeadControllers.getAllGuidelines

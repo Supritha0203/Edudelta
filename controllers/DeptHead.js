@@ -1,5 +1,5 @@
 const { configDotenv } = require("dotenv");
-const { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guidelines} = require("../classes/DeptHead");
+const { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guidelines, Requirements} = require("../classes/DeptHead");
 const { CurriculumContent } = require("../classes/CurriculumDeveloper");
 const { jwtSecretKey } = require("../config/configKeys");
 const jwt = require("jsonwebtoken");
@@ -386,5 +386,34 @@ exports.updateSubjects = async (req, res, next) => {
   } catch (error) {
     console.log(error);
     res.send({ error });
+  }
+};
+
+exports.getAllRequirements = async (req, res, next) => {
+  try {
+    // console.log("requirements.....",req.details)
+    // console.log("requirements.....",req)
+    console.log("Requirements...", req.userId);
+    let ans = await Requirements.getAllRequirements();
+    try {
+      let requirements = [];
+      for (let i = 0; i < ans.length; i++) {
+        let n = {
+          RowNum: ans[i].RowNum,
+          id: ans[i].id,
+          educator_name: ans[i].educator_name,
+          department: ans[i].department,
+          subject: ans[i].subject,
+          requirement_text: ans[i].requirement_text,
+          created_date: ans[i].created_date,
+        };
+        requirements.push(n);
+      }
+      res.send({ requirements });
+    } catch (error) {
+      console.log(error);
+    }
+  } catch (error) {
+    console.log(error);
   }
 };

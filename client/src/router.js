@@ -38,6 +38,7 @@ import TestComp from "./content/pages/ED/ratepage";
 import Calendar from "./content/pages/CD/calendar";
 import DiscussionForum from "./content/pages/CD/discussionForum";
 import { CreateGroup } from "./content/pages/DeptHead/CreateGroup";
+import ViewRequirementsDH from "./content/pages/DeptHead/view-requirements";
 import ViewGroups from "./content/pages/DeptHead/ViewGroups";
 import GroupInfo from "./content/pages/DeptHead/GroupInfo";
 import Chat from "./content/pages/CD/chat";
@@ -316,7 +317,7 @@ const DynamicRoutes = () => {
       },
       {
         path: "viewRequirements",
-        element: <ViewRequirements />,
+        element: <ViewRequirementsDH />,
       },
       {
         path: "ltpModel",

@@ -48,7 +48,7 @@ db.getConnection((err, connection) => {
             department VARCHAR(255),
             college VARCHAR(255),
             designation VARCHAR(255),
-            creation_date TIMESTAMP
+            creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
         CREATE TABLE IF NOT EXISTS educator (
             id VARCHAR(255),
@@ -82,14 +82,15 @@ db.getConnection((err, connection) => {
             description TEXT,
             user_id VARCHAR(255),
             creation_time DATETIME,
-            notif_read TINYINT(1)
+            isUnread TINYINT(1)
         );
         CREATE TABLE IF NOT EXISTS requirement (
-            id INT PRIMARY KEY,
+            id VARCHAR(255) PRIMARY KEY,
             department VARCHAR(255),
             subject VARCHAR(255),
             educator_id VARCHAR(255),
-            requirement_text TEXT
+            requirement_text TEXT,
+            created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
         CREATE TABLE IF NOT EXISTS subject (
             subject_id VARCHAR(255),
@@ -107,7 +108,7 @@ db.getConnection((err, connection) => {
             id VARCHAR(255),
             department VARCHAR(255),
             subject_name VARCHAR(255),
-            creation_date TIMESTAMP
+            creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
     `;
 

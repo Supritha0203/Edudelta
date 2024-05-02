@@ -99,10 +99,14 @@ const NotificationItem = ({ notification, onNotificationClick, onDeleteNotificat
       }}
       // onClick={handleNotificationClick}
     >
-      <ListItemAvatar>
-        {/* {avatar} */}
-        {/* <Iconify icon={avatar} sx = {{width:40, height:40}}/> */}
-      </ListItemAvatar>
+      {/* <ListItemAvatar>
+        {avatar}
+        <Iconify icon={avatar} sx = {{width:40, height:40}}/>
+      </ListItemAvatar> */}
+        <Iconify
+              icon="tdesign:address-book"
+              sx={{ mr: 1, width: "1.5rem", height: "1.5rem" }}
+        />
       <ListItemText
         primary={
           <Typography
@@ -121,11 +125,12 @@ const NotificationItem = ({ notification, onNotificationClick, onDeleteNotificat
               display: "flex",
               alignItems: "center",
               color: "text.darkGrey",
+              fontSize: "0.7rem",
             }}
           >
             <Iconify
               icon="eva:clock-outline"
-              sx={{ mr: 0.5, width: 16, height: 16 }}
+              sx={{ mr: 1, width: "1rem", height: "1rem" }}
             />
             {fToNow(notification.creation_time)}
           </Typography>

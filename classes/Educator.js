@@ -1,5 +1,5 @@
 const db = require("../config/connectSqlDb");
-// const moment = require("moment-timezone");
+const moment = require("moment-timezone");
 
 class EducatorLogin {
   static async findEducatorByEmail(email) {
@@ -61,11 +61,20 @@ class Requirements{
     department,
     subject,
     educator_id,
+    educator_name,
     requirement_text,
   ) {
     let sql = `INSERT INTO requirement (id, department, subject, educator_id,requirement_text) VALUES ("${id}","${department}","${subject}","${educator_id}","${requirement_text}");`;
     try {
       await db.execute(sql);
+      let creation_time = moment().tz("Asia/Kolkata").format('YYYY-MM-DD HH:mm:ss');
+      let users = await db.execute(`select * from curriculum_developer where department = "${department}"`);
+      console.log(users);
+      for (let i = 0; i < users[0].length; i++) {
+        let user_id = users[0][i].id;
+        let sql2 = `INSERT INTO notifications (notification_id, title, description, user_id, creation_time, isUnread) VALUES ('${id}','the educator ${educator_name} has posted a new requirement for ${subject}','${requirement_text}','${user_id}','${creation_time}',1);`;
+        await db.execute(sql2);
+      }
     } catch (error) {
       console.log(error)
       return error.code

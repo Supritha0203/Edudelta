@@ -77,7 +77,7 @@ class Guidelines{
           console.log(users);
           for (let i = 0; i < users[0].length; i++) {
             let user_id = users[0][i].id;
-            let sql2 = `INSERT INTO notifications (guideline_id, title, description, user_id, creation_time) VALUES ('${id}','${title}','${mongo_file_id}','${user_id}','${creation_time}');`;
+            let sql2 = `INSERT INTO notifications (notification_id, title, description, user_id, creation_time, isUnread) VALUES ('${id}','${title}','${mongo_file_id}','${user_id}','${creation_time}',1);`;
             await db.execute(sql2);
           }
         }

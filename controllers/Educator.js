@@ -151,6 +151,7 @@ exports.EducatorRequirement=async(req,res,next)=>{
         department,
         subject,
         educator_id,
+        educator[0].name,
         requirement_text,
       );
       console.log(req.body);

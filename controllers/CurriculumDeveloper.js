@@ -443,7 +443,7 @@ exports.getAllGuidelines = async (req, res, next) => {
           creation_date: ans[i].creation_date,
           last_modified_date: ans[i].last_modified_date,
         };
-        guidelines.push(n);
+        guidelines.push(n); 
       }
       res.send({ guidelines });
     } catch (error) {
@@ -470,6 +470,7 @@ exports.getAllRequirements = async (req, res, next) => {
           department: ans[i].department,
           subject: ans[i].subject,
           requirement_text: ans[i].requirement_text,
+          created_date: ans[i].created_date,
         };
         requirements.push(n);
       }

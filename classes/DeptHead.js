@@ -11,7 +11,7 @@ class DeptHeadLogin {
     return newPost;
   }
 }
-class Guidelines{
+class Guidelines {
 
   static async getAllGuidelines() {
     let sql = `Select * from guideline`;
@@ -77,7 +77,7 @@ class Groups {
     const [members, _] = await db.execute(sql);
     return members;
   }
-  
+
 }
 
 class DeptHeadNotification {
@@ -101,38 +101,59 @@ class DeptHeadNotification {
     await db.execute(sql);
   }
 }
-class CurriculumStatus{
-    static async getAllGuidelines(department) {
-      let sql = `Select * from curriculum_draft`;
-      const [guidelines, _] = await db.execute(sql);
-      return guidelines;
-    }
-  
-    static async addGuideline(
-      id,
-      title,
-      description,
-      department,
-      mongo_file_id,
-    ) {
-      let sql = `INSERT INTO curriculum_draft (id, department,mongo_file_id, status, message, title) VALUES ("${id}","${department}","${mongo_file_id}", "P", "${description}", "${title}");`;
-      try {
-        await db.execute(sql);
-      } catch (error) {
-        console.log(error)
-        return "error";
-      }
-    }
-    
-    static async deleteGuideline(id) {
-      let sql = `DELETE FROM curriculum_draft where id = "${id}";`;
-      try {
-        await db.execute(sql);
-      } catch (error) {
-        console.log(error)
-        return "error";
-      }
+class CurriculumStatus {
+  static async getAllGuidelines(department) {
+    let sql = `Select * from curriculum_draft`;
+    const [guidelines, _] = await db.execute(sql);
+    return guidelines;
+  }
+
+  static async addGuideline(
+    id,
+    title,
+    description,
+    department,
+    mongo_file_id,
+  ) {
+    let sql = `INSERT INTO curriculum_draft (id, department,mongo_file_id, status, message, title) VALUES ("${id}","${department}","${mongo_file_id}", "P", "${description}", "${title}");`;
+    try {
+      await db.execute(sql);
+    } catch (error) {
+      console.log(error)
+      return "error";
     }
   }
-module.exports = { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guidelines };
+
+  static async deleteGuideline(id) {
+    let sql = `DELETE FROM curriculum_draft where id = "${id}";`;
+    try {
+      await db.execute(sql);
+    } catch (error) {
+      console.log(error)
+      return "error";
+    }
+  }
+}
+
+class Requirements {
+  static async getAllRequirements() {
+    let sql = `
+  SELECT 
+  ROW_NUMBER() OVER (ORDER BY r.Id) AS RowNum,
+  e.name AS educator_name,
+  r.department,
+  r.subject,
+  r.requirement_text,
+  r.id,
+  r.created_date
+FROM 
+  requirement r
+JOIN 
+  educator e ON r.educator_id = e.id;
+`
+    const [requirement, _] = await db.execute(sql);
+    return requirement;
+  }
+}
+module.exports = { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guidelines, Requirements };
 
