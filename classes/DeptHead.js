@@ -46,8 +46,8 @@ class Groups {
     return group;
   }
 
-  static async getMembersNotInAnyGroup() {
-    let sql = `SELECT * FROM curriculum_developer WHERE group_id IS NULL`;
+  static async getMembersNotInAnyGroup(department) {
+    let sql = `SELECT * FROM curriculum_developer WHERE group_id IS NULL AND department = "${department}" ORDER BY creation_date DESC;`;
     const [members, _] = await db.execute(sql);
     return members;
   }

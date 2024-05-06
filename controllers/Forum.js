@@ -139,7 +139,6 @@ exports.AddLikeForReply = async (req, res, next) => {
     const updatedReply = await Reply.findById(id).exec();
     res.send(updatedReply);
   } catch (error) {
-    console.log("🚀 ~ exports.AddLikeForReply= ~ error:", error)
     res.status(500).send({ error: "Internal Server Error" });
   }
 }
@@ -225,7 +224,7 @@ exports.getPostsAccordingToTags = async (req, res, next) => {
       await Post.find({ tags: { $elemMatch: { $eq: tagIds[i] } } }).then(
         (postForTag) => {
           for (let j = 0; j < postForTag.length; j++) {
-            if (post_ids.indexOf(String(postForTag[j]._id)) == -1) {
+            if (post_ids.indexOf(String(postForTag[j]._id)) === -1) {
               all_posts.push(postForTag[j]);
               post_ids.push(String(postForTag[j]._id));
             }

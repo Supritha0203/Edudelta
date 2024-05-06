@@ -67,7 +67,7 @@ export default function MergedPDF(props){
                           "edudelta": localStorage.getItem("edudelta"),
                         },
                       }).then((resp) => {
-                        if(resp.status == 200){
+                        if(resp.status === 200){
                             html += resp.data.body
                         }
                       })

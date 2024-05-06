@@ -15,7 +15,7 @@ class CDLogin {
   }
 
   static async findCDById(id) {
-    let sql = `SELECT email, name, university, college from curriculum_developer where id = "${id}";`;
+    let sql = `SELECT email, name, university, college,department from curriculum_developer where id = "${id}";`;
     const [newPost, _] = await db.execute(sql);
     return newPost;
   }
@@ -206,8 +206,8 @@ class CurriculumDeveloperNotification {
   }
 }
 class CurriculumContent {
-  static async getSemesterSubject(sem_num) {
-    let sql = `SELECT * FROM subject WHERE semester="${sem_num}";`;
+  static async getSemesterSubject(sem_num, department) {
+    let sql = `SELECT * FROM subject WHERE semester="${sem_num}" AND department="${department}";`;
     const [subjects, _] = await db.execute(sql);
     return subjects;
   }

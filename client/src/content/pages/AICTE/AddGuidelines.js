@@ -40,7 +40,6 @@ export default function AddGuidelines() {
       headerName: "View",
       width: 110,
       renderCell: (params) => {
-        console.log('~~~~',params.row.mongo_file_id);
         return (
           <Button>
             <DocViewer

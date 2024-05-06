@@ -40,7 +40,7 @@ function HeadCreateDocument() {
   const [documents, setDocuments] = useState([])
 
   const location = useLocation();
-
+  const role = location.pathname.split("/")[1];
 
   const [openReplies, setOpenReplies] = useState(false);
 
@@ -61,12 +61,12 @@ function HeadCreateDocument() {
           "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((res) => {
-        if(res.status == 200){
+        if(res.status === 200){
           console.log(res)
           let d = res.data.complete
           let c = []
           for(let i = 0; i <d.length; i++){
-            if(d[i]["subjectName"] == location.state){
+            if(d[i]["subjectName"] === location.state){
                 c.push(d[i])
               }
           }
@@ -128,7 +128,7 @@ function HeadCreateDocument() {
             "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((res) => {
-            if(res["status"] == 200){
+            if(res["status"] === 200){
                 handleClose()
                 Swal.fire({
                     icon : "success",
@@ -218,7 +218,7 @@ function HeadCreateDocument() {
       </Grid> */}
       <Container maxWidth = "lg">
         <Card>
-        <DocumentsTable docs = {documents} access = {"yes"} subject = {location.state}/>
+        <DocumentsTable docs = {documents} access = {"yes"} subject = {location.state} role={role}/>
           
         </Card>
       </Container>

@@ -15,7 +15,7 @@ const Chat = require("../models/chat");
 const Message = require("../models/message");
 const { jwtSecretKey } = require("../config/configKeys");
 const jwt = require("jsonwebtoken");
-
+const DocumentFeedback = require("../models/documentFeedback");
 const generateToken = (user) => {
   const token = jwt.sign(
     {
@@ -37,11 +37,11 @@ exports.profileDevelopment = async (req, res) => {
   res.send({ ans });
 };
 
-exports.findCDName = async (req, res) => {
+exports.findCDDepartment = async (req, res) => {
   try {
-    let id = req.params && req.params.id;
+    let id = req.userId;
     let ans = await CDLogin.findCDById(id);
-    res.send({ name: ans[0]["name"] });
+    res.send({ department: ans[0]["department"] });
   } catch (error) {
     console.log(error);
     res.send({ error: "Error" });
@@ -317,7 +317,7 @@ exports.AddPinnedResources = async (req, res, next) => {
       if (all_pinned_resources[0].pinned_resources != null) {
         let array = all_pinned_resources[0].pinned_resources.split("#");
 
-        if (array.indexOf(resource) == -1) {
+        if (array.indexOf(resource) === -1) {
           let pinned_resources =
             all_pinned_resources[0].pinned_resources + "#" + resource;
           await curriculumDeveloperFeatures.addPinnedResources(
@@ -356,7 +356,7 @@ exports.AddPinnedSubjects = async (req, res, next) => {
           res.send({ error: "Only 3 Subject Can be Added" });
         }
 
-        if (array.indexOf(subject) == -1) {
+        if (array.indexOf(subject) === -1) {
           let pinned_subjects =
             all_pinned_subject[0].pinned_subjects + "#" + subject;
           await curriculumDeveloperFeatures.addPinnedSubjects(
@@ -443,7 +443,7 @@ exports.getAllGuidelines = async (req, res, next) => {
           creation_date: ans[i].creation_date,
           last_modified_date: ans[i].last_modified_date,
         };
-        guidelines.push(n); 
+        guidelines.push(n);
       }
       res.send({ guidelines });
     } catch (error) {
@@ -656,7 +656,7 @@ exports.GetCommitsHistory = async (req, res, next) => {
           c += 1;
         });
       }
-      if (c == resp.saveIds.length) {
+      if (c === resp.saveIds.length) {
         res.send({ history });
       }
     });
@@ -728,7 +728,7 @@ exports.getAllDocumentsForEditAccess = async (req, res) => {
       let complete = [];
       for (let i = 0; i < documents.length; i++) {
         console.log(documents[i]);
-        if (documents[i]["subjectName"] == subject_name) {
+        if (documents[i]["subjectName"] === subject_name) {
           let save_creation_id = documents[i].saveIds[0];
           let last_modified_save_creation_id =
             documents[i].saveIds[documents[i].saveIds.length - 1];
@@ -762,7 +762,7 @@ exports.addNewChat = async (req, res) => {
     isGroupChat,
   });
   Chat.find({ userIds: userIds.sort() }).then((resp) => {
-    if (resp.length == 0) {
+    if (resp.length === 0) {
       newChat.save().then(() => {
         res.status(200).send({ message: "Chat saved successfully" });
       });
@@ -913,7 +913,10 @@ exports.GetBooksBySubject = async (req, res, next) => {
 exports.getSemesterSubjects = async (req, res, next) => {
   try {
     let sem_num = req.body.semester;
-    let ans = await CurriculumContent.getSemesterSubject(sem_num);
+    let cd = await CDLogin.findCDById(req.userId);
+    let deptHead = await DeptHeadLogin.findDeptHeadById(req.userId);
+    let dept = cd.length > 0 ? cd[0].department : deptHead[0].department;
+    let ans = await CurriculumContent.getSemesterSubject(sem_num, dept);
     console.log(ans);
     try {
       let subjects = [];
@@ -991,7 +994,7 @@ exports.updateSubjects = async (req, res, next) => {
         }
         c += 1;
       }
-      if (c == subjects.length) {
+      if (c === subjects.length) {
         res.send({ message: "Updated" });
       }
     } catch (error) {
@@ -1003,3 +1006,32 @@ exports.updateSubjects = async (req, res, next) => {
     res.send({ error });
   }
 };
+
+exports.submitDocument = async (req, res) => {
+  const { feedback, documentId, creatorId, creatorName, creatorRole } = req.body;
+  try {
+    const newFeedback = new DocumentFeedback({
+      feedback,
+      documentId,
+      creatorId,
+      creatorName,
+      creatorRole,
+    })
+    const resp = await newFeedback.save();
+    res.status(200).send({ message: "Feedback Submitted Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+}
+
+exports.getFeedbackByDocumentId = async (req, res) => {
+  try {
+    const  documentId  = req.params.documentId;
+    const feedbacks = await DocumentFeedback.find({ documentId });
+    res.status(200).send({ feedbacks });
+  } catch (error) {
+    console.log("🚀 ~ exports.getFeedbackByDocumentId= ~ error:", error)
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+}

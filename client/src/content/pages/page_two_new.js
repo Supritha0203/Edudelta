@@ -226,7 +226,7 @@ export default function Page2New() {
         validate = false;
       }
     });
-    if (validate == true) {
+    if (validate === true) {
       console.log("All data is correctly filled", Data);
       handleNext();
       navigate("/register/page3", { state: { dataFromPage2: stateVar.Data } });

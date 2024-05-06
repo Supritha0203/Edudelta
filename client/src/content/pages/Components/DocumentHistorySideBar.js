@@ -24,6 +24,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { backendURL } from "../../../configKeys";
 import LockTwoTone from "@mui/icons-material/LockTwoTone";
+import CommentIcon from '@mui/icons-material/Comment';
 import Text from "../../../components/Text";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { fToNow } from "../../../utils/formatTime";
@@ -39,6 +40,12 @@ const AvatarWrapperError = styled(Avatar)(
   ({ theme }) => `
         background-color: ${theme.colors.error.lighter};
         color:  ${theme.colors.error.main};
+  `
+);
+const AvatarWrapperSuccess = styled(Avatar)(
+  ({ theme }) => `
+        background-color: ${theme.colors.success.lighter};
+        color:  ${theme.colors.success.main};
   `
 );
 
@@ -68,9 +75,9 @@ export default function DocumentHistorySideBar({
   const handleClose = () => {
     setOpen(false);
   };
-  useEffect( () => {
-    if (doc && doc._id) {
-       axios
+  useEffect(() => {
+    if (doc && doc._id && openFilter) {
+      axios
         .get(backendURL + "/curriculumDeveloper/commitHistory/" + doc._id, {
           headers: {
             "edudelta": localStorage.getItem("edudelta"),
@@ -156,10 +163,10 @@ export default function DocumentHistorySideBar({
                     />
                     {
                       index > 0 && (
-                        <Button onClick={() => {setRevs(diffSaves(commits[index-1], commits[index])); handleClickOpen();}}>Compare with Past</Button>
+                        <Button onClick={() => { setRevs(diffSaves(commits[index - 1], commits[index])); handleClickOpen(); }}>Compare with Past</Button>
                       )
                     }
-                    
+
                   </ListItem>
                   <ListItemText
                     secondary={
@@ -184,7 +191,7 @@ export default function DocumentHistorySideBar({
         <DialogTitle>Version History since previous Save</DialogTitle>
         <DialogContent>
           <Box p={2}>
-            <RevisionModal rev = {rev} />
+            <RevisionModal rev={rev} />
           </Box>
         </DialogContent>
         <DialogActions>
@@ -193,4 +200,103 @@ export default function DocumentHistorySideBar({
       </Dialog>
     </>
   );
+}
+
+export function DocumentFeedbackSideBar({
+  openFilter,
+  onCloseFilter,
+  doc, 
+role}) {
+  const theme = useTheme();
+  const [feedbacks, setFeedbacks] = useState([]);
+  useEffect(() => {
+    if (doc && doc._id) {
+      axios.get(backendURL + `/${role}/getFeedbacks/${doc._id}`, {
+        headers: {
+          "edudelta": localStorage.getItem("edudelta"),
+        },
+      }).then((resp) => {
+        setFeedbacks(resp.data.feedbacks);
+      });
+    }
+  }, [doc]);
+  return (
+    <>
+      <Drawer
+        anchor="right"
+        open={openFilter}
+        onClose={onCloseFilter}
+        PaperProps={{
+          sx: { width: 360, border: "none", overflow: "hidden" },
+        }}
+      >
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ px: 1, py: 2 }}
+        >
+          <Typography variant="subtitle1" sx={{ ml: 1 }}>
+            Feedbacks of {doc.title} document          </Typography>
+          <Tooltip title="Close History" arrow>
+            <IconButton
+              sx={{
+                "&:hover": {
+                  background: theme.colors.alpha.black[10],
+                },
+                marginRight: 1,
+                color: theme.colors.primary.main,
+              }}
+              color="inherit"
+              size="small"
+              onClick={onCloseFilter}
+            >
+              <Close fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </Stack>
+        <Scrollbar>
+          {feedbacks.map((feedback, index) => {
+            return (
+              <Card sx={{ m: 2 }}>
+                <List disablePadding>
+                  <ListItem >
+                    <ListItemAvatar>
+                      <AvatarWrapperSuccess>
+                        <CommentIcon sx={{width:'1.5rem', height:'1.5rem'}} />
+                      </AvatarWrapperSuccess>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={
+                        <Text color="black">Role : <strong> {feedback.creatorRole}</strong></Text>
+                      }
+                      secondary={
+                        <Text color="black"> Feedback : <strong>{feedback.feedback}</strong> </Text>
+                      }
+                    />
+                  </ListItem>
+                  <ListItemText sx={{ py: 1 }}
+                    secondary={<>
+                    <AccessTimeIcon sx={{width:'1rem', height:'1rem', px:'0.5rem'}}/>
+                      <Text color="black">
+                         {fToNow(feedback.createdAt)} by {feedback.creatorName}
+                      </Text>
+                      </>
+                    }
+                    secondaryTypographyProps={{
+                      variant: "body3",
+                      noWrap: true,
+                    }}
+                  />
+                </List>
+              </Card>
+            )
+          })
+          }
+        </Scrollbar>
+        <Divider />
+
+      </Drawer>
+    </>
+  )
 }

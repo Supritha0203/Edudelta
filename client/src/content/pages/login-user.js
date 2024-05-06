@@ -225,7 +225,7 @@ const sendEmail = (e) => {
               timer: 3000,
             });
           } else {
-            if (res.data.role == "CurriculumDeveloper") {
+            if (res.data.role === "CurriculumDeveloper") {
               Swal.fire({
                 icon: "info",
                 title: "INFO",

@@ -27,7 +27,7 @@ import { useContext } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import MenuItem from '@mui/material/MenuItem';
 import TextField from "@mui/material/TextField";
 
@@ -119,7 +119,7 @@ export default function BuildCurriculum() {
     axios
       .post(backendURL + "/curriculumDeveloper/updateSubjects", body)
       .then((res) => {
-        if (res.data.message == "Updated") {
+        if (res.data.message === "Updated") {
           Swal.fire({
             icon: "success",
             text: "SUCCESS",
@@ -144,7 +144,7 @@ export default function BuildCurriculum() {
           },
         })
         .then((res) => {
-          if (res.status == 200) {
+          if (res.status === 200) {
             console.log(res.data.complete);
             setDocuments(res.data.complete);
           }
@@ -153,7 +153,11 @@ export default function BuildCurriculum() {
         semester,
       };
       axios
-        .post(backendURL + "/curriculumDeveloper/getSemesterSubjects", body)
+        .post(backendURL + "/curriculumDeveloper/getSemesterSubjects",body, {
+          headers: {
+            "edudelta": localStorage.getItem("edudelta"),
+          },
+        })
         .then((res) => {
           let subjects = res.data.subjects;
           for (let i = 0; i < subjects.length; i++) {
@@ -317,7 +321,7 @@ export default function BuildCurriculum() {
             className="textPrimary"
             onClick={() => {
               navigate("/curriculumDeveloper/createDocument", {
-                "state" : rows.find((obj)=>obj.id===id).name
+                "state": rows.find((obj) => obj.id === id).name
               });
             }}
             color="inherit"
@@ -329,31 +333,33 @@ export default function BuildCurriculum() {
 
   return (
     <>
-      <Grid container justifyContent="contained" alignItems="center">
-        <Typography variant="h3" sx={{ ml: 3 }}>
-          Semester 1 Curriculum
-        </Typography>
-      </Grid>
-      <Grid >
-                      <TextField
-                        label="Semester"
-                        select
-                        color="primary"
-                        variant="outlined"
-                        name="semester"
-                        sx={{width:'10rem'}}
-                        size="small"
-                        value={semester}
-                        onChange={(e)=> setSemester(e.target.value)}
-                      >
-                        {semesters.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    </Grid>
-      
+      <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', lineHeight: '1', marginTop: '1rem', marginRight: '2rem' }}>
+
+        <Grid container justifyContent="contained" alignItems="center">
+          <Typography variant="h3" sx={{ ml: 3 }}>
+            Semester {semester} Curriculum
+          </Typography>
+        </Grid>
+        <Grid >
+          <TextField
+            label="Semester"
+            select
+            color="primary"
+            variant="outlined"
+            name="semester"
+            sx={{ width: '10rem' }}
+            size="small"
+            value={semester}
+            onChange={(e) => setSemester(e.target.value)}
+          >
+            {semesters.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </TextField>
+        </Grid>
+      </div>
       <Box
         sx={{
           m: 4,

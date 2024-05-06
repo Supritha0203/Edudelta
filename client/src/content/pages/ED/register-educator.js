@@ -111,7 +111,7 @@ export default function RegisterEducator() {
         validate = false;
       }
     });
-    if (validate == true) {
+    if (validate === true) {
       console.log("All data is correctly filled", Data);
       // const initial_url = BACKEND_URL + "/Educator/EducatorRegister";
       // let id = uuid();

@@ -23,7 +23,7 @@ router.get("/getReply/:id", ForumControllers.GetReply);
 // router.put("/like/:id",async (req, res) => {
 //   const reply = await Reply.findById(req.params.id);
 //   if (!reply) return res.status(400).send("reply doesn't exists");
-//   if (reply.author == req.user._id)
+//   if (reply.author === req.user._id)
 //     return res.status(400).send("You can't upvote your own reply");
 //   const upvoteArray = reply.upvotes;
 //   const index = upvoteArray.indexOf(req.user._id);

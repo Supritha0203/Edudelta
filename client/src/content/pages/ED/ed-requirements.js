@@ -219,7 +219,7 @@ export default function PostRequirements() {
         validate = false;
       }
     });
-    if (validate == true) {
+    if (validate === true) {
       console.log("All data is correctly filled", Data);
       const initial_url = backendURL + "/Educator/postRequirement";
       let body = {

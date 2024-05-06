@@ -40,9 +40,8 @@ function CreateDocument() {
   const [documents, setDocuments] = useState([])
 
   const location = useLocation();
-
-  const [subject, setSubject] = useState("")
-
+  const [subject, setSubject] = useState("");
+  const role = location.pathname.split("/")[1];
   const [openReplies, setOpenReplies] = useState(false);
 
   const [stateVar, setStateVar] = useState({
@@ -55,20 +54,19 @@ function CreateDocument() {
 
   useEffect(() => {
 
-    if(dict){
+    if(dict && location){
       checkToken()
       axios.get(backendURL + "/curriculumDeveloper/getDocuments", {
         headers: {
           "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((res) => {
-        if(res.status == 200){
+        if(res.status === 200){
           console.log(res)
           let d = res.data.complete
           let c = []
           for(let i = 0; i <d.length; i++){
-            console.log('~~~~~~~',d[i]["subjectName"], location.state)
-            if(d[i]["subjectName"] == location.state){
+            if(d[i]["subjectName"] === location.state){
               c.push(d[i])
             }
           }
@@ -78,7 +76,7 @@ function CreateDocument() {
 
     }
     
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     checkToken()
@@ -133,7 +131,7 @@ function CreateDocument() {
             "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((res) => {
-            if(res["status"] == 200){
+            if(res["status"] === 200){
                 handleClose()
                 Swal.fire({
                     icon : "success",
@@ -148,7 +146,6 @@ function CreateDocument() {
         })
     }
   }
-  console.log('~~~~~~~',subject, location.state,subject === location.state)
 
   return (
     <>
@@ -229,10 +226,10 @@ function CreateDocument() {
       <Container maxWidth = "lg">
         <Card>
           {subject === location.state ? (
-            <DocumentsTable docs = {documents} access = {"yes"} subject = {location.state}/>
+            <DocumentsTable docs = {documents} access = {"yes"} subject = {location.state} role={role}/>
             // <p>sldflsfksdjflksfjsdkfjsdlfjsldfkdsjlf</p>
           ) : (
-            <DocumentsTable docs = {documents} access = {"no"} subject = {location.state}/>
+            <DocumentsTable docs = {documents} access = {"no"} subject = {location.state} role={role}/>
             // <p>jsldfjlsjflsdlfksdjfljsdfklsdjflsdkfjdsls</p>
           )}
           

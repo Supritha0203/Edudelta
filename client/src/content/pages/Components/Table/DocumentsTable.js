@@ -36,15 +36,16 @@ import EditIcon from '@mui/icons-material/Edit';
 import Edit from "@mui/icons-material/Edit";
 import DownloadIcon from '@mui/icons-material/Download';
 import RestoreIcon from '@mui/icons-material/Restore';
+import MessageIcon from '@mui/icons-material/Message';
 import { useNavigate } from "react-router-dom";
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import DocumentHistorySideBar from "../DocumentHistorySideBar";
+import DocumentHistorySideBar, { DocumentFeedbackSideBar } from "../DocumentHistorySideBar";
 
 const applyPagination = (docs, page, limit) => {
   return docs.slice(page * limit, page * limit + limit);
 };
 
-const DocumentsTable = ({ docs, access, subject}) => {
+const DocumentsTable = ({ docs, access, subject, role}) => {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(5);
 
@@ -62,12 +63,12 @@ const DocumentsTable = ({ docs, access, subject}) => {
 
   const [openFilter, setOpenFilter] = useState(false)
   const [selectedDoc, setSelectedDoc] = useState({})
-
+  const [openFeedbacks, setOpenFeedbacks] = useState(false)
   const navigate = useNavigate();
 
   const handleEdit = (index) => {
     // console.log(docs, index, docs[index])
-    navigate("/deptHead/document", {
+    navigate(`/${role}/document`, {
       "state" : {
         "doc" : docs[index],
         "access" : access
@@ -80,6 +81,14 @@ const DocumentsTable = ({ docs, access, subject}) => {
     setOpenFilter(true);
   };
 
+  const handleOpenFeedbacks = (index) => {
+    setSelectedDoc(docs[index])
+    setOpenFeedbacks(true);
+  };
+  const handleCloseFeedbacks = () => {
+    setSelectedDoc({})
+    setOpenFeedbacks(false);
+  };
   const handleCloseFilter = () => {
     setSelectedDoc({})
     setOpenFilter(false);
@@ -95,6 +104,17 @@ const DocumentsTable = ({ docs, access, subject}) => {
               onOpenFilter={handleOpenFilter}
               onCloseFilter={handleCloseFilter}
               doc = {selectedDoc}
+            />
+          </Stack>
+        </Stack>
+        <Stack direction="row" flexWrap="wrap-reverse" alignItems="center" justifyContent="flex-end" >
+          <Stack direction="row" spacing={1} flexShrink={0} sx={{ my: 1 }}>
+            <DocumentFeedbackSideBar
+              openFilter={openFeedbacks}
+              onOpenFilter={handleOpenFeedbacks}
+              onCloseFilter={handleCloseFeedbacks}
+              doc = {selectedDoc}
+              role = {role}
             />
           </Stack>
         </Stack>
@@ -166,9 +186,9 @@ const DocumentsTable = ({ docs, access, subject}) => {
                     </Typography>
                     
                   </TableCell>
-                  <TableCell align="center">
+                  <TableCell align="left">
                     {
-                      access == "no" ? (
+                      access === "no" ? (
                         <Tooltip title="View Document" arrow>
                       <IconButton
                         sx={{
@@ -204,7 +224,7 @@ const DocumentsTable = ({ docs, access, subject}) => {
                     </Tooltip>
                       )
                     }
-                    
+                    {role !== "deptHead" && (
                     <Tooltip title="Show History" arrow>
                       <IconButton
                         sx={{
@@ -219,6 +239,23 @@ const DocumentsTable = ({ docs, access, subject}) => {
                         onClick={() => handleOpenFilter(index)}
                       >
                         <RestoreIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                    )}
+                    <Tooltip title="View Feedbacks" arrow>
+                      <IconButton
+                        sx={{
+                          "&:hover": {
+                            background: theme.colors.alpha.black[10],
+                          },
+                          marginRight: 1,
+                          color: theme.colors.primary.main,
+                        }}
+                        color="inherit"
+                        size="small"
+                        onClick={() => handleOpenFeedbacks(index)}
+                      >
+                        <MessageIcon fontSize="small" />
                       </IconButton>
                     </Tooltip>
                   </TableCell>

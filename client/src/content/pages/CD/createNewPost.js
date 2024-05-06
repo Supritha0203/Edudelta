@@ -253,7 +253,7 @@ function CreateNewPost() {
         "edudelta": dict.token
       }
     }).then((res) => {
-        if(res.status == 200){
+        if(res.status === 200){
             handleClose()
             Swal.fire({
                 "icon" : "success",

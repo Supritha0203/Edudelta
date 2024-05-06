@@ -144,7 +144,7 @@ export default function EditableBuildCurriculum() {
         },
       })
       .then((res) => {
-        if (res.data.message == "Updated") {
+        if (res.data.message === "Updated") {
           Swal.fire({
             icon: "success",
             text: "SUCCESS",
@@ -169,7 +169,7 @@ export default function EditableBuildCurriculum() {
     //     },
     //   })
     axios.get(backendURL + "/curriculumDeveloper/getDocuments").then((res) => {
-      if (res.status == 200) {
+      if (res.status === 200) {
         console.log(res.data.complete);
         setDocuments(res.data.complete);
       }
@@ -177,8 +177,13 @@ export default function EditableBuildCurriculum() {
     let body = {
       semester,
     };
+   
     axios
-      .post(backendURL + "/curriculumDeveloper/getSemesterSubjects", body)
+      .post(backendURL + "/curriculumDeveloper/getSemesterSubjects", body,{
+        headers: {
+          "edudelta": localStorage.getItem("edudelta"),
+        },
+      })
       .then((res) => {
         let subjects = res.data.subjects;
         for (let i = 0; i < subjects.length; i++) {
@@ -284,7 +289,7 @@ export default function EditableBuildCurriculum() {
               "edudelta": localStorage.getItem("edudelta"),
             },
           }).then((resp) => {
-            if (resp.status == 200) {
+            if (resp.status === 200) {
               html += resp.data.body
             }
           })
@@ -460,7 +465,7 @@ export default function EditableBuildCurriculum() {
     <>
       <Grid container justifyContent="contained" alignItems="center">
         <Typography variant="h3" sx={{ ml: 3 }}>
-          Semester 1 Curriculum
+          Semester {semester} Curriculum
         </Typography>
       </Grid>
       <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', lineHeight: '1' }}>

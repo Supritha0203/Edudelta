@@ -267,7 +267,6 @@ export default function ViewDraftStatus() {
       setRows(res.data.guidelines);
     });
   }, []);
-  console.log('~~~~',rows);
   return (
     <>
       <Button

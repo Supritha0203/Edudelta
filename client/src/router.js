@@ -168,7 +168,7 @@ const DynamicRoutes = () => {
     //   },]}
   ];
   //EDUCATOR ROUTES
-  if (role == "Educator") {
+  if (role === "Educator") {
     all_routes.push({
       path: "ED",
       element: <EducatorLayout />,
@@ -196,7 +196,7 @@ const DynamicRoutes = () => {
       ],
     });
   }
-  // else if (role == "DepartmentHead") {
+  // else if (role === "DepartmentHead") {
   //   all_routes.push({
   //     path: "deptHead",
   //     element: <DeptHeadLayout />,
@@ -233,7 +233,7 @@ const DynamicRoutes = () => {
   //   });
   // }
   //CURRICULUM DEVELOPER ROUTES
-  else if (role == "CurriculumDeveloper" ) {
+  else if (role === "CurriculumDeveloper" ) {
     all_routes.push({
       path: "curriculumDeveloper",
       element: <CurriculumDeveloperLayout />,

@@ -73,7 +73,6 @@ function PostPage() {
   const user = dict.details;
 
   const [posts, setPosts] = useState([]);
-  console.log("🚀 ~ PostPage ~ posts:", posts)
 
   const [open, setOpen] = useState(false);
 

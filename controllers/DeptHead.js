@@ -3,6 +3,7 @@ const { CurriculumStatus, Groups, DeptHeadLogin, DeptHeadNotification, Guideline
 const { CurriculumContent } = require("../classes/CurriculumDeveloper");
 const { jwtSecretKey } = require("../config/configKeys");
 const jwt = require("jsonwebtoken");
+const DocumentFeedback = require("../models/documentFeedback");
 
 const generateToken = (user) => {
     const token = jwt.sign(
@@ -93,7 +94,6 @@ exports.getAllSubjectNamesByDepartment = async (req, res, next) => {
         };
         subjects.push(n);
       }
-        console.log("🚀 ~ exports.getAllSubjectNamesByDepartment= ~ subjects:", subjects)
       res.send({ subjects });
     } catch (error) {
       console.log(error);
@@ -111,7 +111,7 @@ exports.addGroup = async (req, res, next) => {
     let department = departmentHead[0].department;
     let a = await Groups.addGroup(id, department, subject_name);
     console.log(a)
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
 
@@ -128,7 +128,8 @@ exports.addGroup = async (req, res, next) => {
 
 exports.getMembersNotInAnyGroup = async (req, res, next) => {
   try {
-    let ans = await Groups.getMembersNotInAnyGroup();
+    let departmentHead = await DeptHeadLogin.findDeptHeadById(req.userId);
+    let ans = await Groups.getMembersNotInAnyGroup(departmentHead[0].department);
     try {
       let members = [];
       for (let i = 0; i < ans.length; i++) {
@@ -162,7 +163,7 @@ exports.addMembersToGroup = async (req, res, next) => {
             member_id,
             group_id
           );
-          if(a == "error"){
+          if(a === "error"){
             error_flag = true
           }
         }
@@ -192,7 +193,7 @@ exports.deleteMembersFromGroup = async (req, res, next) => {
         member_id,
         group_id
       );
-      if(a == "error"){
+      if(a === "error"){
         error_flag = true
       }
     }
@@ -305,7 +306,7 @@ exports.addCurriculum = async (req, res, next) => {
       department,
       mongo_file_id,
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
 
@@ -376,7 +377,7 @@ exports.updateSubjects = async (req, res, next) => {
         }
         c += 1;
       }
-      if (c == subjects.length) {
+      if (c === subjects.length) {
         res.send({ message: "Updated" });
       }
     } catch (error) {
@@ -417,3 +418,42 @@ exports.getAllRequirements = async (req, res, next) => {
     console.log(error);
   }
 };
+
+exports.getDeptHeadDept = async (req, res, next) => {
+  try {
+    let ans = await DeptHeadLogin.findDeptHeadById(req.userId);
+    res.send({ department: ans[0].department });
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+exports.submitDocument = async (req, res) => {
+  const { feedback, documentId, creatorId, creatorName, creatorRole } = req.body;
+  try {
+    const newFeedback = new DocumentFeedback({
+      feedback,
+      documentId,
+      creatorId,
+      creatorName,
+      creatorRole,
+    })
+    const resp = await newFeedback.save();
+    res.status(200).send({ message: "Feedback Submitted Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+}
+
+exports.getFeedbackByDocumentId = async (req, res) => {
+  try {
+    const  documentId  = req.params.documentId;
+    const feedbacks = await DocumentFeedback.find({ documentId });
+    res.status(200).send({ feedbacks });
+  } catch (error) {
+    console.log("🚀 ~ exports.getFeedbackByDocumentId= ~ error:", error)
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+}
+

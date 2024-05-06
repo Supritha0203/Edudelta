@@ -63,7 +63,7 @@ export const renderInputText = ({
 	personalData
 }) => {
 	const { data, errors } = stateVar;
-	if(personalData && "applicationFilled" in personalData && personalData.applicationFilled==true && personalData.modifications.includes(name) == false){
+	if (personalData && "applicationFilled" in personalData && personalData.applicationFilled == true && personalData.modifications.includes(name) === false) {
 		return (
 			<TextField
 				label={label}
@@ -121,9 +121,9 @@ export const renderInputSelect = ({
 	arr,
 	personalData
 }) => {
-	if(stateVar && "data" in stateVar && "errors" in stateVar){
+	if (stateVar && "data" in stateVar && "errors" in stateVar) {
 		const { data, errors } = stateVar;
-		if(personalData && "applicationFilled" in personalData && personalData.applicationFilled==true && personalData.modifications.includes(name) == false){
+		if (personalData && "applicationFilled" in personalData && personalData.applicationFilled === true && personalData.modifications.includes(name) === false) {
 			return (
 				<TextField
 					label={label}
@@ -169,7 +169,7 @@ export const renderInputSelect = ({
 			</TextField>
 		);
 	}
-	
+
 };
 export const renderMultiInputText = ({
 	label,
@@ -179,9 +179,9 @@ export const renderMultiInputText = ({
 	handleOnChange,
 	personalData
 }) => {
-	if(stateVar && "data" in stateVar && "errors" in stateVar){
+	if (stateVar && "data" in stateVar && "errors" in stateVar) {
 		const { data, errors } = stateVar;
-		if(personalData && "applicationFilled" in personalData && personalData.applicationFilled==true && personalData.modifications.includes(name) == false){
+		if (personalData && "applicationFilled" in personalData && personalData.applicationFilled === true && personalData.modifications.includes(name) === false) {
 			return (
 				<TextField
 					label={label}
@@ -215,7 +215,7 @@ export const renderMultiInputText = ({
 			/>
 		);
 	}
-	
+
 };
 
 export const renderButton = ({ label, variant, color, handleOnClick }) => (

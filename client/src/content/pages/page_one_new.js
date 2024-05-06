@@ -139,7 +139,7 @@ export default function Page1New() {
         validate = false;
       }
     });
-    if (validate == true) {
+    if (validate === true) {
       console.log("All data is correctly filled", Data);
       handleNext();
       navigate("/register/page2", { state: { dataFromPage1: stateVar.Data } });

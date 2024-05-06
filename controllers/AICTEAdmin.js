@@ -42,7 +42,7 @@ exports.addDepartmentHead = async (req, res, next) => {
       college,
       designation
     );
-    if (a == "ER_DUP_ENTRY") {
+    if (a === "ER_DUP_ENTRY") {
       error_flag = true;
     }
 
@@ -69,7 +69,7 @@ exports.updateDepartmentHead = async (req, res, next) => {
       college,
       designation
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
 
@@ -133,7 +133,7 @@ exports.addGuideline = async (req, res, next) => {
       description,
       mongo_file_id
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
 
@@ -155,7 +155,7 @@ exports.updateGuideline = async (req, res, next) => {
     let a = await Guidelines.updateGuideline(
       id, title, mongo_file_id, last_modified_date
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
 
@@ -226,7 +226,7 @@ exports.changeCDStatus = async (req, res, next) => {
     let a = await CurriculumDevelopers.changeStatus(
       id, status
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
     if (error_flag) {
@@ -354,7 +354,7 @@ exports.changeCurriculumStatus = async (req, res, next) => {
     let a = await Curriculum.changeStatus(
       id, status, message
     );
-    if (a == "error") {
+    if (a === "error") {
       error_flag = true;
     }
     if (error_flag) {

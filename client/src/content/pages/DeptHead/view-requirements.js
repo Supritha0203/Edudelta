@@ -59,7 +59,7 @@ export default function ViewRequirementsDH() {
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
                                     <Typography>
-                                        Requirement No: {index + 1} - Educator: {req_item.educator_name}
+                                        Requirement No: {index + 1} - <strong>Subject:</strong> {req_item.subject}
                                     </Typography>
                                     <Typography>
                                         {fDate(req_item.created_date)}
@@ -68,7 +68,7 @@ export default function ViewRequirementsDH() {
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography>
-                                    <strong>Subject:</strong> {req_item.subject}
+                                    <strong>Educator: </strong>{req_item.educator_name}
                                 </Typography>
                                 <Typography>
                                     <strong>Suggested Requirement:</strong>{" "}

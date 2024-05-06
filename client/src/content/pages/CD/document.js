@@ -1,5 +1,5 @@
-import { Box, IconButton, Tooltip, Grid, Typography, Button, MenuItem } from "@mui/material";
-import React, {useState, useEffect, useContext} from "react";
+import { Box, IconButton, Tooltip, Grid, Typography, Button, MenuItem, TextareaAutosize } from "@mui/material";
+import React, { useState, useEffect, useContext } from "react";
 import ArrowBackTwoToneIcon from "@mui/icons-material/ArrowBackTwoTone";
 import AddTwoToneIcon from "@mui/icons-material/AddTwoTone";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
@@ -19,197 +19,245 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import UserTokenContext from "../../../contexts/UserTokenContext";
+import { set } from "nprogress";
 
 export default function Document() {
 
-    const userContext = useContext(UserTokenContext)
-    const {dict, checkToken} = userContext
+  const userContext = useContext(UserTokenContext)
+  const { dict, checkToken } = userContext
 
-    const navigate = useNavigate();
-    const location = useLocation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const documentId = location.state.doc._id;
 
-    const documentId = location.state.doc._id
+  const [open, setOpen] = useState(false);
+  const [openFeedbackDialog, setOpenFeedbackDialog] = useState(false);
+  const [docsDesc, setDocsDesc] = useState('');
+  const [intitalDocDesc, setInitialDocDesc] = useState('')
+  const [feedback, setFeedback] = useState('');
+  const [stateVar, setStateVar] = useState({
+    data: {
+      commitMessage: "",
+      commitType: ""
+    },
+    errors: {},
+  });
 
-    const [open, setOpen] = useState(false);
-
-    const [docsDesc, setDocsDesc] = useState('');
-    const [intitalDocDesc, setInitialDocDesc] = useState('')
-
-    const [stateVar, setStateVar] = useState({
-      data: {
-        commitMessage : "",
-        commitType : ""
-      },
-      errors: {},
-    });
-
-    const getQuillData = (value) => {
-        setDocsDesc(value)
-    }
-    useEffect(() => {
-      if(dict){
-        checkToken()
-        axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + documentId, {
-          headers: {
-            "edudelta": localStorage.getItem("edudelta"),
-          },
-        }).then((resp) => {
-          if(resp.status == 200){
-            setDocsDesc(resp.data.body)
-            setInitialDocDesc(resp.data.body)
-          }
-        })
-      }
-    }, [])
-
-    const handleClickOpen = () => {
-      setOpen(true);
-    };
-  
-    const handleClose = () => {
-      setStateVar({
-          data: {
-            commitMessage : "",
-            commitType : ""
-          },
-          errors: {},
-        });
-      setOpen(false);
-    };
-
-    const handleOnChangeData = ({ target }) => {
-      let errors = { ...stateVar.errors };
-      let data = { ...stateVar.data };
-      data[target.name] = target.value;
-      setStateVar({ data: data, errors: errors });
-    };
-
-    const saveDocument = () => {
-      let body = {previous_saveIds : location.state.doc.saveIds, 
-                  previousSaveId : location.state.doc.saveIds[location.state.doc.saveIds.length - 1], 
-                  documentId : location.state.doc._id, 
-                  body: docsDesc, 
-                  commitMessage: stateVar.data.commitMessage,
-                  commitType : stateVar.data.commitType,
-                  createdBy : dict.details.id
-          }
-      axios.post(backendURL + "/curriculumDeveloper/newSave", body, {
+  const getQuillData = (value) => {
+    setDocsDesc(value)
+  }
+  useEffect(() => {
+    if (dict) {
+      checkToken()
+      axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + documentId, {
         headers: {
           "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((resp) => {
-        if(resp.status == 200){
-          handleClose()
-          setInitialDocDesc(docsDesc)
-          Swal.fire({
-            icon : "success",
-            title : "SUCCESS",
-            text : "Document Saved Successfully"
-          })
+        if (resp.status === 200) {
+          setDocsDesc(resp.data.body)
+          setInitialDocDesc(resp.data.body)
         }
       })
     }
+  }, [])
 
-    const goBack = () => {
-      Swal.fire({
-        icon : "info",
-        title : "INFO",
-        text : "Have you saved your changes? Are you sure you want to exit",
-        showCancelButton : true
-      }).then((confirm) => {
-        if(confirm.isConfirmed){
-          navigate("/curriculumDeveloper/createDocument")
-        }
-      })
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+  const handleFeedbackOpen = () => {
+    setOpenFeedbackDialog(true);
+  };
+  const handleFeedbackClose = () => {
+    setOpenFeedbackDialog(false);
+    setFeedback('');
+  };
+  const handleClose = () => {
+    setStateVar({
+      data: {
+        commitMessage: "",
+        commitType: ""
+      },
+      errors: {},
+    });
+    setOpen(false);
+  };
+
+  const handleOnChangeData = ({ target }) => {
+    let errors = { ...stateVar.errors };
+    let data = { ...stateVar.data };
+    data[target.name] = target.value;
+    setStateVar({ data: data, errors: errors });
+  };
+  const handleFeedbackSubmit = () => {
+    let body = {
+      documentId: location.state.doc._id,
+      feedback: feedback,
+      creatorId: dict.details.id,
+      creatorName: dict.details.name,
+      creatorRole: dict.details.role
     }
+    axios.post(backendURL + `/${location.pathname.split("/")[1]}/documentFeedback`, body, {
+      headers: {
+        "edudelta": localStorage.getItem("edudelta"),
+      },
+    }).then((resp) => {
+      if (resp.status === 200) {
+        Swal.fire({
+          icon: "success",
+          title: "SUCCESS",
+          text: "Feedback Submitted Successfully"
+        })
+      }
+      else{
+        Swal.fire({
+          icon: "error",
+          title: "ERROR",
+          text: "Feedback Not Submitted"
+        })
+      }
+      handleFeedbackClose()
 
-    const Editor = {
-        "modules" : {
-            toolbar: [
-                [{ 'header': '1'}, {'header': '2'}, { 'font': [] }],
-                [{size: []}],
-                ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-                [{'list': 'ordered'}, {'list': 'bullet'}, 
-                 {'indent': '-1'}, {'indent': '+1'}],
-                ['link', 'image', 'video'],
-                ['clean']
-            ],
-            clipboard: {
-                // toggle to add extra line breaks when pasting HTML:
-                matchVisual: false,
-              }
-        },
-        "formats" : [
-            'header', 'font', 'size',
-            'bold', 'italic', 'underline', 'strike', 'blockquote',
-            'list', 'bullet', 'indent',
-            'link', 'image', 'video'
-          ]
+    })
+  }
+  const saveDocument = () => {
+    let body = {
+      previous_saveIds: location.state.doc.saveIds,
+      previousSaveId: location.state.doc.saveIds[location.state.doc.saveIds.length - 1],
+      documentId: location.state.doc._id,
+      body: docsDesc,
+      commitMessage: stateVar.data.commitMessage,
+      commitType: stateVar.data.commitType,
+      createdBy: dict.details.id
     }
+    axios.post(backendURL + "/curriculumDeveloper/newSave", body, {
+      headers: {
+        "edudelta": localStorage.getItem("edudelta"),
+      },
+    }).then((resp) => {
+      if (resp.status === 200) {
+        handleClose()
+        setInitialDocDesc(docsDesc)
+        Swal.fire({
+          icon: "success",
+          title: "SUCCESS",
+          text: "Document Saved Successfully"
+        })
+      }
+    })
+  }
 
-    const Editor_not_editable = {
-      "modules" : {
-        toolbar: [
-            [{size: []}],
-        ],
-        clipboard: {
-            // toggle to add extra line breaks when pasting HTML:
-            matchVisual: false,
-          }
+  const goBack = () => {
+    Swal.fire({
+      icon: "info",
+      title: "INFO",
+      text: "Have you saved your changes? Are you sure you want to exit",
+      showCancelButton: true
+    }).then((confirm) => {
+      if (confirm.isConfirmed) {
+        navigate("/curriculumDeveloper/createDocument", {
+          "state": location.state.doc.subjectName,
+        });
+      }
+    })
+  }
+
+  const Editor = {
+    "modules": {
+      toolbar: [
+        [{ 'header': '1' }, { 'header': '2' }, { 'font': [] }],
+        [{ size: [] }],
+        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' },
+        { 'indent': '-1' }, { 'indent': '+1' }],
+        ['link', 'image', 'video'],
+        ['clean']
+      ],
+      clipboard: {
+        // toggle to add extra line breaks when pasting HTML:
+        matchVisual: false,
+      }
     },
-    "formats" : [
-      ]
-    }
+    "formats": [
+      'header', 'font', 'size',
+      'bold', 'italic', 'underline', 'strike', 'blockquote',
+      'list', 'bullet', 'indent',
+      'link', 'image', 'video'
+    ]
+  }
+
+  const Editor_not_editable = {
+    "modules": {
+      toolbar: [
+        [{ size: [] }],
+      ],
+      clipboard: {
+        // toggle to add extra line breaks when pasting HTML:
+        matchVisual: false,
+      }
+    },
+    "formats": [
+    ]
+  }
 
   return (
     <>
-    <PageTitleWrapper>
-      <Grid container justifyContent="space-between" alignItems="center">
-        <Grid item>
-          <Box display="flex" mb={3}>
-            <Tooltip arrow placement="top" title="Go Back">
-              <IconButton color="primary" sx={{ p: 2, mr: 2 }}>
-                <ArrowBackTwoToneIcon onClick = {goBack}/>
-              </IconButton>
-            </Tooltip>
-            <Box>
-              <Typography variant="h3" component="h3" gutterBottom>
-                Document Title : {location.state.doc.title}
-              </Typography>
+      <PageTitleWrapper>
+        <Grid container justifyContent="space-between" alignItems="center">
+          <Grid item>
+            <Box display="flex" mb={3}>
+              <Tooltip arrow placement="top" title="Go Back">
+                <IconButton color="primary" sx={{ p: 2, mr: 2 }}>
+                  <ArrowBackTwoToneIcon onClick={goBack} />
+                </IconButton>
+              </Tooltip>
+              <Box>
+                <Typography variant="h3" component="h3" gutterBottom>
+                  Document Title : {location.state.doc.title}
+                </Typography>
+              </Box>
             </Box>
-          </Box>
+          </Grid>
+          <Grid item>
+            {
+              location.state.access === "yes" && (
+                <>
+                  {intitalDocDesc === docsDesc ? (
+                    <Button
+                      sx={{ mt: { xs: 2, md: 0 } }}
+                      variant="outlined"
+                      startIcon={<AddTwoToneIcon fontSize="small" />}
+                      onClick={saveDocument}
+                      disabled
+                    >
+                      Save Document
+                    </Button>
+                  ) : (
+                    <Button
+                      sx={{ mt: { xs: 2, md: 0 } }}
+                      variant="contained"
+                      startIcon={<AddTwoToneIcon fontSize="small" />}
+                      onClick={handleClickOpen}
+                    >
+                      Save Document
+                    </Button>
+                  )}
+                </>
+              )
+            }
+
+
+          </Grid>
+          <Grid item>
+            {
+              ((location.state.access === "no") || (location.state.access=="yes" && location.pathname.split("/")[1]==="deptHead") )&& (
+                <Button variant="contained" sx={{ m: 3 }} onClick={handleFeedbackOpen}>
+                  Give Feedback / Suggestions
+                </Button>
+              )
+            }
+          </Grid>
         </Grid>
-        <Grid item>
-          {
-            location.state.access == "yes" && (
-              <>
-              { intitalDocDesc == docsDesc ? (
-                <Button
-                sx={{ mt: { xs: 2, md: 0 } }}
-                variant="outlined"
-                startIcon={<AddTwoToneIcon fontSize="small" />}
-                onClick={saveDocument}
-                disabled
-              >
-                Save Document
-              </Button>
-              ) : (
-                <Button
-                sx={{ mt: { xs: 2, md: 0 } }}
-                variant="contained"
-                startIcon={<AddTwoToneIcon fontSize="small" />}
-                onClick={handleClickOpen}
-              >
-                Save Document
-              </Button>
-              )}
-              </>
-            )
-          }
-          
-          
-        </Grid>
-      </Grid>
       </PageTitleWrapper>
 
       <Dialog open={open} onClose={handleClose} fullWidth>
@@ -222,27 +270,27 @@ export default function Document() {
               label="Commit Message"
               placeholder="Commit Message..."
               fullWidth
-              name = "commitMessage"
+              name="commitMessage"
               onChange={handleOnChangeData}
             />
-            <Grid item xs={12} sx = {{mt : 2}}>
-            <TextField
-            select
-              required
-              id="outlined"
-              label="Commit Type"
-              fullWidth
-              name = "commitType"
-              onChange={handleOnChangeData}
-            >
-              {
-                ["Topics Change", "Learning Outcomes Change", "Content Change", "Resources Change", "Assessment Change"].map((option) => (
-                  <MenuItem key = {option} value = {option}>
-                    {option}
-                  </MenuItem> 
-                ))
-              }
-             </TextField> 
+            <Grid item xs={12} sx={{ mt: 2 }}>
+              <TextField
+                select
+                required
+                id="outlined"
+                label="Commit Type"
+                fullWidth
+                name="commitType"
+                onChange={handleOnChangeData}
+              >
+                {
+                  ["Topics Change", "Learning Outcomes Change", "Content Change", "Resources Change", "Assessment Change"].map((option) => (
+                    <MenuItem key={option} value={option}>
+                      {option}
+                    </MenuItem>
+                  ))
+                }
+              </TextField>
             </Grid>
           </Box>
         </DialogContent>
@@ -251,30 +299,65 @@ export default function Document() {
           <Button onClick={saveDocument}>Create</Button>
         </DialogActions>
       </Dialog>
-
-      <Box sx = {{px:1}}>
+      <Dialog open={openFeedbackDialog} onClose={handleFeedbackClose} fullWidth>
+        <DialogTitle><strong>Give Feedback / Suggestions </strong></DialogTitle>
+        <DialogContent>
+          <Box >
+            <TextareaAutosize
+              required
+              id="suggestions"
+              name="suggestions"
+              aria-label=""
+              placeholder="Suggest your changes in the existing curriculum"
+              minRows={1}
+              fullWidth
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              style={{
+                padding: "10px",
+                fontSize: "16px",
+                border: "1px solid #ccc",
+                borderRadius: "5px",
+                width: "100%",
+                boxSizing: "border-box",
+                minHeight: "100px",
+                marginTop: "10px",
+              }}
+            />
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleFeedbackClose}>Cancel</Button>
+          <Button onClick={handleFeedbackSubmit}>Submit</Button>
+        </DialogActions>
+      </Dialog>
+      <Box sx={{ px: 1 }}>
         {
           location.state.access === "no" ? (
+
             <ReactQuill
-        theme = "snow"
-        onChange={getQuillData}
-        value = {docsDesc}
-        modules = {Editor_not_editable.modules}
-        format = {Editor_not_editable.formats}
-        placeholder = {"Write something..."}
-        /> 
+              theme="snow"
+              onChange={getQuillData}
+              value={docsDesc}
+              modules={Editor_not_editable.modules}
+              format={Editor_not_editable.formats}
+              placeholder={"Write something..."}
+            />
+
           ) : (
+
             <ReactQuill
-        theme = "snow"
-        onChange={getQuillData}
-        value = {docsDesc}
-        modules = {Editor.modules}
-        format = {Editor.formats}
-        placeholder = {"Write something..."}
-        /> 
+              theme="snow"
+              onChange={getQuillData}
+              value={docsDesc}
+              modules={Editor.modules}
+              format={Editor.formats}
+              placeholder={"Write something..."}
+            />
+
           )
         }
-        
+
       </Box>
     </>
   );

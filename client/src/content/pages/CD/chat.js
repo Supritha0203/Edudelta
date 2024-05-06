@@ -102,7 +102,7 @@ import {
         //console.log(resp)
         let c = resp.data.chats
         for(let i = 0 ; i<c.length; i++){
-          if(c[i]["isGroupChat"] == false){
+          if(c[i]["isGroupChat"] === false){
             // get name of user from backend
             if(c[i]["userIds"][0] != dict.id){
               axios.get(backendURL + "/curriculumDeveloper/getCDName/" + c[i]["userIds"][0]).then((resp_cdname) => {

@@ -168,7 +168,6 @@ function GetPostsByTags() {
   const userContext = useContext(UserTokenContext);
   const { dict, checkToken } = userContext;
   const [tags, setTags] = useState([]);
-  console.log("🚀 ~ GetPostsByTags ~ tags:", tags)
   const [posts, setPosts] = useState([])
   useEffect(() => {
     checkToken();
@@ -193,7 +192,6 @@ function GetPostsByTags() {
       setTags(res.data)
     })
   }
-  console.log('~~~~~~~~~',posts)
   const {
     getRootProps,
     getInputLabelProps,

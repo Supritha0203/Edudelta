@@ -29,12 +29,12 @@ router.get(
 
 router.get("/getAllEducatorRequirements", [auth,CurriculumDeveloperControllers.getAllRequirements]);
 router.get("/getAllCDsofDepartment/:department", CurriculumDeveloperControllers.getAllCDsofDepartment)
-router.get("/getCDName/:id", CurriculumDeveloperControllers.findCDName)
+router.get("/getCDDepartment",auth, CurriculumDeveloperControllers.findCDDepartment)
 router.get("/getSubjectName", [auth, CurriculumDeveloperControllers.getSubjectName])
 router.get("/allSubjects", CurriculumDeveloperControllers.getAllSubjects)
 
 
-router.post("/getSemesterSubjects", CurriculumDeveloperControllers.getSemesterSubjects)
+router.post("/getSemesterSubjects",auth, CurriculumDeveloperControllers.getSemesterSubjects)
 router.post("/updateSubjects", CurriculumDeveloperControllers.updateSubjects)
 
 
@@ -69,6 +69,7 @@ router.post("/createDocument",CurriculumDeveloperControllers.createDocument)
 router.get("/getDocuments", CurriculumDeveloperControllers.getAllDocuments)
 router.post("/register", CurriculumDeveloperControllers.CDRegistration);
 router.post("/newSave", [auth,CurriculumDeveloperControllers.addNewSave])
+router.post("/documentFeedback", auth,CurriculumDeveloperControllers.submitDocument)
 router.post("/setNotificationSeen", [auth, CurriculumDeveloperControllers.setNotificationSeen]);
 router.get("/getNotifications", [auth,CurriculumDeveloperControllers.getNotificationsByUserId]);
 router.post("/getAllDocumentsForEditAccess", [auth, CurriculumDeveloperControllers.getAllDocumentsForEditAccess])
@@ -77,7 +78,7 @@ router.get("/lastSaveBody/:documentId", [auth,CurriculumDeveloperControllers.Get
 router.get("/commitHistory/:documentId",[auth, CurriculumDeveloperControllers.GetCommitsHistory])
 router.post("/addNewChat", CurriculumDeveloperControllers.addNewChat)
 router.get("/fetchChats", CurriculumDeveloperControllers.fetchChatsForUser)
-
+router.get("/getFeedbacks/:documentId", auth,CurriculumDeveloperControllers.getFeedbackByDocumentId)
 //
 router.post("/getDocsSubjectWise", CurriculumDeveloperControllers.getAllDocumentsBySubjectName)
 

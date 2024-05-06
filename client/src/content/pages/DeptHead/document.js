@@ -1,4 +1,4 @@
-import { Box, IconButton, Tooltip, Grid, Typography, Button, MenuItem } from "@mui/material";
+import { Box, IconButton, Tooltip, Grid, Typography, Button, MenuItem,TextareaAutosize } from "@mui/material";
 import React, {useState, useEffect, useContext} from "react";
 import ArrowBackTwoToneIcon from "@mui/icons-material/ArrowBackTwoTone";
 import AddTwoToneIcon from "@mui/icons-material/AddTwoTone";
@@ -31,7 +31,8 @@ export default function BureauDocument() {
     const documentId = location.state.doc._id
 
     const [open, setOpen] = useState(false);
-
+    const [feedback, setFeedback] = useState('');
+    const [openFeedbackDialog, setOpenFeedbackDialog] = useState(false);
     const [docsDesc, setDocsDesc] = useState('');
     const [intitalDocDesc, setInitialDocDesc] = useState('')
 
@@ -54,7 +55,7 @@ export default function BureauDocument() {
             "edudelta": localStorage.getItem("edudelta"),
           },
         }).then((resp) => {
-          if(resp.status == 200){
+          if(resp.status === 200){
             setDocsDesc(resp.data.body)
             setInitialDocDesc(resp.data.body)
           }
@@ -65,7 +66,44 @@ export default function BureauDocument() {
     const handleClickOpen = () => {
       setOpen(true);
     };
+    const handleFeedbackOpen = () => {
+      setOpenFeedbackDialog(true);
+    };
+    const handleFeedbackClose = () => {
+      setOpenFeedbackDialog(false);
+      setFeedback('');
+    };
+    const handleFeedbackSubmit = () => {
+      let body = {
+        documentId: location.state.doc._id,
+        feedback: feedback,
+        creatorId: dict.details.id,
+        creatorName: dict.details.name,
+        creatorRole: dict.details.role
+      }
+      axios.post(backendURL + `/${location.pathname.split("/")[1]}/documentFeedback`, body, {
+        headers: {
+          "edudelta": localStorage.getItem("edudelta"),
+        },
+      }).then((resp) => {
+        if (resp.status === 200) {
+          Swal.fire({
+            icon: "success",
+            title: "SUCCESS",
+            text: "Feedback Submitted Successfully"
+          })
+        }
+        else{
+          Swal.fire({
+            icon: "error",
+            title: "ERROR",
+            text: "Feedback Not Submitted"
+          })
+        }
+        handleFeedbackClose()
   
+      })
+    }
     const handleClose = () => {
       setStateVar({
           data: {
@@ -98,7 +136,7 @@ export default function BureauDocument() {
           "edudelta": localStorage.getItem("edudelta"),
         },
       }).then((resp) => {
-        if(resp.status == 200){
+        if(resp.status === 200){
           handleClose()
           setInitialDocDesc(docsDesc)
           Swal.fire({
@@ -119,7 +157,7 @@ export default function BureauDocument() {
       }).then((confirm) => {
         if(confirm.isConfirmed){
          navigate("/deptHead/createDocument", {
-                "state" : location.state.subjectName,
+                "state" : location.state.doc.subjectName,
               });
           
         }
@@ -183,10 +221,15 @@ export default function BureauDocument() {
           </Box>
         </Grid>
         <Grid item>
+        <Button variant="contained" sx={{ m: 3 }} onClick={handleFeedbackOpen}>
+                  Give Feedback / Suggestions
+                </Button>
+          </Grid>
+        <Grid item>
           {
-            location.state.access == "yes" && (
+            location.state.access === "yes" && (
               <>
-              { intitalDocDesc == docsDesc ? (
+              { intitalDocDesc === docsDesc ? (
                 <Button
                 sx={{ mt: { xs: 2, md: 0 } }}
                 variant="outlined"
@@ -254,7 +297,38 @@ export default function BureauDocument() {
           <Button onClick={saveDocument}>Create</Button>
         </DialogActions>
       </Dialog>
-
+      <Dialog open={openFeedbackDialog} onClose={handleFeedbackClose} fullWidth>
+        <DialogTitle><strong>Give Feedback / Suggestions </strong></DialogTitle>
+        <DialogContent>
+          <Box >
+            <TextareaAutosize
+              required
+              id="suggestions"
+              name="suggestions"
+              aria-label=""
+              placeholder="Suggest your changes in the existing curriculum"
+              minRows={1}
+              fullWidth
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              style={{
+                padding: "10px",
+                fontSize: "16px",
+                border: "1px solid #ccc",
+                borderRadius: "5px",
+                width: "100%",
+                boxSizing: "border-box",
+                minHeight: "100px",
+                marginTop: "10px",
+              }}
+            />
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleFeedbackClose}>Cancel</Button>
+          <Button onClick={handleFeedbackSubmit}>Submit</Button>
+        </DialogActions>
+      </Dialog>
       <Box sx = {{px:1}}>
         {
           location.state.access === "no" ? (

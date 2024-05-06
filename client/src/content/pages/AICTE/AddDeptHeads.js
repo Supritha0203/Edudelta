@@ -453,7 +453,7 @@ export default function AddDepartmentHeads() {
         <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
           {/* <Button onClick={handleAddDepartmentHead}>Add</Button> */}
-          {Edit == 0 ? (
+          {Edit === 0 ? (
             <Button onClick={handleAddDepartmentHead}>Add</Button>
           ) : (
             <Button onClick={finaledit}>Edit</Button>
