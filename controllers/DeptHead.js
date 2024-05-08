@@ -452,7 +452,6 @@ exports.getFeedbackByDocumentId = async (req, res) => {
     const feedbacks = await DocumentFeedback.find({ documentId });
     res.status(200).send({ feedbacks });
   } catch (error) {
-    console.log("🚀 ~ exports.getFeedbackByDocumentId= ~ error:", error)
     res.status(500).send({ error: "Internal Server Error" });
   }
 }

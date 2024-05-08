@@ -314,7 +314,7 @@ exports.AddPinnedResources = async (req, res, next) => {
       let { id, resource } = req.body;
       let all_pinned_resources =
         await curriculumDeveloperFeatures.getPinnedResourcesById(id);
-      if (all_pinned_resources[0].pinned_resources != null) {
+      if (all_pinned_resources[0].pinned_resources !== null) {
         let array = all_pinned_resources[0].pinned_resources.split("#");
 
         if (array.indexOf(resource) === -1) {
@@ -349,7 +349,7 @@ exports.AddPinnedSubjects = async (req, res, next) => {
       let { id, subject } = req.body;
       let all_pinned_subject =
         await curriculumDeveloperFeatures.getPinnedSubjectsById(id);
-      if (all_pinned_subject[0].pinned_subjects != null) {
+      if (all_pinned_subject[0].pinned_subjects !== null) {
         let array = all_pinned_subject[0].pinned_subjects.split("#");
 
         if (array.length >= 3) {
@@ -893,10 +893,12 @@ exports.GetBooksBySubject = async (req, res, next) => {
       for (let i = 0; i < ans.length; i++) {
         let n = {
           id: ans[i].id,
-          name: ans[i].name,
+          code:ans[i].subject_id,
+          name: ans[i].book_name,
           author: ans[i].author,
           rating: ans[i].rating,
-          creation_time: ans[i].creation_time,
+          creation_date: ans[i].creation_date,
+          book_url: ans[i].book_url,
         };
         books.push(n);
       }
@@ -909,6 +911,24 @@ exports.GetBooksBySubject = async (req, res, next) => {
     res.send({ error: "Books Not Found" });
   }
 };
+
+exports.UploadResource = async (req, res, next) => {
+  try {
+    let { id,subject_id, book_name, author, rating, url } = req.body;
+    await curriculumDeveloperFeatures.uploadResource(
+      id, 
+      subject_id,
+      book_name,
+      author,
+      rating,
+      url
+    );
+    res.status(200).send({ message: "Resource Added Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ error: "Cannot Add Resource" });
+  }
+}
 
 exports.getSemesterSubjects = async (req, res, next) => {
   try {
@@ -1031,7 +1051,6 @@ exports.getFeedbackByDocumentId = async (req, res) => {
     const feedbacks = await DocumentFeedback.find({ documentId });
     res.status(200).send({ feedbacks });
   } catch (error) {
-    console.log("🚀 ~ exports.getFeedbackByDocumentId= ~ error:", error)
     res.status(500).send({ error: "Internal Server Error" });
   }
 }

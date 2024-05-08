@@ -42,7 +42,7 @@ router.post("/profile", CurriculumDeveloperControllers.profileDevelopment)
 
 router.post("/getSubjectsBySEM", CurriculumDeveloperControllers.GetSubjectsBySemester)
 router.post("/getBooksBySubjects", CurriculumDeveloperControllers.GetBooksBySubject);
-
+router.post("/uploadResource", auth,CurriculumDeveloperControllers.UploadResource);
 //# Post Request
 router.post(
   "/addPinnedResources",

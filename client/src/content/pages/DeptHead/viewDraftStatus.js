@@ -138,7 +138,7 @@ export default function ViewDraftStatus() {
   ];
 
   function fileUpload(event) {
-    if (event.target.files[0].type != "application/pdf") {
+    if (event.target.files[0].type !== "application/pdf") {
       alert("Please upload PDF file");
       return;
     } else {

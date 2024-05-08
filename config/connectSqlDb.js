@@ -110,6 +110,16 @@ db.getConnection((err, connection) => {
             subject_name VARCHAR(255),
             creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
+        CREATE TABLE IF NOT EXISTS resource (
+            id VARCHAR(255) PRIMARY KEY,
+            subject_id VARCHAR(255),
+            book_name VARCHAR(255),
+            author VARCHAR(255),
+            rating INT,
+            book_url VARCHAR(255),
+            creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+        );
     `;
 
     connection.query(createTables, (err, results) => {

@@ -207,7 +207,7 @@ function HeadCreateDocument() {
       {/* <Grid justifyContent = "center" alignContent="center">
         <Grid item>
           {
-            subject != location.state && (
+            subject !== location.state && (
               <Button variant = "contained" sx = {{m : 3}}>
           Give Feedback / Suggestions
         </Button>

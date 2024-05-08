@@ -144,6 +144,11 @@ class curriculumDeveloperFeatures {
     const [result, _] = await db.execute(sql);
     return result;
   }
+  static async uploadResource(id, subject_id, book_name, author, rating, url) {
+    let sql = `INSERT INTO resource (id,subject_id,  book_name, author, rating, book_url) VALUES ("${id}","${subject_id}", "${book_name}", "${author}", "${rating}", "${url}");`;
+    const [result, _] = await db.execute(sql);
+    return result;
+  }
 }
 
 class CurriculumDeveloperLogin {

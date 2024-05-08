@@ -30,8 +30,10 @@ import EditTwoToneIcon from "@mui/icons-material/EditTwoTone";
 import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import StarBorderTwoToneIcon from "@mui/icons-material/StarBorderTwoTone";
+import LaunchIcon from '@mui/icons-material/Launch';
 import BulkActions from "./BulkActions";
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { fDate } from "../../../../utils/formatTime";
 const getRatingLabel = (bookRating) => {
   const map = {
     1: {
@@ -50,8 +52,11 @@ const getRatingLabel = (bookRating) => {
       text: "Excellent",
       color: "success",
     },
+    5: {
+      text: "Excellent",
+      color: "success",
+    },
   };
-
   const { text, color } = map[bookRating];
 
   return <Label color={color}>{text}</Label>;
@@ -60,7 +65,7 @@ const getRatingLabel = (bookRating) => {
 const applyFilters = (books, filters) => {
   return books.filter((book) => {
     let matches = true;
-    if (filters.rating && book.rating != filters.rating) {
+    if (filters.rating && book.rating !== filters.rating) {
       matches = false;
     }
     return matches;
@@ -79,9 +84,8 @@ const BooksTable = ({ books }) => {
   const [filters, setFilters] = useState({
     rating: null,
   });
-  const [url,setUrl]=useState("https://bmsce.ac.in/Content/CHY/LABORATORY_MANUAL.pdf");
 
-  
+
 
   const ratingOptions = [
     {
@@ -128,7 +132,7 @@ const BooksTable = ({ books }) => {
     }
   };
 
-  
+
 
   const handlePageChange = (event, newPage) => {
     setPage(newPage);
@@ -182,8 +186,9 @@ const BooksTable = ({ books }) => {
             <TableRow>
               <TableCell>Book Name</TableCell>
               <TableCell>Author</TableCell>
-              <TableCell align="right">Rating</TableCell>
-              <TableCell align="right">Actions</TableCell>
+              <TableCell>Creation Time</TableCell>
+              <TableCell >Rating</TableCell>
+              <TableCell >Actions</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -200,10 +205,6 @@ const BooksTable = ({ books }) => {
                       noWrap>
                       {book.name}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" noWrap>
-                      {/* {format(book.orderDate, "MMMM dd yyyy")} */}
-                      {book.creation_time}
-                    </Typography>
                   </TableCell>
                   <TableCell>
                     <Typography
@@ -215,10 +216,20 @@ const BooksTable = ({ books }) => {
                       {book.author}
                     </Typography>
                   </TableCell>
-                  <TableCell align="right">
+                  <TableCell>
+                    <Typography variant="body1"
+                      fontWeight="bold"
+                      color="text.primary"
+                      gutterBottom
+                      noWrap>
+                      {/* {format(book.orderDate, "MMMM dd yyyy")} */}
+                      {fDate(book.creation_date)}
+                    </Typography>
+                  </TableCell>
+                  <TableCell >
                     {getRatingLabel(book.rating)}
                   </TableCell>
-                  <TableCell align="right">
+                  <TableCell >
                     {/* <Tooltip title="Rate Book" arrow>
                       <IconButton
                         sx={{
@@ -244,7 +255,7 @@ const BooksTable = ({ books }) => {
                         <FavoriteBorderRoundedIcon fontSize="small" />
                       </IconButton>
                     </Tooltip> */}
-                    
+
                     <Tooltip title="Rate Book" arrow>
                       <IconButton
                         sx={{
@@ -256,16 +267,12 @@ const BooksTable = ({ books }) => {
                         }}
                         color="inherit"
                         size="small"
-                        onClick={()=>{
-                          let u=["https://bmsce.ac.in/Content/CHY/LABORATORY_MANUAL.pdf","https://mrcet.com/downloads/digital_notes/ECE/III%20Year/DATABASE%20MANAGEMENT%20SYSTEMS.pdf","https://drive.google.com/drive/folders/1MscnnuFo7SCG3lxGAkBDE67UppqTEd1O","https://lisstudymaterials.files.wordpress.com/2017/12/cc-6th-edition.pdf"];
-                          let a=Math.floor(Math.random()*4);
-                          setUrl(u[a]);
-                        }}
+
+                      >
+                        <a
+                          href={book.book_url} target="_blank" rel="noreferrer noopener"
                         >
-                          <a
-      href={url}
-    >
-                        <ArrowOutwardIcon fontSize="small" /></a>
+                          <LaunchIcon fontSize="small" /></a>
                       </IconButton>
                     </Tooltip>
                   </TableCell>
