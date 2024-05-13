@@ -26,6 +26,8 @@ import NotifyEducators from "./content/pages/AICTE/NotifyEducators";
 import AddGuidelines from "./content/pages/AICTE/AddGuidelines";
 import RegisterEducator from "./content/pages/ED/register-educator";
 import Courses from "./content/pages/CD/courses";
+import CoursesDeptHead from "./content/pages/DeptHead/courses";
+import CoursesED from "./content/pages/ED/courses";
 import Document from "./content/pages/CD/document";
 import ViewGuidelines from "./content/pages/CD/ViewGuidelines";
 import ViewGuidelinesED from "./content/pages/ED/ViewGuidelines";
@@ -193,6 +195,14 @@ const DynamicRoutes = () => {
           path: "rate/:id/:department",
           element: <EducatorFeedback />,
         },
+        {
+          path: "subjects",
+          element: <CoursesED />,
+        },
+        {
+          path: "books",
+          element: <SubjectsForResources />,
+        },
       ],
     });
   }
@@ -333,7 +343,15 @@ const DynamicRoutes = () => {
       },{
         path : "document",
         element : <BureauDocument />
-      }
+      },
+      {
+        path: "subjects",
+        element: <CoursesDeptHead />,
+      },
+      {
+        path: "books",
+        element: <SubjectsForResources />,
+      },
     ],
   });
 

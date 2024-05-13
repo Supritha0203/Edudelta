@@ -236,7 +236,7 @@ export default function ViewDraftStatus() {
     Swal.fire({
       icon: "warning",
       title: "WARNING",
-      text: `Are you sure, do you want to delete this guideline?`,
+      text: `Are you sure, do you want to retract this Curriculum from Admin?`,
       showConfirmButton: true,
       showCancelButton: true,
       cancelButtonColor: "#d33",
@@ -269,7 +269,7 @@ export default function ViewDraftStatus() {
   }, []);
   return (
     <>
-      <Button
+      {/* <Button
         variant="contained"
         sx={{ margin: "2%" }}
         size="large"
@@ -280,8 +280,8 @@ export default function ViewDraftStatus() {
         startIcon={<AddCircleSharpIcon />}
       >
         Add New Curriculum
-      </Button>
-      <Dialog open={open} onClose={handleClose}>
+      </Button> */}
+      <Dialog open={false} onClose={handleClose}>
         <DialogTitle>
           {Edit ? "EDIT CURRICULUM" : "ADD NEW CURRICULUM"}
         </DialogTitle>

@@ -10,10 +10,12 @@ import {
   Avatar,
   useTheme,
 } from "@mui/material";
+import React from "react";
 import Label from "../../../components/Label";
 import styled from "@emotion/styled";
 import { useNavigate } from "react-router-dom";
-
+import { useContext } from "react";
+import UserTokenContext from "../../../contexts/UserTokenContext";
 const StyledSubjectImg = styled("img")({
   top: 0,
   width: "100%",
@@ -27,7 +29,9 @@ SubjectCard.propTypes = {
 
 export default function SubjectCard({ subject }) {
   const { id, cover, name, code, cds} = subject;
-
+  const context = useContext(UserTokenContext);
+  const { dict, checkToken } = context;
+  const role= dict.details.role === "CurriculumDeveloper" ? "curriculumDeveloper" : dict.details.role === "DepartmentHead" ? "deptHead" : "ED";
   const theme = useTheme();
 
   const navigate = useNavigate();
@@ -37,7 +41,9 @@ export default function SubjectCard({ subject }) {
       
     </Tooltip>
   ));
-
+  React.useEffect(() => {
+    checkToken();
+  }, []);
   return (
     <Card sx={{ height: "100%", m: 1 }}>
       <Box sx={{ position: "relative" }}>
@@ -82,7 +88,7 @@ export default function SubjectCard({ subject }) {
         <Button
           variant="outlined"
           sx={{ margin: 1 }}
-          onClick={() => navigate("/curriculumDeveloper/books", {
+          onClick={() => navigate(`/${role}/books`, {
             state: {
               subject_id: id,
             },

@@ -57,7 +57,8 @@ db.getConnection((err, connection) => {
             university VARCHAR(255),
             college VARCHAR(255),
             designation VARCHAR(255),
-            password VARCHAR(255)
+            password VARCHAR(255),
+            department VARCHAR(255) DEFAULT 'Computer Engineering'
         );
         CREATE TABLE IF NOT EXISTS feedback (
             id INT PRIMARY KEY,

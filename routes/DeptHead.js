@@ -25,8 +25,8 @@ router.get("/getFeedbacks/:documentId",auth, DeptHeadControllers.getFeedbackByDo
 
 router.get(
   "/getAvailableCurriculums",
-  DeptHeadControllers.getAllGuidelines
+  DeptHeadControllers.getAvailableCurriculum
 );
-router.post("/deleteCurriculum", DeptHeadControllers.deleteGuideline);
+router.post("/deleteCurriculum", DeptHeadControllers.deleteCurriculumDraft);
 router.post("/addCurriculum", DeptHeadControllers.addCurriculum);
 module.exports = router;

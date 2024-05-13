@@ -23,6 +23,7 @@ const generateToken = (user) => {
       role: user.role,
       name: user.name,
       email: user.email,
+      department:user.department
     },
     jwtSecretKey
   );
@@ -388,6 +389,7 @@ exports.CurriculumDeveloperLogin = async (req, res) => {
           role: "CurriculumDeveloper",
           name: ans[0]["name"],
           email: email,
+          department: ans[0]["department"],
         };
         console.log(user);
         const token = generateToken(user);
@@ -416,6 +418,7 @@ exports.getOTPEmailCheck = async (req, res) => {
         role: "CurriculumDeveloper",
         name: ans[0]["name"],
         email: email,
+        department: ans[0]["department"],
       };
       console.log(user);
       const token = generateToken(user);
@@ -600,6 +603,28 @@ exports.getAllDocumentsBySubjectName = async (req, res, next) => {
     console.log(error)
   }
 }
+
+exports.approveCurriculum = async (req, res, next) => {
+  try {
+    let { subjectName } = req.body
+    await document.updateOne({ subjectName: subjectName }, { status: "Approved" });
+    res.send({ message: "Curriculum Forwarded to Admin Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.send({ error: "Curriculum Not Approved" });
+  }
+};
+
+exports.rejectCurriculum = async (req, res, next) => {
+  try {
+    let { subjectName } = req.body
+    await document.updateOne({ subjectName: subjectName }, { status: "Rejected" });
+    res.send({ message: "Curriculum Retracted From Admin Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.send({ error: "Curriculum Not Rejected" });
+  }
+};
 
 // get body of last save of a particular document
 exports.GetLastSaveBody = async (req, res, next) => {

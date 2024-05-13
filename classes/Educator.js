@@ -3,7 +3,7 @@ const moment = require("moment-timezone");
 
 class EducatorLogin {
   static async findEducatorByEmail(email) {
-    let sql = ` SELECT id, name, university, college, designation, password from educator where email = "${email}";`;
+    let sql = ` SELECT id, name, university, college, designation, password,department from educator where email = "${email}";`;
     const [newPost, _] = await db.execute(sql);
     return newPost;
   }

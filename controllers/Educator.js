@@ -16,6 +16,7 @@ const generateToken = (user) => {
       role: user.role,
       name: user.name,
       email: user.email,
+      department: user.department,
     },
     jwtSecretKey
   );
@@ -102,6 +103,7 @@ exports.EducatorLogin = async (req, res, next) => {
         role: "Educator",
         name: ans[0]["name"],
         email: email,
+        department: ans[0]["department"],
       };
       console.log("user ..",user);
       const token = generateToken(user);

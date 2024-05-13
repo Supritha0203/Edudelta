@@ -81,5 +81,8 @@ router.get("/fetchChats", CurriculumDeveloperControllers.fetchChatsForUser)
 router.get("/getFeedbacks/:documentId", auth,CurriculumDeveloperControllers.getFeedbackByDocumentId)
 //
 router.post("/getDocsSubjectWise", CurriculumDeveloperControllers.getAllDocumentsBySubjectName)
+router.post("/approveCurriculum", CurriculumDeveloperControllers.approveCurriculum)
+router.post("/rejectCurriculum", CurriculumDeveloperControllers.rejectCurriculum)
+
 
 module.exports = router;

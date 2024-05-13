@@ -12,6 +12,7 @@ const generateToken = (user) => {
         role: user.role,
         name: user.name,
         email: user.email,
+        department:user.department
       },
       jwtSecretKey
     );
@@ -35,6 +36,7 @@ exports.DeptHeadLogin = async (req, res) => {
             role: "DepartmentHead",
             name: ans[0]["name"],
             email: email,
+            department: ans[0]["department"],
           };
           console.log("user...",user);
           const token = generateToken(user);
@@ -268,10 +270,10 @@ exports.deleteNotification = async (req, res, next) => {
     res.status(500).send({ error: "Internal server error" });
   }
 };
-exports.getAllGuidelines = async (req, res, next) => {
+exports.getAvailableCurriculum = async (req, res, next) => {
   try {
     const department = "Computer Engineering";
-    let ans = await CurriculumStatus.getAllGuidelines(department);
+    let ans = await CurriculumStatus.getAvailableCurriculum(department);
     try {
       let guidelines = [];
       for (let i = 0; i < ans.length; i++) {
@@ -319,11 +321,11 @@ exports.addCurriculum = async (req, res, next) => {
     res.send({ error: "Error Occured while adding Curriculum" });
   }
 };
-exports.deleteGuideline = async (req, res, next) => {
+exports.deleteCurriculumDraft = async (req, res, next) => {
   try {
-    let { id } = req.body;
-    await CurriculumStatus.deleteGuideline(id);
-    res.send({ message: "Guideline deleted successfully" });
+    let { subjectName } = req.body;
+    await CurriculumStatus.deleteGuideline(subjectName);
+    res.send({ message: "Curriculum Retracted successfully" });
   } catch (error) {
     console.log(error);
   }

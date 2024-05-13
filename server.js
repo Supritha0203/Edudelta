@@ -50,6 +50,7 @@ app.get("/api/auth", [
         role: req.userRole,
         name: req.userName,
         email: req.email,
+        department:req.department,
       };
       res.send({ details });
     }

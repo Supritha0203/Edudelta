@@ -14,6 +14,7 @@ exports.auth = (req, res, next) => {
         req.userRole = decoded.role;
         req.userName = decoded.name;
         req.email = decoded.email;
+        req.department= decoded.department;
         next();
     }
     catch(err){

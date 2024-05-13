@@ -160,7 +160,7 @@ function HeadCreateDocument() {
             </Typography>
           </Grid>
           <Grid item>
-            <MergedPDF subjectName ={location.state}/>
+            <MergedPDF subjectName ={location.state} />
           </Grid>
         </Grid>
       </PageTitleWrapper>

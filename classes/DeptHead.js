@@ -1,7 +1,7 @@
 const db = require("../config/connectSqlDb");
 class DeptHeadLogin {
   static async findDeptHeadByEmail(email) {
-    let sql = ` SELECT id, email, password ,name from department_head where email = "${email}";`;
+    let sql = ` SELECT id, email, password ,name,department from department_head where email = "${email}";`;
     const [newPost, _] = await db.execute(sql);
     return newPost;
   }
@@ -102,7 +102,7 @@ class DeptHeadNotification {
   }
 }
 class CurriculumStatus {
-  static async getAllGuidelines(department) {
+  static async getAvailableCurriculum(department) {
     let sql = `Select * from curriculum_draft`;
     const [guidelines, _] = await db.execute(sql);
     return guidelines;
@@ -124,8 +124,8 @@ class CurriculumStatus {
     }
   }
 
-  static async deleteGuideline(id) {
-    let sql = `DELETE FROM curriculum_draft where id = "${id}";`;
+  static async deleteGuideline(subjectName) {
+    let sql = `DELETE FROM curriculum_draft where title = "${subjectName}";`;
     try {
       await db.execute(sql);
     } catch (error) {

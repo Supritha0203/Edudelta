@@ -231,7 +231,7 @@ function SubjectsForResources() {
       .catch((error) => {
         // console.log("Error Code: ", error);
       });
-  });
+  },[]);
 
   return (
     <>

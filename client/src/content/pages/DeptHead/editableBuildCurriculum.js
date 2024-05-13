@@ -281,7 +281,8 @@ export default function EditableBuildCurriculum() {
       }
       html += "<h1>" + "Subject Name : " + rows[i]["name"] + "</h1><p><br></p>"
       axios.post(backendURL + "/curriculumDeveloper/getDocsSubjectWise", body).then(async (res) => {
-        let all_docs = res.data
+        let all_docs = res.data;
+        
         for (let i = 0; i < all_docs.length; i++) {
           html += "<h3>" + all_docs[i]["title"] + "</h3><p><br></p>"
           await axios.get(backendURL + "/curriculumDeveloper/lastSaveBody/" + all_docs[i]["_id"], {
@@ -314,7 +315,7 @@ export default function EditableBuildCurriculum() {
       const imgX = (pdfWidth - imgWidth * ratio) / 2;
       const imgY = 30;
       pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
-      pdf.save('complete.pdf');
+      pdf.save('complete.pdf'); 
 
     })
 

@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { NavLink as RouterLink } from 'react-router-dom';
 import { SidebarContext } from '../../../../contexts/SidebarContext';
-
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 import DesignServicesTwoToneIcon from '@mui/icons-material/DesignServicesTwoTone';
 import BrightnessLowTwoToneIcon from '@mui/icons-material/BrightnessLowTwoTone';
 import MmsTwoToneIcon from '@mui/icons-material/MmsTwoTone';
@@ -230,6 +230,17 @@ function SidebarMenu() {
                   startIcon={<ReviewsIcon/>}
                 >
                   Review and Rate
+                </Button>
+              </ListItem>
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/ED/subjects"
+                  startIcon={<LibraryBooksIcon />}
+                >
+                  Resource Repository
                 </Button>
               </ListItem>
               <ListItem component="div">

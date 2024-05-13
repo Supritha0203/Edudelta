@@ -18,7 +18,9 @@ const documentSchema = new Schema(
     },
     createdAt: { type: Date, default: Date.now, required: true },
     updatedAt: { type: Date, default: Date.now, required: true },
-    subjectName : {type: String}
+    subjectName : {type: String},
+    status : {type: String}
+
   },
   { timestamps: true }
 );
