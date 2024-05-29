@@ -27,6 +27,7 @@ import { useContext, useEffect } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import UserTokenContext from "../../../contexts/UserTokenContext";
+import { departments } from "../../../constants/constants";
 
 const uuid = require("uuid").v4;
 
@@ -271,29 +272,6 @@ export default function PostRequirements() {
     }
   };
 
-  const arr = [
-    { value: "Computer Engineering", label: "Computer Engineering" },
-    { value: "Electrical Engineering", label: "Electrical Engineering" },
-    { value: "Mechanical Engineering", label: "Mechanical Engineering" },
-    { value: "Civil Engineering", label: "Civil Engineering" },
-    { value: "Chemical Engineering", label: "Chemical Engineering" },
-    {
-      value: "Electronics and Communication Engineering",
-      label: "Electronics and Communication Engineering",
-    },
-    { value: "Information Technology", label: "Information Technology" },
-    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
-    { value: "Biotechnology", label: "Biotechnology" },
-    { value: "Automobile Engineering", label: "Automobile Engineering" },
-    { value: "Environmental Engineering", label: "Environmental Engineering" },
-    {
-      value: "Instrumentation Engineering",
-      label: "Instrumentation Engineering",
-    },
-    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
-    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
-    { value: "Mining Engineering", label: "Mining Engineering" },
-  ];
 
   React.useEffect(() => {
     if(dict.token){
@@ -391,7 +369,7 @@ export default function PostRequirements() {
                 sx={{ mt: 1 }}
                 required
               >
-                {arr.map((option) => (
+                {departments.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
                   </MenuItem>

@@ -28,7 +28,6 @@ const uuid = require("uuid").v4;
 
 
 export default function MergedPDF(props) {
-  console.log("🚀 ~ MergedPDF ~ props:", props)
 
   const pdfRef = useRef()
   const [isApproved, setIsApproved] = useState(false)
