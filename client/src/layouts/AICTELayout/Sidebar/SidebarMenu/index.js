@@ -316,17 +316,6 @@ function SidebarMenu() {
                   View Feedback Analysis
                 </Button>
               </ListItem>
-              <ListItem component="div">
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/organisation"
-                  startIcon={<Diversity2Icon />}
-                >
-                  Organisation
-                </Button>
-              </ListItem>
               {/* <ListItem component="div">
                 <Button
                   disableRipple

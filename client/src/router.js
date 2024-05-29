@@ -154,10 +154,7 @@ const DynamicRoutes = () => {
           path: "feedbackChart",
           element: <FeedbackChart />,
         },
-        {
-          path:"organisation",
-          element: <RenderOrganisation/>
-        }
+        
       ],
     },
 
