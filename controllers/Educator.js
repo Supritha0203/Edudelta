@@ -227,7 +227,7 @@ exports.EducatorDeleteRequirement = async (req, res, next) => {
 exports.EducatorPostFeedback=async(req,res,next)=>{
   try{
     let educator_id = req.userId;
-    let {id,department,quality_content,utility_content,affectiveness,goals,evaluation,feedback_message}=req.body;
+    let {id,subject,department,quality_content,utility_content,affectiveness,goals,evaluation,feedback_message}=req.body;
     let educator= await EducatorLogin.findEducatorById(educator_id);
     if(educator.length===0){
       res.send({
@@ -236,7 +236,7 @@ exports.EducatorPostFeedback=async(req,res,next)=>{
     }
     else{
       const curriculum_draft_id = req.params && req.params.id;
-      let present_feedback=await Feedback.findFeedback(educator_id,curriculum_draft_id);
+      let present_feedback=await Feedback.findFeedback(educator_id,curriculum_draft_id,subject);
       console.log("if present...",present_feedback);
       console.log("length...",present_feedback.length);
       if(present_feedback.length !== 0){
@@ -246,6 +246,7 @@ exports.EducatorPostFeedback=async(req,res,next)=>{
       }else{
       await Feedback.insertEducatorFeedback(
         id,
+        subject,
         department,
         educator_id,
         quality_content,

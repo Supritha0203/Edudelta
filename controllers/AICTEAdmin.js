@@ -298,6 +298,8 @@ exports.getFeedbackDataDepartmentWise = async (req, res, next) => {
       let feedbacks = [];
       for (let i = 0; i < ans.length; i++) {
         let n = {
+          subject: ans[i].subject,
+          department: ans[i].department,
           quality_content: ans[i].quality_content,
           utility_content: ans[i].utility_content,
           affectiveness: ans[i].affectiveness,

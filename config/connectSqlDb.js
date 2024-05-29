@@ -61,9 +61,10 @@ db.getConnection((err, connection) => {
             department VARCHAR(255) DEFAULT 'Computer Engineering'
         );
         CREATE TABLE IF NOT EXISTS feedback (
-            id INT PRIMARY KEY,
+            id VARCHAR(255),
+            subject VARCHAR(255),
             department VARCHAR(255),
-            educator_id INT,
+            educator_id VARCHAR(255),
             quality_content VARCHAR(255),
             utility_content VARCHAR(255),
             affectiveness VARCHAR(255),

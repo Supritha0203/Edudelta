@@ -28,7 +28,7 @@ const uuid = require("uuid").v4;
 
 export default function EducatorFeedback() {
   const navigate = useNavigate();
-  const {id,department}=useParams();
+  const {id,department,subject}=useParams();
   console.log(id);
   // const [dept,setDept]=useState("");
   const [feedbackMessage, setFeedbackMessage] = useState("");
@@ -101,6 +101,7 @@ const handleSubmit=(event)=>{
     const url=backendURL+"/Educator/postFeedback/"+`${id}`;
     let body = {
       id: uuid(),
+      subject:subject,
       department:department,
       quality_content: crt1,
       utility_content: crt2,

@@ -192,7 +192,7 @@ const DynamicRoutes = () => {
           element: <EDviewcurri />,
         },
         {
-          path: "rate/:id/:department",
+          path: "rate/:id/:department/:subject",
           element: <EducatorFeedback />,
         },
         {

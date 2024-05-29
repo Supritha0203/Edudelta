@@ -179,7 +179,7 @@ class AdminChart{
 
 class FeedbackChart{
   static async getFeedbackDataDepartmentWise() {
-    let sql = `SELECT quality_content, utility_content, affectiveness, goals, evaluation FROM feedback;`;
+    let sql = `SELECT subject, department, quality_content, utility_content, affectiveness, goals, evaluation FROM feedback;`;
     const [feedbacks, _] = await db.execute(sql);
     return feedbacks;
   }

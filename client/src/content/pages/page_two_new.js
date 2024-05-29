@@ -54,6 +54,7 @@ import { useLocation } from "react-router-dom";
 import Swal from "sweetalert2";
 import axios from "axios";
 import { backendURL } from "../../configKeys";
+import { departments } from "../../constants/constants";
 const uuid = require("uuid").v4;
 
 // import Page1 from './page_one'
@@ -89,29 +90,7 @@ export default function Page2New() {
   // ]
   const [activeStep, setActiveStep] = React.useState(1);
   const navigate = useNavigate();
-  const arr = [
-    { value: "Computer Engineering", label: "Computer Engineering" },
-    { value: "Electrical Engineering", label: "Electrical Engineering" },
-    { value: "Mechanical Engineering", label: "Mechanical Engineering" },
-    { value: "Civil Engineering", label: "Civil Engineering" },
-    { value: "Chemical Engineering", label: "Chemical Engineering" },
-    {
-      value: "Electronics and Communication Engineering",
-      label: "Electronics and Communication Engineering",
-    },
-    { value: "Information Technology", label: "Information Technology" },
-    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
-    { value: "Biotechnology", label: "Biotechnology" },
-    { value: "Automobile Engineering", label: "Automobile Engineering" },
-    { value: "Environmental Engineering", label: "Environmental Engineering" },
-    {
-      value: "Instrumentation Engineering",
-      label: "Instrumentation Engineering",
-    },
-    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
-    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
-    { value: "Mining Engineering", label: "Mining Engineering" },
-  ];
+
 
   const handleNext = () => {
     setActiveStep(activeStep + 1);
@@ -372,7 +351,7 @@ export default function Page2New() {
                         value={stateVar.Data.department}
                         onChange={handleChange}
                       >
-                        {arr.map((option) => (
+                        {departments.map((option) => (
                           <MenuItem key={option.value} value={option.value}>
                             {option.label}
                           </MenuItem>

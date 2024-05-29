@@ -14,7 +14,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import Box from "@mui/material/Box";
-
+import { semesters } from "../../../constants/constants";
 function Courses() {
   const [subjects, setSubjects] = useState([]);
   const CDContext = useContext(UserTokenContext);
@@ -128,14 +128,11 @@ function Courses() {
               value={sem}
               label="Age"
               onChange={handleClickSem}>
-              <MenuItem value={1}>SEM 1</MenuItem>
-              <MenuItem value={2}>SEM 2</MenuItem>
-              <MenuItem value={3}>SEM 3</MenuItem>
-              <MenuItem value={4}>SEM 4</MenuItem>
-              <MenuItem value={5}>SEM 5</MenuItem>
-              <MenuItem value={6}>SEM 6</MenuItem>
-              <MenuItem value={7}>SEM 7</MenuItem>
-              <MenuItem value={8}>SEM 8</MenuItem>
+              	{semesters.map((option) => (
+						<MenuItem key={option.value} value={option.value}>
+							{option.label}
+						</MenuItem>
+					))}
             </Select>
           </FormControl>
         </Box>

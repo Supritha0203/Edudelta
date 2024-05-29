@@ -17,6 +17,7 @@ import { fDate } from "../../../utils/formatTime";
 import EditIcon from "@mui/icons-material/Edit";
 import MenuItem from "@mui/material/MenuItem";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { departments } from "../../../constants/constants";
 const getStatus = (status) => {
   const map = {
     A: {
@@ -50,29 +51,7 @@ export default function ViewDraftStatus() {
     department: "",
     mongo_file_id: "",
   });
-  const arr = [
-    { value: "Computer Engineering", label: "Computer Engineering" },
-    { value: "Electrical Engineering", label: "Electrical Engineering" },
-    { value: "Mechanical Engineering", label: "Mechanical Engineering" },
-    { value: "Civil Engineering", label: "Civil Engineering" },
-    { value: "Chemical Engineering", label: "Chemical Engineering" },
-    {
-      value: "Electronics and Communication Engineering",
-      label: "Electronics and Communication Engineering",
-    },
-    { value: "Information Technology", label: "Information Technology" },
-    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
-    { value: "Biotechnology", label: "Biotechnology" },
-    { value: "Automobile Engineering", label: "Automobile Engineering" },
-    { value: "Environmental Engineering", label: "Environmental Engineering" },
-    {
-      value: "Instrumentation Engineering",
-      label: "Instrumentation Engineering",
-    },
-    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
-    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
-    { value: "Mining Engineering", label: "Mining Engineering" },
-  ];
+
 
   const columns = [
     {
@@ -319,7 +298,7 @@ export default function ViewDraftStatus() {
               });
             }}
           >
-            {arr.map((option) => (
+            {departments.map((option) => (
               <MenuItem key={option.value} value={option.value}>
                 {option.label}
               </MenuItem>

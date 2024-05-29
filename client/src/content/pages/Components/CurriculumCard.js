@@ -105,7 +105,7 @@ export default function CurriculumCard({ subject }) {
         <Button
           variant="outlined"
           sx={{ margin: 1 }}
-          onClick={() => navigate(`/ED/rate/${id}/${department}`)}>
+          onClick={() => navigate(`/ED/rate/${id}/${department}/${title}`)}>
           Rate and review
         </Button>
         {/* <Box display="flex">{renderCurriculumDevelopers}</Box> */}

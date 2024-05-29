@@ -100,8 +100,8 @@ class Requirements{
 }
 
 class Feedback{
-  static async findFeedback(ed_id,curriculum_draft_id) {
-    let sql = `select * from feedback where educator_id="${ed_id}" and department in 
+  static async findFeedback(ed_id,curriculum_draft_id,subject) {
+    let sql = `select * from feedback where educator_id="${ed_id}" and subject="${subject}" and department in 
     (select department from curriculum_draft where id="${curriculum_draft_id}");`;
     const [newPost, _] = await db.execute(sql);
     return newPost;
@@ -109,6 +109,7 @@ class Feedback{
 
   static async insertEducatorFeedback(
     id,
+    subject,
     department,
     educator_id,
     quality_content,
@@ -118,7 +119,7 @@ class Feedback{
     evaluation,
     feedback_message
   ) {
-    let sql = `INSERT INTO feedback (id,department,educator_id,quality_content,utility_content, affectiveness,goals,evaluation,feedback_message) VALUES ("${id}","${department}","${educator_id}","${quality_content}","${utility_content}","${affectiveness}","${goals}","${evaluation}","${feedback_message}")`;
+    let sql = `INSERT INTO feedback (id,subject,department,educator_id,quality_content,utility_content, affectiveness,goals,evaluation,feedback_message) VALUES ("${id}","${subject}","${department}","${educator_id}","${quality_content}","${utility_content}","${affectiveness}","${goals}","${evaluation}","${feedback_message}")`;
     try {
       await db.execute(sql);
     } catch (error) {

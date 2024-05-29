@@ -18,6 +18,7 @@ import { backendURL } from "../../../configKeys";
 import { fDate } from "../../../utils/formatTime";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { departments } from "../../../constants/constants";
 const uuid = require("uuid").v4;
 
 export default function AddDepartmentHeads() {
@@ -27,23 +28,7 @@ export default function AddDepartmentHeads() {
   const [Delete, setDelete] = useState(null);
   const [deptHeadID, setdeptHeadID] = useState(0);
   const [selectedHeads, setSelectedHeads] = useState([]);
-  const arr = [
-    { value: "Computer Engineering", label: "Computer Engineering" },
-    { value: "Electrical Engineering", label: "Electrical Engineering" },
-    { value: "Mechanical Engineering", label: "Mechanical Engineering" },
-    { value: "Civil Engineering", label: "Civil Engineering" },
-    { value: "Chemical Engineering", label: "Chemical Engineering" },
-    { value: "Electronics and Communication Engineering", label: "Electronics and Communication Engineering" },
-    { value: "Information Technology", label: "Information Technology" },
-    { value: "Aeronautical Engineering", label: "Aeronautical Engineering" },
-    { value: "Biotechnology", label: "Biotechnology" },
-    { value: "Automobile Engineering", label: "Automobile Engineering" },
-    { value: "Environmental Engineering", label: "Environmental Engineering" },
-    { value: "Instrumentation Engineering", label: "Instrumentation Engineering" },
-    { value: "Petroleum Engineering", label: "Petroleum Engineering" },
-    { value: "Metallurgical Engineering", label: "Metallurgical Engineering" },
-    { value: "Mining Engineering", label: "Mining Engineering" },
-  ];
+
   const [newDepartmentHead, setNewDepartmentHead] = useState({
     deptHead_id: "",
     deptHead_name: "",
@@ -427,7 +412,7 @@ export default function AddDepartmentHeads() {
             });
           }}
 				>
-					{arr.map((option) => (
+					{departments.map((option) => (
 						<MenuItem key={option.value} value={option.value}>
 							{option.label}
 						</MenuItem>
