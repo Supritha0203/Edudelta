@@ -5,7 +5,6 @@ const crypto = require("crypto");
 const mongoose = require("mongoose");
 const mongodb = require("mongodb");
 const { mongoURI } = require("../config/configKeys");
-const { MongoClient, ObjectID } = require('mongodb');
 
 const storage = new GridFsStorage({
   url: mongoURI,
@@ -44,48 +43,30 @@ exports.uploadFile = (req, res) => {
   });
 };
 
-exports.getFileGrid = async (req, res) => {
+exports.getFileGrid = (req, res) => {
+  console.log('this is the req', req.params);
   const filename = req.params && req.params.filename;
-
   if (!filename) {
-    return res.status(400).send({ err: "missing file name" });
-  }
-
-    // Find the file in GridFS by filename
+    return res.status(400).send({ err: " missing file name" });
+  } 
+  console.log('this is the filename', filename); 
   gfs.files.findOne({ filename }, (err, file) => {
     if (err || !file || file.length === 0) {
       return res.status(404).send({ err: "File doesn't exist" });
     }
-    console.log('read stream initiated')
-    // Set response headers
-    res.set('Content-Type', file.contentType);
-    res.set('Content-Disposition', `attachment; filename="${file.filename}"`);
-
-    try {
-      // Stream the file data directly to the response
-      const readstream = gfs.createReadStream(file.filename);
-      let totalBytesRead = 0;
-      console.log('read stream created, ready to print data')
-      
-      readstream.on('data', (chunk) => {
-        totalBytesRead += chunk.length;
-        console.log(`Transferred ${totalBytesRead} bytes`);
-      });
-
-      readstream.on('error', (err) => {
-      console.error("Error reading the file:", err);
-      res.status(500).send({ err: "Error getting the file" });
+    console.log('search finished');
+    console.log('this is the file');
+    const readstream = gfs.createReadStream(file.filename);
+    readstream.on('error', function (err) {
+      console.error('An error occurred!', err);
+      throw err;
     });
-      readstream.pipe(res);
-  } catch (err) {
-      console.error("Error creating read stream:", err);
-      res.status(500).send({ err: "Error creating read stream" });
-  }
+    readstream.pipe(res);
+    readstream.on("end", function () {
+      res.status(201).end();
+    });
   });
 };
-
-
-
 
 exports.getFileId = (req, res) => {
   const filename = req.params && req.params.filename;

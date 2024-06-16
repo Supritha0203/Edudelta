@@ -396,7 +396,7 @@ export default function AddDepartmentHeads() {
             }}
           />
           <TextField
-					label= "Bureau"
+					label= "Department"
 					select
           id = "department"
 					color="primary"

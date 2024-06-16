@@ -30,7 +30,9 @@ db.getConnection((err, connection) => {
             department VARCHAR(255),
             specialization VARCHAR(255),
             status CHAR(1),
-            group_id VARCHAR(255)
+            group_id VARCHAR(255),
+            creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
         );
         CREATE TABLE IF NOT EXISTS curriculum_draft (
             id VARCHAR(255),

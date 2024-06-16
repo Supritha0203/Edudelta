@@ -152,7 +152,7 @@ export default function BuildCurriculum() {
       let body = {
         semester,
       };
-      axios
+      axios 
         .post(backendURL + "/curriculumDeveloper/getSemesterSubjects",body, {
           headers: {
             "edudelta": localStorage.getItem("edudelta"),

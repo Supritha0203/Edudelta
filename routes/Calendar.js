@@ -7,4 +7,4 @@ router.post("/addMeeting", CalendarControllers.AddMeeting);
 router.post("/updateMeeting", CalendarControllers.UpdateMeeting);
 router.post("/deleteMeeting", CalendarControllers.DeleteMeeting);
 
-module.exports = router;
+module.exports = router;  

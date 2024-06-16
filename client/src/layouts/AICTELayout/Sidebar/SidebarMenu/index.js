@@ -191,7 +191,7 @@ function SidebarMenu() {
         <List component="div">
           <SubMenuWrapper>
             <List component="div">
-              <ListItem component="div">
+              {/* <ListItem component="div">
                 <Button
                   disableRipple
                   component={RouterLink}
@@ -201,7 +201,7 @@ function SidebarMenu() {
                 >
                   Dashboard
                 </Button>
-              </ListItem>
+              </ListItem> */}
             </List>
           </SubMenuWrapper>
         </List>
@@ -283,7 +283,7 @@ function SidebarMenu() {
                   Notify CDs
                 </Button>
               </ListItem> */}
-              <ListItem component="div">
+              {/* <ListItem component="div">
                 <Button
                   disableRipple
                   component={RouterLink}
@@ -293,7 +293,7 @@ function SidebarMenu() {
                 >
                   Discussion Forum
                 </Button>
-              </ListItem>
+              </ListItem> */}
               <ListItem component="div">
                 <Button
                   disableRipple

@@ -54,7 +54,6 @@ import BuildCurriculum from "./content/pages/CD/buildCurriculum";
 import EditableBuildCurriculum from "./content/pages/DeptHead/editableBuildCurriculum";
 import ViewDraftStatus from "./content/pages/DeptHead/viewDraftStatus";
 import HeadCreateDocument from "./content/pages/DeptHead/createDocument";
-import RenderOrganisation from "./content/pages/AICTE/Organisation";
 
 
 // Pages

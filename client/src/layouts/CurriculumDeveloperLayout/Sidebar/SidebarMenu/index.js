@@ -296,18 +296,8 @@ function SidebarMenu() {
                   View Guidelines
                 </Button>
               </ListItem>
-              <ListItem component="div">
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/curriculumDeveloper/Chat"
-                  startIcon={<ChatIcon />}
-                >
-                {/* /CurriculumDeveloper/Chat */}
-                  Chat
-                </Button>
-              </ListItem>
+              
+              
             </List>
           </SubMenuWrapper>
         </List>

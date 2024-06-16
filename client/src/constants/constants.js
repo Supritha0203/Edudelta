@@ -1,5 +1,5 @@
 export const departments = [
-    { value: "Computer Engineering", label: "Computer Engineering" },
+    { value: "Computer Science Engineering", label: "Computer Science Engineering" },
     { value: "Electrical Engineering", label: "Electrical Engineering" },
     { value: "Mechanical Engineering", label: "Mechanical Engineering" },
     { value: "Civil Engineering", label: "Civil Engineering" },

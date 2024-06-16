@@ -252,6 +252,7 @@ export default function ApproveCurriculumDevelopers() {
       console.log("resp");
       console.log("resres", res.data.allCDs);
     });
+
   }, []);
   return (
     <>

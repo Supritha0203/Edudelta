@@ -94,10 +94,10 @@ exports.getAllGuidelines = async (req, res, next) => {
 
 exports.EducatorLogin = async (req, res, next) => {
   try {
-    let { email, password } = req.body;
+    let { email, password } = req.body; 
     let ans = await EducatorLogin.findEducatorByEmail(email);
     console.log("ans..",ans);
-    if (ans[0].password === password) {
+    if (ans[0].password === password) { 
       let user = {
         id: ans[0]["id"],
         role: "Educator",

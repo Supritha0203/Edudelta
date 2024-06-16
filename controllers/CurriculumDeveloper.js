@@ -630,7 +630,6 @@ exports.rejectCurriculum = async (req, res, next) => {
 exports.GetLastSaveBody = async (req, res, next) => {
   try {
 
-
     const documentId = req.params && req.params.documentId;
     if (!documentId) {
       return res.status(400).send({ err: "Missing Document ID" });
@@ -646,9 +645,11 @@ exports.GetLastSaveBody = async (req, res, next) => {
       document.findById(documentId).then((resp) => {
         let last_save_id = resp.saveIds[resp.saveIds.length - 1];
         save.findById(last_save_id).then((save_resp) => {
+          if(save_resp)
           return res.status(200).send({ body: save_resp.body });
-        });
-      });
+        else return res.status(200).send({ body: "No body found" });
+        }); 
+      });   
 
     }
   } catch (error) {

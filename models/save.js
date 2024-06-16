@@ -14,7 +14,7 @@ const SaveSchema = new Schema({
     },
     createdBy : {type: String, required : true},
     createdAt: { type: Date, default: Date.now, required: true },
-    body: { type: String, default: "Start Developing...", required: true },
+    body: { type: String, default: "To be viewed below...", required: true },
     commitMessage : {type: String, default : "Initial Version", required:true},
     commitType : {type: String, required: true, default : "Initial Setup"}
 })
