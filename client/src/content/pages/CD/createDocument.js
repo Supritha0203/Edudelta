@@ -211,9 +211,7 @@ function CreateDocument() {
         <Grid item>
           {
             subject !== location.state ? (
-              <Button variant = "contained" sx = {{m : 3}}>
-          Give Feedback / Suggestions
-        </Button>
+              <Typography variant="subtitle2" marginLeft={'2rem'} marginBottom={'2rem'}>You can only give feedback for this curriculum as you are not assigned to {location.state}</Typography>
             ):(
               <Button variant = "contained"  onClick={handleClickOpen} sx = {{m : 3}}>
           Create Document
